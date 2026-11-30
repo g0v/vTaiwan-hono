@@ -6,6 +6,7 @@ export interface Contributor {
   contribution?: string
   contributions?: string[]
   imgURL?: string
+  github?: string
 }
 
 export const coreTeam: Contributor[] = [
@@ -26,6 +27,7 @@ export const coreTeam: Contributor[] = [
   {
     id: '3',
     name: 'Bestian Tang',
+    github: 'https://github.com/bestian',
     role: 'contributors.roles.techDirector',
     description: 'contributors.descriptions.techDirector',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U053N6CAQ-338c6ec3f9d7-512',
@@ -47,6 +49,7 @@ export const coreTeam: Contributor[] = [
   {
     id: '6',
     name: 'Terry Lin',
+    github: 'https://github.com/Link1515',
     role: 'contributors.roles.fullStackDeveloper',
     description: 'contributors.descriptions.fullStackDeveloper',
     imgURL: 'https://www.gravatar.com/avatar/3be627a993a182ade60f7e3c9ed3ad2cf65f8263b7da57e10e5354d1ebab8110?s=320&r=g',
@@ -160,24 +163,28 @@ const rawCommunityContributors: Contributor[] = [
   {
     id: '16',
     name: 'Terry Lin',
+    github: 'https://github.com/Link1515',
     contribution: 'contributors.contributions.frontendDev',
     imgURL: 'https://www.gravatar.com/avatar/3be627a993a182ade60f7e3c9ed3ad2cf65f8263b7da57e10e5354d1ebab8110?s=320&r=g',
   },
   {
     id: '17',
     name: 'Terry Lin',
+    github: 'https://github.com/Link1515',
     contribution: 'contributors.contributions.backendDev',
     imgURL: 'https://www.gravatar.com/avatar/3be627a993a182ade60f7e3c9ed3ad2cf65f8263b7da57e10e5354d1ebab8110?s=320&r=g',
   },
   {
     id: '18',
     name: 'Bestian Tang',
+    github: 'https://github.com/bestian',
     contribution: 'contributors.contributions.frontendDev',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U053N6CAQ-338c6ec3f9d7-512',
   },
   {
     id: '19',
     name: 'Bestian Tang',
+    github: 'https://github.com/bestian',
     contribution: 'contributors.contributions.backendDev',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U053N6CAQ-338c6ec3f9d7-512',
   },
