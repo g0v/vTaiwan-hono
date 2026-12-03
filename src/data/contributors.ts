@@ -6,12 +6,14 @@ export interface Contributor {
   contribution?: string
   contributions?: string[]
   imgURL?: string
+  github?: string
 }
 
 export const coreTeam: Contributor[] = [
   {
     id: '1',
     name: 'Peter Cui',
+    github: 'https://github.com/Jia-wei-cui',
     role: 'contributors.roles.projectManager',
     description: 'contributors.descriptions.projectManager',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-UPHFV4KF0-8263b8a8cfdc-512',
@@ -19,6 +21,7 @@ export const coreTeam: Contributor[] = [
   {
     id: '2',
     name: 'Joshua Yang',
+    github: 'https://github.com/joshuay1',
     role: 'contributors.roles.processDesigner',
     description: 'contributors.descriptions.processDesigner',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U02E9C8B42U-21f68e5ff15c-512',
@@ -26,6 +29,7 @@ export const coreTeam: Contributor[] = [
   {
     id: '3',
     name: 'Bestian Tang',
+    github: 'https://github.com/bestian',
     role: 'contributors.roles.techDirector',
     description: 'contributors.descriptions.techDirector',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U053N6CAQ-338c6ec3f9d7-512',
@@ -40,6 +44,7 @@ export const coreTeam: Contributor[] = [
   {
     id: '5',
     name: 'Shuyang Lin',
+    github: 'https://github.com/shuyanglin',
     role: 'contributors.roles.designer',
     description: 'contributors.descriptions.designer',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U2PUXG69E-f59903ccf61f-512',
@@ -47,6 +52,7 @@ export const coreTeam: Contributor[] = [
   {
     id: '6',
     name: 'Terry Lin',
+    github: 'https://github.com/Link1515',
     role: 'contributors.roles.fullStackDeveloper',
     description: 'contributors.descriptions.fullStackDeveloper',
     imgURL: 'https://www.gravatar.com/avatar/3be627a993a182ade60f7e3c9ed3ad2cf65f8263b7da57e10e5354d1ebab8110?s=320&r=g',
@@ -58,48 +64,56 @@ const rawCommunityContributors: Contributor[] = [
   {
     id: '1',
     name: 'Peter Cui',
+    github: 'https://github.com/Jia-wei-cui',
     contribution: 'contributors.contributions.policyResearch',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-UPHFV4KF0-8263b8a8cfdc-512',
   },
   {
     id: '2',
     name: 'Peter Cui',
+    github: 'https://github.com/Jia-wei-cui',
     contribution: 'contributors.contributions.eventPlanning',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-UPHFV4KF0-8263b8a8cfdc-512',
   },
   {
     id: '3',
     name: 'Joshua Yang',
+    github: 'https://github.com/joshuay1',
     contribution: 'contributors.contributions.eventPlanning',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U02E9C8B42U-21f68e5ff15c-512',
   },
   {
     id: '4',
     name: 'Joshua Yang',
+    github: 'https://github.com/joshuay1',
     contribution: 'contributors.contributions.policyResearch',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U02E9C8B42U-21f68e5ff15c-512',
   },
   {
     id: '5',
     name: 'Shuyang Lin',
+    github: 'https://github.com/shuyanglin',
     contribution: 'contributors.contributions.contentManager',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U2PUXG69E-f59903ccf61f-512',
   },
   {
     id: '6',
     name: 'Shuyang Lin',
+    github: 'https://github.com/shuyanglin',
     contribution: 'contributors.contributions.uiuxDesign',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U2PUXG69E-f59903ccf61f-512',
   },
   {
     id: '7',
     name: 'Shuyang Lin',
+    github: 'https://github.com/shuyanglin',
     contribution: 'contributors.contributions.frontendDev',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U2PUXG69E-f59903ccf61f-512',
   },
   {
     id: '8',
     name: 'Peter Cui',
+    github: 'https://github.com/Jia-wei-cui',
     contribution: 'contributors.contributions.contentManager',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-UPHFV4KF0-8263b8a8cfdc-512',
   },
@@ -166,24 +180,28 @@ const rawCommunityContributors: Contributor[] = [
   {
     id: '16',
     name: 'Terry Lin',
+    github: 'https://github.com/Link1515',
     contribution: 'contributors.contributions.frontendDev',
     imgURL: 'https://www.gravatar.com/avatar/3be627a993a182ade60f7e3c9ed3ad2cf65f8263b7da57e10e5354d1ebab8110?s=320&r=g',
   },
   {
     id: '17',
     name: 'Terry Lin',
+    github: 'https://github.com/Link1515',
     contribution: 'contributors.contributions.backendDev',
     imgURL: 'https://www.gravatar.com/avatar/3be627a993a182ade60f7e3c9ed3ad2cf65f8263b7da57e10e5354d1ebab8110?s=320&r=g',
   },
   {
     id: '18',
     name: 'Bestian Tang',
+    github: 'https://github.com/bestian',
     contribution: 'contributors.contributions.frontendDev',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U053N6CAQ-338c6ec3f9d7-512',
   },
   {
     id: '19',
     name: 'Bestian Tang',
+    github: 'https://github.com/bestian',
     contribution: 'contributors.contributions.backendDev',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U053N6CAQ-338c6ec3f9d7-512',
   },

@@ -11,7 +11,10 @@
               <img v-if="contributor.imgURL" :src="contributor.imgURL" :alt="contributor.name" class="h-full w-full rounded-full object-cover" />
               <IconWrapper v-else name="user" :size="32" color="#9CA3AF" />
             </div>
-            <h3 class="mb-2 text-xl font-bold">{{ contributor.name }}</h3>
+            <h3 class="mb-2 text-xl font-bold">
+              <a v-if="contributor.github" :href="contributor.github" target="_blank" rel="noopener noreferrer" class="text-democratic-red hover:underline">{{ contributor.name }}</a>
+              <template v-else>{{ contributor.name }}</template>
+            </h3>
             <p v-if="contributor.role" class="mb-2 text-gray-600">{{ t(contributor.role) }}</p>
             <p v-if="contributor.description" class="text-sm text-gray-500">
               {{ t(contributor.description) }}
@@ -28,7 +31,10 @@
               <img v-if="contributor.imgURL" :src="contributor.imgURL" :alt="contributor.name" class="h-full w-full rounded-full object-cover" />
               <IconWrapper v-else name="user" :size="24" color="#9CA3AF" />
             </div>
-            <h3 class="mb-2 font-bold">{{ contributor.name }}</h3>
+            <h3 class="mb-2 font-bold">
+              <a v-if="contributor.github" :href="contributor.github" target="_blank" rel="noopener noreferrer" class="text-democratic-red hover:underline">{{ contributor.name }}</a>
+              <template v-else>{{ contributor.name }}</template>
+            </h3>
             <div v-if="contributor.contributions && contributor.contributions.length > 0" class="space-y-1">
               <p v-for="contribution in contributor.contributions" :key="contribution" class="text-sm text-gray-600">
                 {{ t(contribution) }}
