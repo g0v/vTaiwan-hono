@@ -128,6 +128,12 @@ const rawCommunityContributors: Contributor[] = [
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U0638P8FJ82-5ee2c8a9ae73-192',
   },
   {
+    id: '26',
+    name: 'Thompson Lin',
+    contribution: 'contributors.contributions.uiuxDesign',
+    imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U01037G3FU6-f4c9239a73c1-192',
+  },
+  {
     id: '13',
     name: 'Tim',
     contribution: 'contributors.contributions.frontendDev',
