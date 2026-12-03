@@ -44,6 +44,7 @@ export const coreTeam: Contributor[] = [
   {
     id: '5',
     name: 'Shuyang Lin',
+    github: 'https://github.com/shuyanglin',
     role: 'contributors.roles.designer',
     description: 'contributors.descriptions.designer',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U2PUXG69E-f59903ccf61f-512',
@@ -91,18 +92,21 @@ const rawCommunityContributors: Contributor[] = [
   {
     id: '5',
     name: 'Shuyang Lin',
+    github: 'https://github.com/shuyanglin',
     contribution: 'contributors.contributions.contentManager',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U2PUXG69E-f59903ccf61f-512',
   },
   {
     id: '6',
     name: 'Shuyang Lin',
+    github: 'https://github.com/shuyanglin',
     contribution: 'contributors.contributions.uiuxDesign',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U2PUXG69E-f59903ccf61f-512',
   },
   {
     id: '7',
     name: 'Shuyang Lin',
+    github: 'https://github.com/shuyanglin',
     contribution: 'contributors.contributions.frontendDev',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U2PUXG69E-f59903ccf61f-512',
   },
