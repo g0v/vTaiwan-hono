@@ -13,6 +13,7 @@ export const coreTeam: Contributor[] = [
   {
     id: '1',
     name: 'Peter Cui',
+    github: 'https://github.com/Jia-wei-cui',
     role: 'contributors.roles.projectManager',
     description: 'contributors.descriptions.projectManager',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-UPHFV4KF0-8263b8a8cfdc-512',
@@ -20,6 +21,7 @@ export const coreTeam: Contributor[] = [
   {
     id: '2',
     name: 'Joshua Yang',
+    github: 'https://github.com/joshuay1',
     role: 'contributors.roles.processDesigner',
     description: 'contributors.descriptions.processDesigner',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U02E9C8B42U-21f68e5ff15c-512',
@@ -61,24 +63,28 @@ const rawCommunityContributors: Contributor[] = [
   {
     id: '1',
     name: 'Peter Cui',
+    github: 'https://github.com/Jia-wei-cui',
     contribution: 'contributors.contributions.policyResearch',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-UPHFV4KF0-8263b8a8cfdc-512',
   },
   {
     id: '2',
     name: 'Peter Cui',
+    github: 'https://github.com/Jia-wei-cui',
     contribution: 'contributors.contributions.eventPlanning',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-UPHFV4KF0-8263b8a8cfdc-512',
   },
   {
     id: '3',
     name: 'Joshua Yang',
+    github: 'https://github.com/joshuay1',
     contribution: 'contributors.contributions.eventPlanning',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U02E9C8B42U-21f68e5ff15c-512',
   },
   {
     id: '4',
     name: 'Joshua Yang',
+    github: 'https://github.com/joshuay1',
     contribution: 'contributors.contributions.policyResearch',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U02E9C8B42U-21f68e5ff15c-512',
   },
@@ -103,6 +109,7 @@ const rawCommunityContributors: Contributor[] = [
   {
     id: '8',
     name: 'Peter Cui',
+    github: 'https://github.com/Jia-wei-cui',
     contribution: 'contributors.contributions.contentManager',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-UPHFV4KF0-8263b8a8cfdc-512',
   },

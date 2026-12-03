@@ -35,7 +35,7 @@
 | `/newsletters/:slug` | 200    | Newsletter detail                                                    | 電子報單篇                                             |
 | `/mastodon`          | 200    | Mastodon timeline (`g0v.social` `#vtaiwan`) via `/api/mastodon`      | Mastodon 貼文牆，經 `/api/mastodon` 取得               |
 | `/faq`               | 200    | FAQ                                                                  | 常見問題                                               |
-| `/contributors`      | 200    | Contributors                                                         | 貢獻者                                                 |
+| `/contributors`      | 200    | Contributors; GitHub links for consenting core members               | 貢獻者；僅為已同意的核心成員加入 GitHub 連結           |
 | `/profile`           | 200    | Profile — Firebase Google login, client-side only                    | 個人頁；Firebase Google 登入，僅瀏覽器端               |
 | `/word/:w`           | 200    | Dynamic page; `og:image` is `https://www.moedict.tw/{w}.png`         | 動態頁；`og:image` 為 `https://www.moedict.tw/{w}.png` |
 | `/hundred`           | 200    | 10×10 grid (1–100), multiples highlighted; hydrated interactive page | 百數表（10×10，1～100）、倍數著色；hydration 後可互動  |
