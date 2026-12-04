@@ -246,7 +246,7 @@
           class="audio-settings-button absolute -top-1 -right-1 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-500 shadow-lg transition-all duration-200 hover:scale-110 hover:bg-gray-50 hover:text-gray-700"
           :title="$t('transcript.audioSettings')"
         >
-          <IconWrapper name="chevron-up" :size="14" />
+          <IconWrapper name="settings" :size="14" />
           <div
             v-if="!isMobile"
             class="absolute top-4 -right-1 z-15 flex h-5 w-5 items-center justify-center rounded-full bg-white text-sm shadow-xs"
