@@ -21,16 +21,16 @@
     "cf-typegen": "vp exec wrangler types"
   },
   "dependencies": {
-    "@vue/server-renderer": "^3.5.44",
-    "better-auth": "^1.7.15",
+    "@vue/server-renderer": "^3.5.46",
+    "better-auth": "^1.7.16",
     "chinese-conv": "^3.2.2",
-    "hono": "^4.13.16",
+    "hono": "^4.13.23",
     "htmlparser2": "^12.0.0",
     "jose": "^6.0.11",
     "lucide-vue-next": "^1.0.0",
     "marked": "^15.0.12",
-    "vue": "^3.5.44",
-    "vue-i18n": "^11.4.2",
+    "vue": "^3.5.46",
+    "vue-i18n": "^11.4.26",
     "vue-router": "^4.6.4"
   },
   "devDependencies": {
@@ -39,7 +39,7 @@
     "@tailwindcss/cli": "^4.3.0",
     "@types/node": "^22.10.0",
     "@vitejs/plugin-vue": "^6.0.7",
-    "@vue/compiler-sfc": "^3.5.44",
+    "@vue/compiler-sfc": "^3.5.46",
     "lemmascript": "0.5.13",
     "oxfmt": "^0.67.0",
     "tailwindcss": "^4.3.0",
@@ -51,13 +51,13 @@
   "overrides": {
     "@parcel/watcher": "^2.6.0",
     "@ts-morph/common": {
-      "minimatch": "^11.0.8"
+      "minimatch": "^11.0.11"
     },
     "lemmascript": {
       "ts-morph": "27.0.2"
     },
     "sharp": "^0.35.4",
-    "undici": "^7.30.0",
+    "undici": "^7.30.4",
     "uuid": "^11.1.1",
     "vite": "npm:@voidzero-dev/vite-plus-core@1.5.1",
     "vitest": "5.1.0",
