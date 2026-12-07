@@ -2,6 +2,15 @@
 
 給 AI coding agent 的工作指引。本檔聚焦「**agent 該怎麼在這個 repo 工作**」；一般的部署與內容說明請看 [`README.md`](./README.md)。
 
+## 子目錄指引索引
+
+根文件保留全專案政策與詳細契約；進入下列領域時，另讀對應的局部指引：
+
+- [`src/server/AGENTS.md`](./src/server/AGENTS.md) — Worker API、server-only 權限與審計邊界。
+- [`src/durable-objects/AGENTS.md`](./src/durable-objects/AGENTS.md) — `MeetingRoom` 的 hibernation、attachment 與訊息協定。
+- [`src/tests/AGENTS.md`](./src/tests/AGENTS.md) — 跨層行為測試與驗收慣例。
+- [`src/l10n/AGENTS.md`](./src/l10n/AGENTS.md) — 四語系字典同步維護規則。
+
 ## 專案目的
 
 以 **SSR** 的方式，把現有 `vue.vTaiwan.tw`（對應 `vue.vTaiwan-neo`）的**所有頁面與功能平行搬移**過來，並套用 [`vtaiwan-design-system`](../vtaiwan-design-system) 的新視覺設計。
