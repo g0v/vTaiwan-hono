@@ -37,6 +37,7 @@ export const coreTeam: Contributor[] = [
   {
     id: '4',
     name: 'Tofus Wang',
+    github: 'https://github.com/Tofuswang',
     role: 'contributors.roles.designer',
     description: 'contributors.descriptions.designer',
     imgURL: 'https://ca.slack-edge.com/T02G2SXKM-U01JXVDPS5R-5a1d6aace86d-512',
