@@ -2,11 +2,11 @@
 import { ref, onMounted, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import IconWrapper from '../components/IconWrapper.vue'
-import TopicProgress from '../components/TopicProgress.vue'
-import TopicSlide from '../components/TopicSlide.vue'
-import TopicTimeline from '../components/TopicTimeline.vue'
-import TopicDiscussion from '../components/TopicDiscussion.vue'
+import GeneralIconWrapper from '../components/GeneralIconWrapper.vue'
+import TopicDetailProgress from '../components/TopicDetailProgress.vue'
+import TopicDetailSlide from '../components/TopicDetailSlide.vue'
+import TopicDetailTimeline from '../components/TopicDetailTimeline.vue'
+import TopicDetailDiscussion from '../components/TopicDetailDiscussion.vue'
 import discourseApi, { type FormattedTopicData } from '../lib/discourse'
 import { titleForTopicDetail } from '../ssr/heads'
 
@@ -99,7 +99,7 @@ watch(locale, syncTopicTitle)
         <RouterLink to="/topics" class="mb-vt-4 inline-flex items-center gap-vt-2 text-vt-sm text-vt-fg-3 transition-colors hover:text-vt-democratic-red">
           {{ t('topics.detail.backToList') }}
         </RouterLink>
-        <TopicProgress v-if="realTopicId" :topic-id="realTopicId" />
+        <TopicDetailProgress v-if="realTopicId" :topic-id="realTopicId" />
       </div>
 
       <section class="px-vt-4 pt-vt-12 pb-vt-8 text-center">
@@ -112,7 +112,7 @@ watch(locale, syncTopicTitle)
         </div>
       </section>
 
-      <TopicSlide v-if="realTopicId" :topic-id="realTopicId" :show-discussion-button="showDiscussionButton" />
+      <TopicDetailSlide v-if="realTopicId" :topic-id="realTopicId" :show-discussion-button="showDiscussionButton" />
 
       <section class="pt-vt-8">
         <div class="mx-auto max-w-5xl px-vt-4">
@@ -125,7 +125,7 @@ watch(locale, syncTopicTitle)
                 ]"
                 @click="activeTab = 'timeline'"
               >
-                <IconWrapper name="calendar" :size="16" class="mr-2" />
+                <GeneralIconWrapper name="calendar" :size="16" class="mr-2" />
                 <span class="hidden md:inline">{{ t('topics.detail.timeline') }}</span>
                 <span class="md:hidden">{{ t('topics.detail.timelineShort') }}</span>
               </button>
@@ -137,7 +137,7 @@ watch(locale, syncTopicTitle)
                 ]"
                 @click="activeTab = 'discussion'"
               >
-                <IconWrapper name="message-circle" :size="16" class="mr-2" />
+                <GeneralIconWrapper name="message-circle" :size="16" class="mr-2" />
                 <span class="hidden md:inline">{{ t('topics.detail.discussion') }}</span>
                 <span class="md:hidden">{{ t('topics.detail.discussionShort') }}</span>
               </button>
@@ -145,10 +145,10 @@ watch(locale, syncTopicTitle)
 
             <div class="tab-content overflow-hidden rounded-vt-2xl bg-vt-bg-1 shadow-vt-lg">
               <div v-if="activeTab === 'timeline' && realTopicId">
-                <TopicTimeline :topic-id="realTopicId" />
+                <TopicDetailTimeline :topic-id="realTopicId" />
               </div>
               <div v-if="activeTab === 'discussion' && realTopicId && showDiscussionTab">
-                <TopicDiscussion :topic-id="realTopicId" />
+                <TopicDetailDiscussion :topic-id="realTopicId" />
               </div>
             </div>
           </div>

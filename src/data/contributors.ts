@@ -1,3 +1,4 @@
+// 提供貢獻者頁的團隊、社群成員與顯示資料。
 export interface Contributor {
   id: string
   name: string

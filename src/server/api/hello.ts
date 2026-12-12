@@ -1,3 +1,4 @@
+// 提供公開的簡易 API 確認端點。
 import { Hono } from 'hono'
 import { corsFor } from './cors'
 import type { AppEnv } from './types'

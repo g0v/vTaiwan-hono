@@ -1,3 +1,4 @@
+// 提供管理後台的變更日誌端點並掛載公民討論子路由。
 import { Hono } from 'hono'
 import { isSuperAdminRole, tryGetAuthContext } from '../lib/authorization'
 import { listAudit } from '../lib/audit-log'
@@ -8,7 +9,7 @@ import type { AppEnv } from './types'
 
 const app = new Hono<AppEnv>()
 
-// GET /audit-log — 管理後台變更日誌（#71）
+// GET /audit-log — 管理後台變更日誌
 //
 // 僅 super-admin：日誌含成員姓名／信箱與角色異動，敏感度等同成員列表，
 // 授權範圍刻意與 /api/auth/admin/list-users 對齊。

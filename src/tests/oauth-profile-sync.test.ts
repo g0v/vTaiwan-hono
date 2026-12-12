@@ -1,3 +1,4 @@
+// 驗證社群登入只同步頭像、不覆蓋其他個人資料。
 import { describe, expect, it } from 'vite-plus/test'
 import { limitOAuthProfileSyncToAvatar, socialProviderProfileSync } from '../server/lib/createAuth'
 

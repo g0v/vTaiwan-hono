@@ -1,3 +1,4 @@
+// 清理不受信任的 HTML、限制嵌入來源並移除 Markdown 中的 HTML。
 import { Parser } from 'htmlparser2'
 
 const allowedTags = new Set([

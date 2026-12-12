@@ -1,3 +1,4 @@
+// 計算 UTF-8 位元組並依 D1 儲存限制切分逐字稿。
 // D1 單一字串／資料列上限為 2,000,000 bytes；預留 meeting_id、欄位與資料庫編碼空間。
 export const TRANSCRIPTION_CHUNK_MAX_BYTES = 1_500_000
 // 此端點會同步保留全文、切段並產生 AI 大綱；限制總量以避免逼近 Worker 記憶體上限。

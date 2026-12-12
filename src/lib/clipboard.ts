@@ -1,3 +1,4 @@
+// 將文字複製到瀏覽器剪貼簿，並處理備援方式。
 interface ClipboardBrowser {
   clipboard?: Pick<Clipboard, 'writeText'>
   document?: Pick<Document, 'body' | 'createElement' | 'execCommand'>

@@ -1,5 +1,4 @@
-// NavBar 導覽連結——NavBar.vue 的 links 陣列單一來源
-// 欄位對應 NavBar.vue 模板：l.key / l.href / l.labelKey
+// 集中維護全站導覽、管理入口與頁尾連結。
 export const navLinks = [
   { key: 'home', labelKey: 'header.home', href: '/' },
   { key: 'topics', labelKey: 'header.topics', href: '/topics' },

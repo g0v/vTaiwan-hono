@@ -1,5 +1,5 @@
-// Discourse client：透過本站 /api/discourse/* 代理取得資料（不直接跨網域打 talk.vtaiwan.tw，
-// 實際抓取與分頁邏輯在 Worker 端 discourse-server.ts；此檔僅薄封裝 + 型別轉出，體積極小）。
+// 為瀏覽器提供透過本站 API 讀取 Discourse 議題的介面。
+// 外部 API 的抓取及分頁集中在 Worker 端的 discourse-server.ts。
 import { formatTopicData, type DiscourseTopic, type FormattedTopicData } from './discourse-types'
 
 export type { DiscoursePost, DiscourseTopic, FormattedTopicData } from './discourse-types'

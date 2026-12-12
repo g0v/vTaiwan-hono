@@ -1,3 +1,4 @@
+// 驗證首頁進行中議題的篩選與數量上限。
 import { describe, expect, it } from 'vite-plus/test'
 import { selectActiveTopics } from '../lib/active-topics'
 import type { FormattedTopicData } from '../lib/discourse-types'

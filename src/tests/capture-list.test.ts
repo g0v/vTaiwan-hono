@@ -1,3 +1,4 @@
+// 驗證會議錄音者名單的彙整與姓名標頭轉換。
 import { describe, expect, it } from 'vite-plus/test'
 import { capturersFromMetas, decodeUserName, encodeUserName } from '../lib/capture-list'
 

@@ -1,5 +1,6 @@
+// 驗證會議 WebSocket 的錄音名單同步、斷線與恢復。
 /**
- * JitsiView 的轉錄中名單：WebSocket 這一側（#153 步驟 2）
+ * JitsiView 的轉錄中名單：WebSocket 這一側
  *
  * 用假的 global WebSocket 直接呼叫 JitsiView 的 connectMeetingWs／disconnectWs／handleWsMessage，釘住：
  *   - init 送出佇列時丟掉過期的 capture_status，最後依當下狀態補送一次（過期的 false 不能蓋掉現在的 true）

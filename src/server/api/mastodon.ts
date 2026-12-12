@@ -1,3 +1,4 @@
+// 代理 Mastodon 標籤時間軸並設定快取行為。
 import { Hono } from 'hono'
 import { corsFor } from './cors'
 import type { AppEnv } from './types'

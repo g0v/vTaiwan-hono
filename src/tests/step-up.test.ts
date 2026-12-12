@@ -1,3 +1,4 @@
+// 驗證二次驗證憑證、session 綁定及敏感操作範圍。
 import { describe, expect, it } from 'vite-plus/test'
 import app from '../index'
 import { isSessionNotFreshPayload, isWrongAccountAfterStepUp, SESSION_NOT_FRESH_CODE, STEP_UP_PURPOSE, type AppRole, type AuthSession } from '../client/auth-session'
@@ -14,7 +15,7 @@ describe('敏感操作二次驗證（step-up cookie）', () => {
     expect(expiresAt).toBe(now + STEP_UP_TTL_SECONDS * 1000)
   })
 
-  // 這是 #72 的核心語意：登出會換一組 session，舊的二次驗證不該延續到新 session。
+  // 登出會換一組 session，舊的二次驗證不該延續到新 session。
   it('cookie 綁定 session：換一個 session（登出再登入）即失效', async () => {
     const token = await sealStepUpToken('session-1', secret, now)
     expect(await readStepUpExpiry(cookieFor(token), 'session-2', secret, now + 1000)).toBeNull()
@@ -51,7 +52,7 @@ describe('敏感操作二次驗證（step-up cookie）', () => {
     expect(requiresStepUp('/api/auth/admin/set-role')).toBe(true)
     expect(requiresStepUp('/api/auth/admin/list-users')).toBe(true)
     expect(requiresStepUp('/api/auth/admin/ban-user')).toBe(true)
-    // 變更日誌靠這道關卡取得操作者：被審計的端點若不在此範圍內，日誌會少了 actor（#74）
+    // 變更日誌靠這道關卡取得操作者：被審計的端點若不在此範圍內，日誌會少了 actor
     expect(requiresStepUp('/api/auth/admin/create-user')).toBe(true)
     expect(requiresStepUp('/api/auth/admin/revoke-user-session')).toBe(true)
     // 二次驗證要走的登入／回調路徑若被擋住，使用者將永遠無法取得 step-up cookie

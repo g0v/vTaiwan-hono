@@ -1,9 +1,8 @@
 <script setup lang="ts">
-// 連結對齊原專案 vue.vTaiwan-neo 的 Footer；文字接上 i18n，原版沒有的鍵已補入多語言。
 import { computed, inject } from 'vue'
 import { useI18n } from 'vue-i18n'
-import FooterLinkIcon from './FooterLinkIcon.vue'
-import FooterNavLink from './FooterNavLink.vue'
+import GeneralFooterLinkIcon from './GeneralFooterLinkIcon.vue'
+import GeneralFooterNavLink from './GeneralFooterNavLink.vue'
 import { localeKey, supportedLocales, type SupportedLocale } from '../i18n'
 import { contact, legal, type FooterContactItem } from '../router/nav-links'
 
@@ -26,7 +25,7 @@ const localeCtx = inject(localeKey)
 const currentCode = computed(() => localeCtx?.locale.value)
 const switchLocale = (code: SupportedLocale) => localeCtx?.setLocale(code)
 
-// 社群連結 — 對齊原 Footer 的「社群」區塊（品牌名稱不翻譯）
+// 社群連結 — 品牌名稱不翻譯
 const connect = [
   { label: 'Mastodon', href: 'https://g0v.social/' },
   { label: 'Facebook', href: 'https://www.facebook.com/vtaiwan.tw/' },
@@ -68,12 +67,12 @@ function contactIcon(item: FooterContactItem): FooterIconName {
           </div>
           <ul class="m-0 flex list-none flex-col gap-0.5 p-0">
             <li v-for="item in connect" :key="item.label">
-              <FooterNavLink :href="item.href" external>
+              <GeneralFooterNavLink :href="item.href" external>
                 <template #icon>
-                  <FooterLinkIcon :name="connectIcons[item.label]" />
+                  <GeneralFooterLinkIcon :name="connectIcons[item.label]" />
                 </template>
                 {{ item.label }}
-              </FooterNavLink>
+              </GeneralFooterNavLink>
             </li>
           </ul>
         </div>
@@ -86,12 +85,12 @@ function contactIcon(item: FooterContactItem): FooterIconName {
           </div>
           <ul class="m-0 flex list-none flex-col gap-0.5 p-0">
             <li v-for="item in contact" :key="item.to ?? item.href">
-              <FooterNavLink :to="item.to" :href="item.href">
+              <GeneralFooterNavLink :to="item.to" :href="item.href">
                 <template #icon>
-                  <FooterLinkIcon :name="contactIcon(item)" />
+                  <GeneralFooterLinkIcon :name="contactIcon(item)" />
                 </template>
                 {{ item.labelKey ? t(item.labelKey) : item.label }}
-              </FooterNavLink>
+              </GeneralFooterNavLink>
             </li>
           </ul>
         </div>

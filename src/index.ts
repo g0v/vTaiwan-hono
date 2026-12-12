@@ -1,3 +1,4 @@
+// 掛載 Worker API、安全中介層、靜態資產與 SSR 請求入口。
 import { Hono } from 'hono'
 import { csrf } from 'hono/csrf'
 import { NONCE, secureHeaders } from 'hono/secure-headers'

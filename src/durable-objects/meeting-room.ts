@@ -1,16 +1,17 @@
+// 管理單一會議日期的逐字稿、持久化與 WebSocket 協作。
 import { DurableObject } from 'cloudflare:workers'
 import { capturersFromMetas, decodeUserName } from '../lib/capture-list'
 import type { Capturer } from '../lib/capture-list'
 
 /**
- * MeetingRoom Durable Object — 即時會議資料的單一來源（#81）
+ * MeetingRoom Durable Object — 即時會議資料的單一來源
  *
  * 一個 DO 實例對應一個會議日期（`meeting-YYYYMMDD`）。
  * 職責：
  *   - 管理 WebSocket 連線（任何人可連、僅認證用戶可寫）
  *   - 把寫入廣播給所有連線客戶端
  *   - 把所有變更持久化到 D1（meeting_sessions / meeting_transcript_entries）
- *   - 聚合「轉錄中名單」並廣播（#153 步驟 2）：名單不落 D1，只活在各連線的 attachment
+ *   - 聚合「轉錄中名單」並廣播：名單不落 D1，只活在各連線的 attachment
  *
  * 架構決策：
  *   - 使用 WebSocket Hibernation API（ctx.acceptWebSocket），讓 DO 在無活躍連線時可被休眠
@@ -63,7 +64,7 @@ type ClientMessage =
   | { type: 'delete_entry'; timestamp: number }
   | { type: 'update_meeting'; recorder_uid: string | null }
   | { type: 'sync_recording'; recording_speaker: string | null; recording_start_time: number | null }
-  /** 本連線的錄音狀態（#153 步驟 2）。身分一律取自 attachment，不採信訊息內容 */
+  /** 本連線的錄音狀態。身分一律取自 attachment，不採信訊息內容 */
   | { type: 'capture_status'; capturing: boolean }
 
 /** 伺服器 → 客戶端的訊息 */
@@ -73,13 +74,13 @@ export type ServerMessage =
   | { type: 'entry_deleted'; timestamp: number }
   | { type: 'meeting_updated'; recorder_uid: string | null }
   | { type: 'recording_synced'; recording_speaker: string | null; recording_start_time: number | null }
-  /** 轉錄中名單（#153 步驟 2）：任何連線的 capturing 改變或斷線時全體廣播 */
+  /** 轉錄中名單：任何連線的 capturing 改變或斷線時全體廣播 */
   | { type: 'capture_list'; capturers: Capturer[] }
   | { type: 'error'; message: string }
 
 /**
  * 每個 WebSocket 連線附帶的中繼資料（attachment／「名牌」）。
- * `name`／`capturing` 由 #153 步驟 2 新增；舊連線的 attachment 可能沒有這兩欄，讀取時一律補預設值。
+ * `name`／`capturing` 可能不存在於舊連線的 attachment，讀取時一律補預設值。
  */
 interface ConnectionMeta {
   isAuthenticated: boolean
@@ -258,7 +259,7 @@ export class MeetingRoom extends DurableObject<MeetingRoomEnv> {
           recording_speaker: msg.recording_speaker,
           recording_start_time: msg.recording_start_time,
         })
-        // 相容橋（#153 步驟 2）：舊版頁面只會送這則訊息。只更新「送出者自己」的名牌，
+        // 相容橋：舊版頁面只會送這則訊息。只更新「送出者自己」的名牌，
         // 不拿全房間的 recording_speaker 反推名單；新版名單只以 init／capture_list 為準。
         if (this.setCapturing(ws, msg.recording_speaker !== null, 'legacy')) this.broadcastCaptureList()
         break
@@ -272,7 +273,7 @@ export class MeetingRoom extends DurableObject<MeetingRoomEnv> {
     }
   }
 
-  // ─── 私有：轉錄中名單（#153 步驟 2）────────────────────────────────────────
+  // ─── 私有：轉錄中名單────────────────────────────────────────
 
   /**
    * 改這條連線名牌上的 capturing 並存回 attachment。

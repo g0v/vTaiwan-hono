@@ -1,4 +1,4 @@
-// 管理後台變更日誌（#71）的共用型別與純函式。
+// 定義管理後台變更日誌的共用型別、事件對照與資料處理。
 // 放在 src/lib（而非 server/lib）是因為 AdminView 也要用這些型別——
 // 匯入 server/lib 會把 Better Auth 一路拉進 client bundle。
 
@@ -39,7 +39,7 @@ export interface AuditDetail {
   toRole?: string
   /** 停權理由（ban-user） */
   reason?: string
-  /** 此變更產生／採用的版本（#73）；R2 未設定時不會有值 */
+  /** 此變更產生／採用的版本；R2 未設定時不會有值 */
   versionId?: string
   /**
    * **變更前**狀態的版本——變更日誌「回復到變更前版本」按鈕的回復目標。
@@ -65,7 +65,7 @@ export interface AuditEntry {
 }
 
 /**
- * Better Auth admin plugin 中「會改變狀態」的端點 → 事件種類（#74 起已全數涵蓋）。
+ * Better Auth admin plugin 中「會改變狀態」的端點 → 事件種類。
  * 查詢類（list-users／get-user／has-permission／list-user-sessions）不是變更，不入帳。
  *
  * 其中兩個端點的操作對象不在 request body 的 `userId`，由 `src/server/lib/auth-audit.ts`

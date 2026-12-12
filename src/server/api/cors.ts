@@ -1,3 +1,4 @@
+// 集中管理公開 API 的跨來源白名單與回應規則。
 import { cors } from 'hono/cors'
 
 // 允許的前端來源白名單（同 vtaiwan-transcription-worker + hono worker 本身）

@@ -1,3 +1,4 @@
+// 驗證 HTML 清理、嵌入來源白名單與 Markdown 標記移除。
 import { describe, expect, it } from 'vite-plus/test'
 import { sanitizeEmbedHtml, sanitizeUntrustedHtml, stripHtmlFromMarkdown } from '../lib/html-sanitizer'
 

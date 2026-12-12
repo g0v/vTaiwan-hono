@@ -1,3 +1,4 @@
+// 提供 session 查詢與 Better Auth 端點，並銜接二次驗證。
 import { Hono, type Context } from 'hono'
 import { createAuth } from '../lib/createAuth'
 import { getAuthContext, tryGetAuthContext } from '../lib/authorization'

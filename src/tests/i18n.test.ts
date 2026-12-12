@@ -1,3 +1,4 @@
+// 驗證語言支援、偏好偵測與翻譯實例。
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { createAppI18n, defaultLocale, detectPreferredLocale, isSupportedLocale, persistLocale } from '../i18n'
 import de from '../l10n/de.json'

@@ -1,3 +1,4 @@
+// 處理逐字稿讀取、音訊轉錄、上傳、版本與大綱管理。
 import { Hono } from 'hono'
 import { corsFor } from './cors'
 import { readAudioToText } from '../../lib/transcribe'
@@ -64,7 +65,7 @@ async function newestVersionId(r2: R2Bucket, meetingId: string): Promise<string 
 }
 
 /**
- * #73 上線前上傳的逐字稿在 R2 只有現行物件、沒有任何版本。
+ * 舊版上傳的逐字稿在 R2 只有現行物件、沒有任何版本。
  * 覆蓋或刪除它之前先把現行內容保存成一個版本（時間取自物件的 uploaded），
  * 否則那份內容會永久消失、日誌上的「回復到變更前版本」也無從回起。
  */
@@ -151,12 +152,12 @@ app.post('/upload', async c => {
   // 覆蓋已上傳逐字稿屬敏感操作，需二次驗證（新建不要求）；在寫 R2／呼叫 AI 前擋下。
   if (existing && !context.fresh) return c.json(sessionNotFreshBody(), 403)
 
-  // 版本保留（#73）：每次上傳都額外寫一份不會被覆蓋的版本，供管理員下載回復。
+  // 版本保留：每次上傳都額外寫一份不會被覆蓋的版本，供管理員下載回復。
   // 刻意排在產生大綱之前——AI 失敗時寧可留下孤兒版本，也不要漏存使用者剛覆蓋掉的內容。
   let version_id: string | null = null
   let previous_version_id: string | null = null
   if (c.env.R2) {
-    // 先問「變更前是哪一版」（必要時補存 #73 之前的舊內容），再寫新版本——順序反了就會拿到自己
+    // 先問「變更前是哪一版」（必要時補存沒有版本的舊內容），再寫新版本——順序反了就會拿到自己
     previous_version_id = existing ? await resolvePreviousVersionId(c.env.R2, meeting_id) : null
     version_id = formatVersionId(Date.now())
     await c.env.R2.put(versionObjectKey(meeting_id, version_id), transcription, {
@@ -181,7 +182,7 @@ app.post('/upload', async c => {
 
   await db.batch(statements)
 
-  // 變更日誌（#71）：逐字稿的新增與覆蓋同樣是後台變更事件，與角色變更寫進同一份日誌
+  // 變更日誌：逐字稿的新增與覆蓋同樣是後台變更事件，與角色變更寫進同一份日誌
   await recordAudit(
     c.env,
     context.user,
@@ -224,7 +225,7 @@ app.post('/outline', async c => {
 
   await db.prepare('UPDATE transcriptions SET outline = ? WHERE meeting_id = ?').bind(stripHtmlFromMarkdown(outline), meeting_id).run()
 
-  // 變更日誌（#71）：大綱是逐字稿頁面對外呈現的內容，改動一律留痕
+  // 變更日誌：大綱是逐字稿頁面對外呈現的內容，改動一律留痕
   await recordAudit(
     c.env,
     context.user,
@@ -236,7 +237,7 @@ app.post('/outline', async c => {
   return c.json({ message: 'Outline updated successfully' })
 })
 
-// POST /restore — 由變更日誌回復到變更前的版本（#71 × #73）
+// POST /restore — 由變更日誌回復到變更前的版本
 app.post('/restore', async c => {
   // 用 tryGetAuthContext：session 讀不到（含綁定異常）一律當未登入擋下，寧可 401 也不要放行
   const context = await tryGetAuthContext(c.env, c.req.raw.headers)
@@ -472,7 +473,7 @@ app.get('/:meeting_id/text', async c => {
   })
 })
 
-// GET /:meeting_id/versions — 列出歷史版本（#73）
+// GET /:meeting_id/versions — 列出歷史版本
 // 僅管理員：舊版本可能含後續被修正／下架的內容，不隨現行逐字稿一起公開。
 app.get('/:meeting_id/versions', async c => {
   const meeting_id = c.req.param('meeting_id')
@@ -508,7 +509,7 @@ app.get('/:meeting_id/versions', async c => {
   return c.json({ meeting_id, versions, truncated: listed.truncated })
 })
 
-// GET /:meeting_id/versions/:version_id/text — 下載指定版本（#73）
+// GET /:meeting_id/versions/:version_id/text — 下載指定版本
 app.get('/:meeting_id/versions/:version_id/text', async c => {
   const meeting_id = c.req.param('meeting_id')
   const version_id = c.req.param('version_id')

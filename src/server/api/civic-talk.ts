@@ -1,3 +1,4 @@
+// 處理公民討論後台的議題、建立紀錄與濫用回報 API。
 import { Hono } from 'hono'
 import { isActiveAdminRole, isSuperAdminRole, tryGetAuthContext, type AuthContext } from '../lib/authorization'
 import {

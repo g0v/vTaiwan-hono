@@ -1,3 +1,4 @@
+// 配置瀏覽器端的 hydration 入口、分包與建置輸出。
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'

@@ -1,3 +1,4 @@
+// 以 Workers AI 從逐字稿產生會議大綱。
 import type { AppBindings } from '../server/api/types'
 import { extractGptOssText } from './transcribe'
 

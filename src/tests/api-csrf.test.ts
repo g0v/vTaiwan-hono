@@ -1,3 +1,4 @@
+// 驗證 Worker API 與會議 WebSocket 的跨來源防護。
 import { describe, expect, it } from 'vite-plus/test'
 import app from '../index'
 

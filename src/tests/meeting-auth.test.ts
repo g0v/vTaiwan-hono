@@ -1,5 +1,6 @@
+// 驗證會議 API 的授權及 WebSocket 身分轉送。
 /**
- * meeting API 授權測試（#81）
+ * meeting API 授權測試
  *
  * 驗證四個寫入路徑都在 CSRF → 認證 → 權限（meeting.join）三道關卡後才執行 DB 操作。
  *
@@ -51,7 +52,7 @@ describe('meeting API 寫入端點：未認證一律 401', () => {
   })
 })
 
-// ─── WebSocket 升級：轉送給 DO 的身分標頭一律由 Worker 覆寫（#153 步驟 2）────────
+// ─── WebSocket 升級：轉送給 DO 的身分標頭一律由 Worker 覆寫────────
 
 import { buildForwardHeaders } from '../server/api/meeting'
 import { decodeUserName } from '../lib/capture-list'

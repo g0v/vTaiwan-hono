@@ -1,3 +1,4 @@
+// 驗證 API 路由掛載、固定路徑與寫入端點的跨來源限制。
 import { describe, expect, it } from 'vite-plus/test'
 import app from '../index'
 

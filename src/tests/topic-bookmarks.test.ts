@@ -1,3 +1,4 @@
+// 驗證議題書籤解析及切換。
 import { describe, expect, it } from 'vite-plus/test'
 import { parseBookmarkedTopicIds, toggleBookmarkedTopicId } from '../lib/topic-bookmarks'
 

@@ -1,5 +1,6 @@
+// 驗證會議物件的逐字稿、錄音名單與 WebSocket 協定。
 /**
- * MeetingRoom DO 的轉錄中名單協定（#153 步驟 2）
+ * MeetingRoom DO 的轉錄中名單協定
  *
  * 直接建構 DO、搭配 helpers/fake-ws.ts 的假 WebSocket／ctx／D1，呼叫真正的
  * webSocketMessage／webSocketClose／webSocketError／initMessage，斷言**其他連線收到的名單內容**，

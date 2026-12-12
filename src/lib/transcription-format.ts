@@ -1,3 +1,4 @@
+// 處理逐字稿搜尋、會議識別碼與大綱顯示格式。
 import { marked } from 'marked'
 import { sanitizeUntrustedHtml } from './html-sanitizer'
 

@@ -1,3 +1,4 @@
+// 驗證本站 Discourse API 與前端讀取流程。
 import { describe, expect, it, vi } from 'vite-plus/test'
 import app from '../index'
 import discourseApi from '../lib/discourse'

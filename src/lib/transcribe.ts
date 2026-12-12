@@ -1,3 +1,4 @@
+// 以 Workers AI 轉錄音訊、翻譯文字並解析模型輸出。
 import { tify } from 'chinese-conv'
 import type { AppBindings } from '../server/api/types'
 

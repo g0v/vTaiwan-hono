@@ -1,3 +1,4 @@
+// 驗證四語系字典鍵值結構一致及必要的文案約束。
 import { describe, it, expect } from 'vite-plus/test'
 import zhTW from '../l10n/zh-TW.json'
 import en from '../l10n/en.json'

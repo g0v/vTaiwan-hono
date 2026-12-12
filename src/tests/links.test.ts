@@ -1,3 +1,4 @@
+// 驗證全站導覽與頁尾的站內連結可解析。
 import { describe, it, expect } from 'vite-plus/test'
 import { createRouter, createMemoryHistory } from 'vue-router'
 import { routes } from '#routes-runtime'

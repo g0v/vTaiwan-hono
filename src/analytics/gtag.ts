@@ -1,3 +1,4 @@
+// 在瀏覽器初始化 GA4 並送出路由瀏覽事件。
 // Google Analytics (GA4) 串接——與原站 vue.vTaiwan-neo 相同的量測 ID。
 //
 // 硬性規定：本模組只在瀏覽器端執行。SSR 期間（Worker）不得載入 gtag，

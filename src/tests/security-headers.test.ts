@@ -1,3 +1,4 @@
+// 驗證 Worker 回應的安全標頭與 CSP。
 import { describe, expect, it } from 'vite-plus/test'
 import app from '../index'
 import type { AppBindings } from '../server/api/types'

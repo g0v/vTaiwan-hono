@@ -1,3 +1,4 @@
+// 為每次 SSR 請求或瀏覽器啟動建立獨立的 Vue app、路由與語系。
 import { createSSRApp } from 'vue'
 import { createMemoryHistory, createRouter, createWebHistory, type RouterHistory } from 'vue-router'
 import App from './App.vue'

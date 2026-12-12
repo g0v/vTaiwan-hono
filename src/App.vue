@@ -2,9 +2,9 @@
 import { computed, onMounted, provide, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import Footer from './components/Footer.vue'
-import SocialLogin from './components/SocialLogin.vue'
-import NavBar from './components/NavBar.vue'
+import GeneralFooter from './components/GeneralFooter.vue'
+import GeneralSocialLogin from './components/GeneralSocialLogin.vue'
+import GeneralNavBar from './components/GeneralNavBar.vue'
 import { authClient } from './client/authClient'
 import { loadAuthSession, isAdminSession, type AuthSession } from './client/auth-session'
 import { detectPreferredLocale, isSupportedLocale, localeKey, persistLocale, supportedLocales, type SupportedLocale } from './i18n'
@@ -104,7 +104,7 @@ function handleProfileUpdated(displayName: string, nameChangeCooldownDays: numbe
 }
 
 // 沉浸式頁面（目前只有 /jitsi）：外框高度鎖 100svh、不出 Footer。用 svh 而非 vh——Android Chrome／
-// Custom Tab 的 100vh 以「網址列收起」計算，網址列顯示時會比可視區高出一條工具列（#124）。
+// Custom Tab 的 100vh 以「網址列收起」計算，網址列顯示時會比可視區高出一條工具列。
 // route 在 SSR 與 client 首次渲染前都已解析完成，class 兩邊一致，不會造成 hydration mismatch。
 const fitViewport = computed(() => route.meta.fitViewport === true)
 
@@ -143,7 +143,7 @@ watch(
 
 <template>
   <div class="flex flex-col font-serif" :class="fitViewport ? 'h-svh overflow-hidden' : 'min-h-screen'">
-    <NavBar :current="activeNavKey" :user="user" :is-admin="isAdmin" @show-login="showLoginModal = true" @logout="handleLogout" />
+    <GeneralNavBar :current="activeNavKey" :user="user" :is-admin="isAdmin" @show-login="showLoginModal = true" @logout="handleLogout" />
     <!-- min-h-0：flex 子項預設 min-height:auto，不歸零的話內層 h-full 撐不進剩餘高度 -->
     <div class="flex-1" :class="{ 'min-h-0': fitViewport }">
       <RouterView
@@ -157,7 +157,7 @@ watch(
         @profile-updated="handleProfileUpdated"
       />
     </div>
-    <Footer v-if="!fitViewport" />
+    <GeneralFooter v-if="!fitViewport" />
 
     <div
       v-if="showLoginModal"
@@ -180,7 +180,7 @@ watch(
           </button>
         </div>
 
-        <SocialLogin :in-app="isInApp" />
+        <GeneralSocialLogin :in-app="isInApp" />
 
         <div class="mt-5 text-center">
           <button type="button" class="font-sans text-vt-sm text-vt-fg-2 hover:text-vt-fg-1" @click="showLoginModal = false">

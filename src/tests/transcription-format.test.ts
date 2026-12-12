@@ -1,3 +1,4 @@
+// 驗證逐字稿識別碼、搜尋與大綱顯示。
 import { describe, expect, it } from 'vite-plus/test'
 import { extractMeetingIdFromFilename, formatMeetingId, matchesTranscriptionQuery, renderOutlinePreview, type Transcription } from '../lib/transcription-format'
 

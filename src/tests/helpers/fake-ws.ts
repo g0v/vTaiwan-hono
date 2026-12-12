@@ -1,5 +1,6 @@
+// 提供會議物件測試用的 WebSocket、狀態與資料庫替身。
 /**
- * MeetingRoom DO 測試用的替身（#153 步驟 2）：假 WebSocket、假 DurableObjectState、假 D1。
+ * MeetingRoom DO 測試用的替身：假 WebSocket、假 DurableObjectState、假 D1。
  *
  * 每個替身都是「我們猜 Cloudflare 會這樣行為」的模型，所以只模仿測試真正依賴的語意：
  *   - attachment 是**副本**：serializeAttachment / deserializeAttachment 都 structuredClone。

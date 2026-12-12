@@ -1,3 +1,4 @@
+// 接管 SSR 頁面，並在瀏覽器端同步頁首資訊與分析追蹤。
 import { createVueApp } from '../app'
 import { watch } from 'vue'
 import { initGtag, trackPageView } from '../analytics/gtag'

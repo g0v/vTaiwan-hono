@@ -1,3 +1,4 @@
+// 選擇瀏覽器錄音格式，產生檔名並對應可翻譯的錯誤。
 // 能力偵測由呼叫端提供；模組頂層與 SSR 不存取瀏覽器 API。
 const AUDIO_MIME_TYPES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4;codecs=mp4a.40.2', 'audio/mp4']
 

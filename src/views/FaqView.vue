@@ -27,7 +27,7 @@
           >
             <span class="mr-auto">{{ faq.question[currentLocale] }}</span>
             <div class="grid h-6 w-6 place-items-center rounded-full bg-[#f6e6e8] transition-transform duration-200 ease-out" :class="{ 'rotate-45': expandedFaqId === faq.id }">
-              <IconWrapper name="plus" :size="16" class="stroke-democratic-red" />
+              <GeneralIconWrapper name="plus" :size="16" class="stroke-democratic-red" />
             </div>
           </button>
 
@@ -51,7 +51,7 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { faqs, type Locale } from '../data/faqs'
 import { sanitizeUntrustedHtml } from '../lib/html-sanitizer'
-import IconWrapper from '../components/IconWrapper.vue'
+import GeneralIconWrapper from '../components/GeneralIconWrapper.vue'
 
 const { t, locale } = useI18n()
 

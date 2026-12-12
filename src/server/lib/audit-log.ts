@@ -1,3 +1,4 @@
+// 讀寫 D1 的管理變更日誌，並查詢審計事件的操作目標。
 import type { AppBindings } from '../api/types'
 import { resolveRole, type AuthContext } from './authorization'
 import { AUDIT_LOG_LIMIT, parseAuditDetail, serializeAuditDetail, type AuditAction, type AuditDetail, type AuditEntry, type AuditTargetType } from '../../lib/audit-log'

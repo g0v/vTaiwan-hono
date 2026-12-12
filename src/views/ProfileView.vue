@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import SocialLogin from '../components/SocialLogin.vue'
-import UserAvatar from '../components/UserAvatar.vue'
+import GeneralSocialLogin from '../components/GeneralSocialLogin.vue'
+import GeneralUserAvatar from '../components/GeneralUserAvatar.vue'
 import { authClient } from '../client/authClient'
 import type { AuthSession } from '../client/auth-session'
 import { isNameChangeCooldownPayload, NAME_CHANGE_COOLDOWN_DAYS } from '../lib/profile-name'
@@ -94,12 +94,12 @@ async function saveProfile() {
 
       <div v-if="!user" class="py-8 text-center">
         <p class="mb-5 text-vt-fg-2">{{ t('profile.loginRequired') }}</p>
-        <SocialLogin :in-app="inApp" />
+        <GeneralSocialLogin :in-app="inApp" />
       </div>
 
       <div v-else-if="!editing" class="space-y-8">
         <div class="flex flex-col items-start gap-4 md:flex-row md:items-center">
-          <UserAvatar :src="profilePhotoUrl" :alt="t('profile.avatarAlt')" class="h-16 w-16 rounded-vt-full border border-vt-border" />
+          <GeneralUserAvatar :src="profilePhotoUrl" :alt="t('profile.avatarAlt')" class="h-16 w-16 rounded-vt-full border border-vt-border" />
           <div>
             <h2 class="font-sans text-vt-xl font-semibold">{{ profileName }}</h2>
             <p class="text-vt-fg-2">{{ user.email }}</p>
@@ -136,7 +136,7 @@ async function saveProfile() {
 
       <div v-else class="space-y-6">
         <div class="flex items-center gap-4">
-          <UserAvatar :src="profilePhotoUrl" :alt="t('profile.avatarAlt')" class="h-16 w-16 rounded-vt-full border border-vt-border" />
+          <GeneralUserAvatar :src="profilePhotoUrl" :alt="t('profile.avatarAlt')" class="h-16 w-16 rounded-vt-full border border-vt-border" />
           <div>
             <h2 class="font-sans text-vt-xl font-semibold">{{ t('profile.title') }}</h2>
             <p class="text-vt-fg-2">{{ user.email }}</p>

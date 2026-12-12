@@ -1,3 +1,4 @@
+// 配置瀏覽器登入、登出、帳號及管理操作使用的 Better Auth client。
 import { createAuthClient } from 'better-auth/client'
 import { adminClient } from 'better-auth/client/plugins'
 import { adminAc, userAc } from 'better-auth/plugins/admin/access'
