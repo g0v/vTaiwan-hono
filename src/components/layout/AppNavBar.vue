@@ -204,7 +204,7 @@ function showLogin() {
             v-if="!user"
             type="button"
             class="inline-flex flex-1 items-center justify-center rounded-full bg-ink px-3 py-3 text-vt-fg-inverse transition-colors hover:bg-democratic-red"
-            :class="{ 'text-xs': isJapanese, 'text-md': isChinese, 'text-sm': isEnglish }"
+            :class="isJapanese ? 'text-xs' : isChinese ? 'text-md' : 'text-sm'"
             @click="showLogin"
           >
             {{ t('common.registerLogin') }}
