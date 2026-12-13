@@ -2,31 +2,38 @@
 
 ## OVERVIEW
 
-路由頁面負責協調畫面狀態、資料取得及區塊元件；路由定義集中在路由表。
+路由頁面協調頁面狀態、資料載入與區塊元件；路由定義集中在 `src/router/`。
 
 ## WHERE TO LOOK
 
-- `src/router/routes.server.ts`：靜態頁面與別名；`src/router/routes.ts`、`src/ssr/heads.ts`：頁首和狀態碼。
-- `AdminView.vue`：後台頁面守衛、分頁、二次驗證倒數；公民討論交給 `src/components/admin/civicTalk/AdminCivicTalkManager.vue`。
-- `TranscriptionsView.vue`：公開逐字稿頁，以不帶 `manage` 的 `TranscriptionManager` 提供瀏覽。
-- `TopicDetailView.vue`：根據路由決定議題，並組合 `src/components/topicDetail/TopicDetail*.vue`。
-- `JitsiView.vue`：Jitsi 頁面狀態、加入與退出會議、iframe、逐字稿抽屜及子元件的事件協調。
-- `JitsiViewMeetingConnection.ts`：會議日期、WebSocket 連線與逐字稿同步方法。
-- `JitsiViewAudioRecording.ts`：錄音生命週期、通知與轉錄佇列方法。
+- `src/router/routes.server.ts`：靜態路由、alias 與未完成路由。
+- `src/router/routes.ts`、`src/ssr/heads.ts`：狀態碼及頁面 head。
+- `AdminView.vue`：後台顯示流程與 step-up 狀態；Civic Talk 交由專用元件。
+- `TranscriptionsView.vue`：公開逐字稿瀏覽。
+- `TopicDetailView.vue`：議題頁與 `src/components/topicDetail/` 的組合。
+- `JitsiView.vue`：會議狀態、iframe、逐字稿面板與子元件協調。
+- `JitsiViewMeetingConnection.ts`、`JitsiViewAudioRecording.ts`：連線同步與錄音流程。
+- `src/tests/ssr.test.ts`、`jitsi-capture-ws.test.ts`、`jitsi-leave.test.ts`、`audio-recording.test.ts`：相關行為。
 
 ## CONVENTIONS
 
-- Jitsi 的設定、工具列與確認框由子元件接收資料並送出事件；具瀏覽器副作用的協調仍由頁面持有。
-- 兩個 Jitsi 方法模組使用頁面 Options API 的狀態；維持既有方法名稱、呼叫時序與卸載清理。
-- Jitsi 的 iframe 容器 ref、桌面逐字稿面板和窄版抽屜由頁面持有，便於協調高度、拖曳和焦點。
-- Jitsi 先用 SSR 與 hydration 一致的首屏，再讀取裝置、媒體與本機偏好。
+- 新頁面元件放在本目錄；路由元件在 `routes.server.ts` 靜態匯入，並保持原站路徑及 alias。
+- SSR 僅渲染靜態殼，動態資料於 hydration 後由 client 載入；每次 app 建立獨立 router、i18n 與 app。
+- SSR 執行路徑不得直接使用 `window`、`document`、`localStorage`、`navigator`；瀏覽器副作用放在 client lifecycle 並先守衛。
+- View 樣式用 `<style scoped>`；視覺值使用 `src/styles/app.css` 的 design token。
+- Jitsi 子元件接收資料並發出事件；頁面持有 iframe、面板/抽屜及瀏覽器副作用。
+- Jitsi 方法模組依賴頁面 Options API 狀態；保留既有方法名稱、呼叫順序與卸載清理。
+- Jitsi 首屏須與 SSR 一致，之後才讀取裝置、媒體或本機偏好。
+- 沉浸式整頁使用路由 `meta.fitViewport`；頁面填滿父層高度即可。
 
 ## ANTI-PATTERNS
 
-- 不要在模組載入時取用麥克風、通知、WebSocket 或 history。
-- 不要在子元件建立第二份會議或錄音狀態，也不要把 `fitViewport` 的高度計算搬進頁面。
-- 不要從顯示層判斷替代登入或 Worker 權限檢查。
+- 不要 lazy import 路由元件、漏掉舊路徑，或在 Worker SSR 抓動態外部資料。
+- 不要在模組載入時取用麥克風、通知、WebSocket、history 或其他瀏覽器 API。
+- 不要讓 Jitsi 子元件另建會議/錄音狀態，也不要在頁面自行計算 viewport 高度。
+- 不要用顯示層取代登入或 Worker 權限檢查。
 
 ## 驗證
 
-- 會議行為有 `src/tests/jitsi-capture-ws.test.ts`、`jitsi-leave.test.ts`、`audio-recording.test.ts`；頁面靜態渲染跑 `src/tests/ssr.test.ts`。
+- View 變更執行 `vp check`、`vp test`；路由變更另加 `vp run build`。
+- SSR 狀態與參數路由由 `src/tests/ssr.test.ts` 覆蓋；互動變更需檢視實際頁面。
