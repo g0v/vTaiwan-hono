@@ -1,4 +1,4 @@
-# AI 大綱與原後端對齊（#140）
+# AI 大綱與原後端對齊
 
 2026-10-08 對照工作區中的 `vtaiwan-transcription-worker`（HEAD `3a20c1a`），
 其 `src/utils/ai_summarize.ts` 最後變更為 `01c2efe`。

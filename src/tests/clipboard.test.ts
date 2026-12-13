@@ -1,3 +1,4 @@
+// 驗證瀏覽器剪貼簿操作與備援行為。
 import { describe, expect, it, vi } from 'vite-plus/test'
 import { copyTextToClipboard } from '../lib/clipboard'
 

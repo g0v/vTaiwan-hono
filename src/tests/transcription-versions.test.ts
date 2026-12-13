@@ -1,3 +1,4 @@
+// 驗證逐字稿版本識別碼、R2 儲存鍵與版本讀取授權。
 import { describe, expect, it } from 'vite-plus/test'
 import app from '../index'
 import { formatVersionId, isValidMeetingId, isValidVersionId, parseVersionId, versionIdFromKey, versionObjectKey, versionsPrefix } from '../lib/transcription-versions'

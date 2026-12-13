@@ -1,15 +1,15 @@
 <template>
   <div class="vt-search">
-    <IconWrapper name="search" :size="18" class="vt-search__icon" aria-hidden="true" />
+    <UiIconWrapper name="search" :size="18" class="vt-search__icon" aria-hidden="true" />
     <input :value="modelValue" type="search" class="vt-search__input" :placeholder="placeholder" :aria-label="label" @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)" />
     <button v-if="modelValue" type="button" class="vt-search__clear" :aria-label="clearLabel" @click="emit('update:modelValue', '')">
-      <IconWrapper name="x" :size="14" />
+      <UiIconWrapper name="x" :size="14" />
     </button>
   </div>
 </template>
 
 <script setup lang="ts">
-import IconWrapper from './IconWrapper.vue'
+import UiIconWrapper from './UiIconWrapper.vue'
 
 // 純受控輸入元件：不含過濾邏輯，由呼叫端決定要篩什麼
 defineProps<{

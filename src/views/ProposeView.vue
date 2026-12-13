@@ -22,7 +22,7 @@
               <!-- 線上會議參與 -->
               <div class="flex items-start space-x-4">
                 <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-democratic-red/10">
-                  <IconWrapper name="video" :type="'democratic-red'" :size="24" />
+                  <UiIconWrapper name="video" :type="'democratic-red'" :size="24" />
                 </div>
                 <div>
                   <h3 class="mb-2 text-lg font-semibold text-gray-800">{{ t('propose.requirements.meeting.title') }}</h3>
@@ -38,7 +38,7 @@
               <!-- 內容管理員認領 -->
               <div class="flex items-start space-x-4">
                 <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-jade-green/10">
-                  <IconWrapper name="users" :type="'jade-green'" :size="24" />
+                  <UiIconWrapper name="users" :type="'jade-green'" :size="24" />
                 </div>
                 <div>
                   <h3 class="mb-2 text-lg font-semibold text-gray-800">{{ t('propose.requirements.admin.title') }}</h3>
@@ -92,7 +92,7 @@
             <div class="grid gap-6 md:grid-cols-2">
               <div class="rounded-lg bg-white p-6">
                 <div class="mb-4 flex items-center">
-                  <IconWrapper name="calendar" :size="20" class="mr-3 text-democratic-red" />
+                  <UiIconWrapper name="calendar" :size="20" class="mr-3 text-democratic-red" />
                   <h3 class="text-lg font-semibold text-gray-800">{{ t('propose.contact.meeting.title') }}</h3>
                 </div>
                 <p class="mb-4 text-gray-600">{{ t('propose.contact.meeting.description') }}</p>
@@ -103,7 +103,7 @@
 
               <div class="rounded-lg bg-white p-6">
                 <div class="mb-4 flex items-center">
-                  <IconWrapper name="message" :size="20" class="mr-3 text-jade-green" />
+                  <UiIconWrapper name="message" :size="20" class="mr-3 text-jade-green" />
                   <h3 class="text-lg font-semibold text-gray-800">{{ t('propose.contact.community.title') }}</h3>
                 </div>
                 <p class="mb-4 text-gray-600">{{ t('propose.contact.community.description') }}</p>
@@ -121,7 +121,7 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import IconWrapper from '../components/IconWrapper.vue'
+import UiIconWrapper from '../components/ui/UiIconWrapper.vue'
 
 const { t } = useI18n()
 </script>

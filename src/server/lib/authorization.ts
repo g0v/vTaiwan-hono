@@ -1,3 +1,4 @@
+// 由 session 建立授權內容，並計算角色、停權與權限。
 import { createAuth } from './createAuth'
 import type { AppBindings } from '../api/types'
 import { nameChangeCooldownRemainingDays } from '../../lib/profile-name'

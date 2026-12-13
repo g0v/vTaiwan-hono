@@ -1,3 +1,4 @@
+// 依目前路由決定 HTTP 狀態與頁首資訊。
 import type { RouteLocationNormalizedLoaded } from 'vue-router'
 import {
   headForAbout,

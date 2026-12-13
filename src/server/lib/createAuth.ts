@@ -1,3 +1,4 @@
+// 配置 Worker 端認證、社群登入、管理員權限與登入相關鉤子。
 import { betterAuth } from 'better-auth'
 import { createAuthMiddleware, getOAuthState } from 'better-auth/api'
 import type { AppBindings } from '../api/types'
@@ -85,7 +86,7 @@ export function createAuth(env: AppBindings) {
         const secure = !!ctx.context.authCookies.sessionToken.attributes.secure
 
         // OAuth 回調：只有「發起時就標記為二次驗證」的登入才簽發 step-up cookie，
-        // 一般登入（含登出後重新登入）不會拿到——這是 #72 要求的「刻意複核」語意。
+        // 一般登入（含登出後重新登入）不會取得刻意複核的憑證。
         if (ctx.path?.startsWith('/callback/')) {
           const state = (await getOAuthState()) as { purpose?: string } | null
           if (state?.purpose !== STEP_UP_PURPOSE) return

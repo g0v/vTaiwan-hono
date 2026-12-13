@@ -1,7 +1,8 @@
+// 授權會議讀寫與 WebSocket 升級，並轉送到對應會議物件。
 import { Hono } from 'hono'
 
 /**
- * 即時會議 API（#81）
+ * 即時會議 API
  *
  * WebSocket 端點（今日即時）：
  *   GET /api/meeting/ws/:date   → 轉交給 MeetingRoom DO，不需認證即可訂閱；
@@ -37,7 +38,7 @@ function hasAllowedWebSocketOrigin(request: Request): boolean {
  * 組出轉送給 MeetingRoom DO 的標頭。
  *
  * 三個身分標頭一律由 Worker 依 session 覆寫——外部請求自帶的同名標頭絕不能穿透到 DO，
- * 否則任何人都能在握手時自稱別人（#153 步驟 2 的名單會直接顯示這個名字）。
+ * 否則任何人都能在握手時自稱別人（轉錄中名單會直接顯示這個名字）。
  * `X-User-Name` 先經 encodeUserName：標頭值不能放中文。
  */
 export function buildForwardHeaders(incoming: Headers, authCtx: AuthContext | null): Headers {

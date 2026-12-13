@@ -1,3 +1,4 @@
+// 建立四語系翻譯實例，並處理瀏覽器語言偏好的讀寫。
 import { createI18n } from 'vue-i18n'
 import type { InjectionKey, WritableComputedRef } from 'vue'
 import zhTW from '../l10n/zh-TW.json'

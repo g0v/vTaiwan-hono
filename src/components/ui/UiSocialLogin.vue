@@ -2,9 +2,9 @@
 import { computed, nextTick, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { authClient } from '../client/authClient'
-import { STEP_UP_PURPOSE } from '../client/auth-session'
-import IconWrapper from './IconWrapper.vue'
+import { authClient } from '../../client/authClient'
+import { STEP_UP_PURPOSE } from '../../client/auth-session'
+import UiIconWrapper from './UiIconWrapper.vue'
 
 type SocialProvider = 'google' | 'github'
 
@@ -75,7 +75,7 @@ async function handleBetterAuthSocialLogin(provider: SocialProvider) {
       >
         <span v-if="loadingProvider === provider" class="mr-2 animate-spin" aria-hidden="true">⏳</span>
         <img v-else-if="provider === 'google'" src="https://developers.google.com/identity/images/g-logo.png" alt="Google" class="mr-2 h-5 w-5" />
-        <IconWrapper v-else name="github" :size="20" color="currentColor" class="mr-2" />
+        <UiIconWrapper v-else name="github" :size="20" color="currentColor" class="mr-2" />
         {{ loadingProvider === provider ? t('auth.loggingIn') : t(provider === 'google' ? 'auth.loginWithGoogle' : 'auth.loginWithGithub') }}
       </button>
     </div>

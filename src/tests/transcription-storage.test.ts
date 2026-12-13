@@ -1,3 +1,4 @@
+// 驗證逐字稿切段與 UTF-8 位元組上限。
 import { describe, expect, it } from 'vite-plus/test'
 import { splitTranscriptionIntoChunks, utf8ByteLength } from '../lib/transcription-storage'
 

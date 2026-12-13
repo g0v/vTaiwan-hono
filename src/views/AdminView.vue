@@ -22,7 +22,7 @@
 
     <!-- 管理員但 session 已不新鮮：整個後台換成二次驗證畫面（重新登入即恢復） -->
     <div v-else-if="needsStepUp" class="container mx-auto flex min-h-[50vh] items-center justify-center px-vt-4">
-      <StepUpAuth :title="t('admin.guard.reauthTitle')" :description="t('admin.guard.reauthDesc')" />
+      <AdminStepUpAuth :title="t('admin.guard.reauthTitle')" :description="t('admin.guard.reauthDesc')" />
     </div>
 
     <div v-else class="container mx-auto mt-vt-6 px-vt-4 sm:mt-10">
@@ -68,7 +68,7 @@
           </p>
 
           <template v-else>
-            <SearchInput v-model="memberQuery" :placeholder="t('admin.search.placeholder.members')" :label="t('admin.search.label')" :clear-label="t('admin.search.clear')" />
+            <UiSearchInput v-model="memberQuery" :placeholder="t('admin.search.placeholder.members')" :label="t('admin.search.label')" :clear-label="t('admin.search.clear')" />
 
             <div class="admin-card">
               <div class="mb-vt-4 flex flex-wrap items-center justify-between gap-vt-2">
@@ -156,7 +156,7 @@
                     </td>
                     <td v-for="p in permKeys" :key="p" class="px-vt-3 py-vt-3 text-center" :data-label="t('admin.perms.' + p)">
                       <span v-if="roleHasPermission(role, p)" class="flex justify-center" role="img" :aria-label="t('admin.perms.' + p) + ' — ' + t(roleLabelKey(role))">
-                        <IconWrapper name="circle-check-big" :size="18" type="primary" aria-hidden="true" />
+                        <UiIconWrapper name="circle-check-big" :size="18" type="primary" aria-hidden="true" />
                       </span>
                       <span v-else aria-hidden="true">—</span>
                     </td>
@@ -179,7 +179,7 @@
               <button type="button" class="admin-btn-ghost" :disabled="logsLoading" @click="loadLogs">{{ t('admin.logs.refresh') }}</button>
             </div>
             <p class="mb-vt-4 text-vt-sm text-vt-fg-3">{{ t('admin.logs.hint', { n: AUDIT_LOG_LIMIT }) }}</p>
-            <SearchInput v-model="logQuery" class="mb-vt-4" :placeholder="t('admin.search.placeholder.logs')" :label="t('admin.search.label')" :clear-label="t('admin.search.clear')" />
+            <UiSearchInput v-model="logQuery" class="mb-vt-4" :placeholder="t('admin.search.placeholder.logs')" :label="t('admin.search.label')" :clear-label="t('admin.search.clear')" />
 
             <p v-if="logsLoading" class="py-vt-6 text-center text-vt-sm text-vt-fg-3">{{ t('admin.logs.loading') }}</p>
             <p v-else-if="logsError" class="py-vt-6 text-center text-vt-sm text-vt-democratic-red">{{ logsError }}</p>
@@ -224,7 +224,7 @@
         </section>
 
         <!-- Tab 4：Civic Talk 管理（資料僅在 client mount 後由受保護 API 載入） -->
-        <CivicTalkManager v-if="activeTab === 'civicTalks'" :auth-session="props.authSession" @step-up-required="requireStepUp" />
+        <AdminCivicTalkManager v-if="activeTab === 'civicTalks'" :auth-session="props.authSession" @step-up-required="requireStepUp" />
       </div>
     </div>
 
@@ -274,7 +274,7 @@
       </div>
     </div>
 
-    <!-- 停權確認 modal（#70）：輸入理由後執行停權 -->
+    <!-- 停權確認 modal：輸入理由後執行停權 -->
     <div
       v-if="banningMember"
       class="fixed inset-0 z-[110] flex items-center justify-center bg-vt-black/50 p-vt-4"
@@ -321,11 +321,11 @@ import { authClient } from '../client/authClient'
 import { isAdminSession, isSessionNotFreshPayload, isSuperAdminSession, isWrongAccountAfterStepUp, responseRequiresStepUp, type AppRole, type AuthSession } from '../client/auth-session'
 import { ADMIN_PERMISSION_DISPLAY_KEYS, roleHasDisplayedPermission, type AdminPermissionDisplayKey } from '../lib/admin-permissions'
 import { auditActionLabelKey, AUDIT_LOG_LIMIT, restoreCommandFor, type AuditEntry } from '../lib/audit-log'
-import IconWrapper from '../components/IconWrapper.vue'
-import CivicTalkManager from '../components/CivicTalkManager.vue'
-import SearchInput from '../components/SearchInput.vue'
-import StepUpAuth from '../components/StepUpAuth.vue'
-import TranscriptionManager from '../components/TranscriptionManager.vue'
+import UiIconWrapper from '../components/ui/UiIconWrapper.vue'
+import AdminCivicTalkManager from '../components/admin/civicTalk/AdminCivicTalkManager.vue'
+import UiSearchInput from '../components/ui/UiSearchInput.vue'
+import AdminStepUpAuth from '../components/admin/AdminStepUpAuth.vue'
+import TranscriptionManager from '../components/transcription/TranscriptionManager.vue'
 
 const { t } = useI18n()
 
@@ -434,14 +434,14 @@ const updatingRoleId = ref<string | null>(null)
 const selectedMember = ref<Member | null>(null)
 const memberQuery = ref('')
 
-// ── 真實變更日誌（#71；SSR／首次 hydration 維持空陣列，切到該分頁才抓）────
+// ── 真實變更日誌（SSR／首次 hydration 維持空陣列，切到該分頁才抓）────
 const logs = ref<AuditEntry[]>([])
 const logsLoading = ref(false)
 const logsError = ref<string | null>(null)
 const logQuery = ref('')
 const restoringLogId = ref<number | null>(null)
 
-// ── 停權 modal（#70）：state、computed、開關函式 ──────────
+// ── 停權 modal：state、computed、開關函式 ──────────
 const banningMemberId = ref<string | null>(null)
 const banReasonInput = ref('')
 const banSubmitting = ref(false)
@@ -552,7 +552,7 @@ watch(
 )
 
 // 日誌在切到該分頁時才抓，並且每次切入都重抓——剛在成員分頁改完角色就切過來，
-// 必須看得到那筆紀錄（#71 驗收條件），不能沿用進站時的舊資料。
+// 必須看得到那筆紀錄，不能沿用進站時的舊資料。
 watch(
   () => [props.authReady, isSuperAdmin.value, needsStepUp.value, activeTab.value] as const,
   ([ready, superAdmin, stepUp, tab]) => {
@@ -622,7 +622,7 @@ async function onRoleChange(m: Member, event: Event) {
   }
 }
 
-// ── 停權 / 解除停權（#70）────────────────────────────────
+// ── 停權 / 解除停權────────────────────────────────
 
 /** super-admin 可停權的條件：自己不能停；super-admin 之間不互停；僅限 active 成員 */
 function canBan(member: Member): boolean {
@@ -771,7 +771,7 @@ function formatLogTime(epochMs: number): string {
 // target.label 是寫入當下的快照（成員姓名／格式化後的會議日期），直接顯示即可。
 // 角色缺值時顯示破折號，不臆測成「一般使用者」。
 function describeLog(log: AuditEntry): string {
-  // 停權事件：有理由時使用更詳細的文案（#70；不是新 AuditAction，不進 ACTION_LABEL_KEYS）
+  // 停權事件：有理由時使用更詳細的文案（不是新 AuditAction，不進 ACTION_LABEL_KEYS）
   if (log.action === 'user.ban' && log.detail.reason) {
     return t('admin.logs.action.userBanWithReason', { target: log.target.label, reason: log.detail.reason })
   }

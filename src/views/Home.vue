@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import IconWrapper from '../components/IconWrapper.vue'
+import UiIconWrapper from '../components/ui/UiIconWrapper.vue'
 import { selectActiveTopics } from '../lib/active-topics'
 import discourseApi, { type FormattedTopicData } from '../lib/discourse'
 
@@ -93,7 +93,7 @@ onMounted(() => void loadActiveTopics())
       <div class="grid gap-6 md:grid-cols-3">
         <div v-for="step in steps" :key="step.key" class="rounded-3xl bg-white p-8 shadow-lg transition-transform duration-200 hover:-translate-y-1">
           <div class="vt-topic-bubble mb-4" :class="`vt-topic-bubble-${step.color}`">
-            <IconWrapper :name="step.icon" :size="24" />
+            <UiIconWrapper :name="step.icon" :size="24" />
           </div>
           <h3 class="mb-3 text-lg font-bold">{{ t(`home.features.items.${step.key}.title`) }}</h3>
           <p class="text-vt-gray-700">{{ t(`home.features.items.${step.key}.description`) }}</p>
@@ -114,7 +114,7 @@ onMounted(() => void loadActiveTopics())
         </div>
         <RouterLink to="/topics" class="inline-flex items-center gap-2 font-sans text-sm font-medium text-democratic-red">
           {{ t('home.activeTopics.viewAll') }}
-          <IconWrapper name="arrow-right" :size="15" color="currentColor" aria-hidden="true" />
+          <UiIconWrapper name="arrow-right" :size="15" color="currentColor" aria-hidden="true" />
         </RouterLink>
       </div>
 
@@ -133,13 +133,13 @@ onMounted(() => void loadActiveTopics())
       <div v-else-if="activeTopics.length" class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         <RouterLink v-for="topic in activeTopics" :key="topic.id" :to="`/topic/${topic.routeName || topic.id}`" class="vt-topic-card min-h-60 p-6" :aria-label="topic.title">
           <span class="vt-topic-card-arrow" aria-hidden="true">
-            <IconWrapper name="arrow-up-right" :size="14" type="primary" />
+            <UiIconWrapper name="arrow-up-right" :size="14" type="primary" />
           </span>
 
           <div class="mb-5 flex items-start gap-4 pr-10">
             <div v-if="topic.cover" class="vt-topic-cover-thumb" :style="{ backgroundImage: `url(${topic.cover})` }" />
             <div v-else class="vt-topic-bubble vt-topic-bubble-red vt-topic-bubble-sm" aria-hidden="true">
-              <IconWrapper name="message-circle" :size="18" type="primary" />
+              <UiIconWrapper name="message-circle" :size="18" type="primary" />
             </div>
             <div class="min-w-0 flex-1">
               <h3 class="mb-2 line-clamp-2 text-lg leading-snug font-bold tracking-tight text-vt-gray-800">{{ topic.title }}</h3>
@@ -156,7 +156,7 @@ onMounted(() => void loadActiveTopics())
             <span v-if="topic.tags?.length" class="vt-topic-pill max-w-[45%] truncate text-democratic-red">{{ topic.tags[0] }}</span>
             <span v-if="formatDate(topic)" class="text-vt-gray-400">{{ formatDate(topic) }}</span>
             <span class="ml-auto inline-flex items-center gap-1.5" :aria-label="t('topics.metrics.views')">
-              <IconWrapper name="eye" :size="14" color="currentColor" aria-hidden="true" />
+              <UiIconWrapper name="eye" :size="14" color="currentColor" aria-hidden="true" />
               {{ topic.views || 0 }}
             </span>
           </div>

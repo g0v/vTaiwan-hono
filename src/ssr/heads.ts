@@ -1,3 +1,4 @@
+// 建立各頁標題與 SEO 中繼資料，並渲染 HTML head 標籤。
 // <meta> 兩種寫法：name="..."（一般 SEO）與 property="..."（OG 系列）
 export type MetaEntry = { name: string; content: string } | { property: string; content: string }
 
@@ -110,7 +111,7 @@ export function headForTopics(origin: string, t: Translate): HeadConfig {
 
 export function titleForTopicDetail(routeName: string, t: Translate, topicTitle?: string): string {
   // SSR 不抓動態資料，先以 routeName 作有意義的 fallback；client 取得議題資料後
-  // 再傳入 topicTitle，更新成實際議題名稱（issue #114）。
+  // 再傳入 topicTitle，更新成實際議題名稱。
   return `${topicTitle || routeName || t('head.topicDetail.title')} - ${SITE_NAME}`
 }
 

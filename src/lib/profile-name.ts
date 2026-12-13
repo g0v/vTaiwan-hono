@@ -1,3 +1,4 @@
+// 計算個人資料改名冷卻期，並辨識對應 API 回應。
 export const NAME_CHANGE_COOLDOWN_CODE = 'NAME_CHANGE_COOLDOWN' as const
 export const NAME_CHANGE_COOLDOWN_DAYS = 30
 export const NAME_CHANGE_COOLDOWN_MS = NAME_CHANGE_COOLDOWN_DAYS * 24 * 60 * 60 * 1000

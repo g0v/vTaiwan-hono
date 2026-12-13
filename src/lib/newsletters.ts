@@ -1,3 +1,4 @@
+// 載入、快取並整理電子報資料，提供列表與單篇查詢。
 import { sanitizeUntrustedHtml } from './html-sanitizer'
 
 export const NEWSLETTER_HOME_URL = 'https://vtaiwantw.substack.com/'

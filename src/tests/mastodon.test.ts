@@ -1,8 +1,8 @@
+// 驗證 Mastodon 代理的快取選項。
 /**
  * /api/mastodon 快取選項驗證
  *
  * vi.stubGlobal 替換全域 fetch，驗證 cf.cacheEverything 選項確實有傳入，
- * 這是本次修正（#94）的核心行為。
  *
  * 注意：cf 選項實際是否讓 Cloudflare edge 快取 Authorization 請求，
  * 需上線後以 `cf-cache-status: HIT` 回應 header 確認（本機不可驗）。

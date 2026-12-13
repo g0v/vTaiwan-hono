@@ -1,3 +1,4 @@
+// 從議題資料挑選可在首頁顯示的進行中議題。
 import type { FormattedTopicData } from './discourse-types'
 
 const inactiveStatuses = new Set(['歷史案件', '研擬草案', '送交院會'])

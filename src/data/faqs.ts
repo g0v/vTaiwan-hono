@@ -1,3 +1,4 @@
+// 提供常見問題頁的四語系靜態問答。
 export interface FAQ {
   id: string
   question: Translations

@@ -1,3 +1,4 @@
+// 驗證濫用回報審核對資料、停權與紀錄的影響。
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import type { AppBindings } from '../server/api/types'

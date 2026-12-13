@@ -1,3 +1,4 @@
+// 驗證錄音格式、錯誤提示及 Jitsi 錄音啟停行為。
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { createAudioRecorder, recordingErrorKey, recordingFilename } from '../lib/audio-recording'
 import JitsiView from '../views/JitsiView.vue'

@@ -1,3 +1,4 @@
+// 驗證角色、停權、權限集合與管理端點的授權設定。
 import { describe, expect, it } from 'vite-plus/test'
 import { isActiveAdminRole, isAdminRole, permissionsForAccount, permissionsForRole, resolveRole } from '../server/lib/authorization'
 import { adminRoleAccess } from '../server/lib/createAuth'

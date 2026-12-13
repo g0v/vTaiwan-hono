@@ -1,3 +1,4 @@
+// 驗證 AI 大綱輸出的選擇與失敗處理。
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { generateOutline } from '../lib/ai-summarize'
 import type { AppBindings } from '../server/api/types'

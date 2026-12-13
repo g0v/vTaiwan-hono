@@ -1,3 +1,4 @@
+// 驗證各路由的 HTTP 狀態、頁首標題與 SSR 首屏。
 import { describe, it, expect } from 'vite-plus/test'
 import type { RouteRecordRaw } from 'vue-router'
 import { routes } from '#routes-runtime'

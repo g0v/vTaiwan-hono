@@ -1,3 +1,4 @@
+// 驗證公民討論建立紀錄的搜尋與分頁。
 import type { D1Database } from '@cloudflare/workers-types'
 import { describe, expect, it } from 'vite-plus/test'
 import { CIVIC_TALK_EVENT_PAGE_SIZE, listCivicTalkCreationEvents } from '../server/lib/civic-talk'

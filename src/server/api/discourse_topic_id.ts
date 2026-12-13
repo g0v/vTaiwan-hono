@@ -1,3 +1,4 @@
+// 依 ID 提供單一 Discourse 議題資料。
 import { Hono } from 'hono'
 import { corsFor } from './cors'
 import { getTopic } from '../../lib/discourse-server'

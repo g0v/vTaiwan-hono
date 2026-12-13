@@ -1,3 +1,4 @@
+// 驗證瀏覽器返回鍵守衛及 Jitsi 會議離開流程。
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import JitsiView from '../views/JitsiView.vue'
 

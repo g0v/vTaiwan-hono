@@ -1,3 +1,4 @@
+// 提供 Better Auth CLI 生成認證資料表結構的設定入口。
 import type { D1Database } from '@cloudflare/workers-types'
 import { createAuth } from './createAuth'
 

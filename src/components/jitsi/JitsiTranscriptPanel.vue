@@ -10,7 +10,7 @@
           </h3>
         </div>
         <button @click="$emit('close')" class="rounded-lg p-2 transition hover:bg-gray-200 md:hidden" :title="$t('transcript.hideTranscript')">
-          <IconWrapper name="x" :size="20" />
+          <UiIconWrapper name="x" :size="20" />
         </button>
       </div>
 
@@ -49,7 +49,7 @@
     <!-- 逐字稿內容 -->
     <div ref="transcriptContent" class="max-h-[50vh] shrink-0 space-y-2 overflow-y-auto p-4" :class="fontSizeClass">
       <div v-if="Object.keys(transcriptDataEntries).length === 0" class="py-8 text-center text-gray-500">
-        <IconWrapper name="file-text" :size="48" class="mx-auto mb-4 text-gray-300" />
+        <UiIconWrapper name="file-text" :size="48" class="mx-auto mb-4 text-gray-300" />
         <p>{{ $t('transcript.noContent') }}</p>
       </div>
 
@@ -61,10 +61,10 @@
           </div>
           <div class="flex items-center gap-1">
             <button @click="editEntry(index)" class="rounded-sm p-1 transition hover:bg-gray-100" :title="$t('transcript.edit')">
-              <IconWrapper name="edit" :size="14" />
+              <UiIconWrapper name="edit" :size="14" />
             </button>
             <button @click="deleteEntry(index)" class="rounded-sm p-1 text-red-600 transition hover:bg-red-100" :title="$t('transcript.deleteEntry')">
-              <IconWrapper name="trash" :size="14" />
+              <UiIconWrapper name="trash" :size="14" />
             </button>
           </div>
         </div>
@@ -101,7 +101,7 @@
         <div class="flex items-center justify-between border-b border-gray-200 p-6">
           <h3 class="text-xl font-bold text-gray-900">{{ $t('transcript.editEntry') }}</h3>
           <button @click="cancelEdit" class="rounded-lg p-2 transition hover:bg-gray-100" :title="$t('transcript.close')">
-            <IconWrapper name="x" :size="24" />
+            <UiIconWrapper name="x" :size="24" />
           </button>
         </div>
 
@@ -148,8 +148,8 @@
 <script setup lang="ts">
 import { ref, computed, nextTick, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { downloadBlob } from '../lib/download'
-import IconWrapper from './IconWrapper.vue'
+import { downloadBlob } from '../../lib/download'
+import UiIconWrapper from '../ui/UiIconWrapper.vue'
 
 interface TranscriptEntry {
   speaker?: string

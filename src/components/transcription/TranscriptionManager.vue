@@ -55,7 +55,7 @@
     <div v-if="!loading && transcriptions.length > 0" class="space-y-4">
       <h2 class="mb-4 text-xl font-semibold">{{ t('transcriptions.list.title') }}</h2>
 
-      <SearchInput
+      <UiSearchInput
         v-model="search"
         class="mb-4"
         :placeholder="t('transcriptions.search.placeholder')"
@@ -106,13 +106,13 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { hasPermission, responseRequiresStepUp, type AuthSession } from '../client/auth-session'
-import { downloadBlob } from '../lib/download'
-import SearchInput from './SearchInput.vue'
+import { hasPermission, responseRequiresStepUp, type AuthSession } from '../../client/auth-session'
+import { downloadBlob } from '../../lib/download'
+import UiSearchInput from '../ui/UiSearchInput.vue'
 import TranscriptionCard from './TranscriptionCard.vue'
 import TranscriptionOutlineModal from './TranscriptionOutlineModal.vue'
 import TranscriptionVersionsModal from './TranscriptionVersionsModal.vue'
-import { extractMeetingIdFromFilename, formatMeetingId, matchesTranscriptionQuery, type Transcription } from '../lib/transcription-format'
+import { extractMeetingIdFromFilename, formatMeetingId, matchesTranscriptionQuery, type Transcription } from '../../lib/transcription-format'
 
 const { t } = useI18n()
 

@@ -1,3 +1,4 @@
+// 驗證公民討論管理端點的登入要求與請求邊界。
 import { describe, expect, it } from 'vite-plus/test'
 import app from '../index'
 

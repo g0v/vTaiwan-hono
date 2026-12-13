@@ -1,3 +1,4 @@
+// 提供受目的地規則限制的公開讀取代理。
 import { Hono } from 'hono'
 import { corsFor } from './cors'
 import type { AppEnv } from './types'

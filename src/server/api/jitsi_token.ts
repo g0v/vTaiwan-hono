@@ -1,3 +1,4 @@
+// 驗證會議權限並由登入資料簽發 Jitsi 權杖。
 import { Hono } from 'hono'
 import { generateJaasJwt } from '../../lib/jaas-jwt'
 import { getAuthContext, hasPermission } from '../lib/authorization'

@@ -1,3 +1,4 @@
+// 定義管理後台權限矩陣的項目與角色對照。
 import type { AppRole, Permission } from '../client/auth-session'
 
 /**

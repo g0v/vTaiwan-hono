@@ -1,3 +1,4 @@
+// 查詢及更新公民討論資料，並執行濫用回報處理。
 import type { D1Database } from '@cloudflare/workers-types'
 
 export type CivicTalkIssueStatus = 'collecting' | 'summarizing' | 'published'

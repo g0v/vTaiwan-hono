@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import IconWrapper from './IconWrapper.vue'
-import ParticipationLink from './ParticipationLink.vue'
-import discourseApi from '../lib/discourse'
+import UiIconWrapper from '../ui/UiIconWrapper.vue'
+import TopicDetailParticipationLink from './TopicDetailParticipationLink.vue'
+import discourseApi from '../../lib/discourse'
 
 const props = defineProps<{
   topicId: string | number
@@ -148,8 +148,8 @@ onMounted(() => {
               <div class="flex flex-col items-center md:flex-row md:gap-6">
                 <span class="whitespace-nowrap">{{ item.start }}</span>
                 <span v-if="item.end" class="my-vt-2 self-center md:my-0 md:self-auto" aria-hidden="true">
-                  <IconWrapper name="chevron-down" :size="16" color="var(--color-vt-gray-400)" class="md:hidden" />
-                  <IconWrapper name="arrow-right" :size="16" color="var(--color-vt-gray-400)" class="hidden md:block" />
+                  <UiIconWrapper name="chevron-down" :size="16" color="var(--color-vt-gray-400)" class="md:hidden" />
+                  <UiIconWrapper name="arrow-right" :size="16" color="var(--color-vt-gray-400)" class="hidden md:block" />
                 </span>
                 <span v-if="item.end" class="whitespace-nowrap">{{ item.end }}</span>
               </div>
@@ -172,7 +172,7 @@ onMounted(() => {
             </td>
 
             <td class="px-vt-4 py-vt-6 align-top">
-              <ParticipationLink :urllink="item.link" />
+              <TopicDetailParticipationLink :urllink="item.link" />
             </td>
           </tr>
         </tbody>
@@ -184,7 +184,7 @@ onMounted(() => {
         </h3>
         <div class="grid grid-cols-1 gap-vt-2 md:grid-cols-2 lg:grid-cols-3">
           <div v-for="link in plinkList" :key="link.title" class="flex items-start gap-vt-2 text-vt-sm">
-            <IconWrapper :name="link.icon" :size="18" type="teal" />
+            <UiIconWrapper :name="link.icon" :size="18" type="teal" />
             <div>
               <h5 class="inline font-bold text-vt-fg-1">{{ link.title }}</h5>
               <p class="ml-vt-2 inline text-vt-fg-3">{{ link.desc }}</p>
@@ -195,7 +195,7 @@ onMounted(() => {
     </div>
 
     <div v-else class="py-8 text-center">
-      <IconWrapper name="calendar" :size="48" color="#9CA3AF" class="mx-auto mb-4" />
+      <UiIconWrapper name="calendar" :size="48" color="#9CA3AF" class="mx-auto mb-4" />
       <p class="text-gray-500">{{ t('topics.detail.noTimeline') }}</p>
     </div>
   </div>

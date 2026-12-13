@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import IconWrapper from './IconWrapper.vue'
-import TopicDiscussionComment from './TopicDiscussionComment.vue'
-import discourseApi, { type DiscourseTopic } from '../lib/discourse'
-import { sanitizeEmbedHtml } from '../lib/html-sanitizer'
+import UiIconWrapper from '../ui/UiIconWrapper.vue'
+import TopicDetailDiscussionComment from './TopicDetailDiscussionComment.vue'
+import discourseApi, { type DiscourseTopic } from '../../lib/discourse'
+import { sanitizeEmbedHtml } from '../../lib/html-sanitizer'
 
 interface DiscourseEmbedItem {
   title: string
@@ -171,12 +171,12 @@ onMounted(() => {
         <div v-for="(disc, index) in discussionType.embeder as DiscourseEmbedItem[]" :key="index" class="rounded-lg border border-gray-200 bg-white shadow-xs">
           <div class="border-b border-gray-200 p-4">
             <h3 class="flex cursor-pointer items-center text-lg font-semibold">
-              <IconWrapper name="message-circle" :size="20" class="mr-2" />
+              <UiIconWrapper name="message-circle" :size="20" class="mr-2" />
               {{ disc.title }}
             </h3>
           </div>
           <div class="p-4">
-            <TopicDiscussionComment v-if="disc.id" :comment-id="disc.id" :slice="false" />
+            <TopicDetailDiscussionComment v-if="disc.id" :comment-id="disc.id" :slice="false" />
             <div v-else class="py-4 text-center text-gray-500">
               {{ t('topics.detail.loading') }}
             </div>
@@ -188,7 +188,7 @@ onMounted(() => {
         <div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xs">
           <div class="border-b border-gray-200 p-4">
             <h3 class="flex items-center text-lg font-semibold">
-              <IconWrapper name="external-link" :size="20" class="mr-2" />
+              <UiIconWrapper name="external-link" :size="20" class="mr-2" />
               {{ getEmbededTitle(discussionType.type) }}
             </h3>
           </div>
@@ -200,7 +200,7 @@ onMounted(() => {
     </div>
 
     <div v-else class="py-8 text-center">
-      <IconWrapper name="message-circle" :size="48" color="#9CA3AF" class="mx-auto mb-4" />
+      <UiIconWrapper name="message-circle" :size="48" color="#9CA3AF" class="mx-auto mb-4" />
       <p class="text-gray-500">{{ t('topics.detail.noDiscussion') }}</p>
     </div>
   </div>

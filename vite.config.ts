@@ -1,3 +1,4 @@
+// 配置 Worker 的 Vite+ 建置、格式、檢查與測試環境。
 import { defineConfig, lazyPlugins } from 'vite-plus'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'

@@ -1,3 +1,4 @@
+// 以伺服器設定簽發加入指定會議所需的 JaaS 權杖。
 import { SignJWT } from 'jose'
 import type { AppBindings } from '../server/api/types'
 

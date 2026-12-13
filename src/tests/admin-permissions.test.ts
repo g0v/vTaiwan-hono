@@ -1,3 +1,4 @@
+// 驗證後台權限矩陣的角色對照與顯示。
 import { describe, expect, it } from 'vite-plus/test'
 import { createSSRApp } from 'vue'
 import { renderToString } from '@vue/server-renderer'

@@ -1,3 +1,4 @@
+// 驗證改名冷卻期的計算與錯誤辨識。
 import { describe, expect, it } from 'vite-plus/test'
 import { isNameChangeCooldownPayload, NAME_CHANGE_COOLDOWN_DAYS, NAME_CHANGE_COOLDOWN_MS, nameChangeCooldownExpiresAt, nameChangeCooldownRemainingDays } from '../lib/profile-name'
 

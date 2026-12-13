@@ -44,7 +44,7 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { formatMeetingId, renderOutlinePreview, type Transcription } from '../lib/transcription-format'
+import { formatMeetingId, renderOutlinePreview, type Transcription } from '../../lib/transcription-format'
 
 const { t } = useI18n()
 

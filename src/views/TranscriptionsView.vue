@@ -15,7 +15,7 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import TranscriptionManager from '../components/TranscriptionManager.vue'
+import TranscriptionManager from '../components/transcription/TranscriptionManager.vue'
 
 const { t } = useI18n()
 

@@ -9,7 +9,7 @@
           <div v-for="contributor in coreTeam" :key="contributor.id" class="rounded-lg bg-white p-6 text-center shadow-md">
             <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-vt-gray-200">
               <img v-if="contributor.imgURL" :src="contributor.imgURL" :alt="contributor.name" class="h-full w-full rounded-full object-cover" />
-              <IconWrapper v-else name="user" :size="32" color="#9CA3AF" />
+              <UiIconWrapper v-else name="user" :size="32" color="#9CA3AF" />
             </div>
             <h3 class="mb-2 text-xl font-bold">
               <a v-if="contributor.github" :href="contributor.github" target="_blank" rel="noopener noreferrer" class="text-democratic-red hover:underline">{{ contributor.name }}</a>
@@ -29,7 +29,7 @@
           <div v-for="contributor in communityContributors" :key="contributor.id" class="rounded-lg bg-white p-4 text-center shadow-md">
             <div class="mx-auto mb-3 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-vt-gray-200">
               <img v-if="contributor.imgURL" :src="contributor.imgURL" :alt="contributor.name" class="h-full w-full rounded-full object-cover" />
-              <IconWrapper v-else name="user" :size="24" color="#9CA3AF" />
+              <UiIconWrapper v-else name="user" :size="24" color="#9CA3AF" />
             </div>
             <h3 class="mb-2 font-bold">
               <a v-if="contributor.github" :href="contributor.github" target="_blank" rel="noopener noreferrer" class="text-democratic-red hover:underline">{{ contributor.name }}</a>
@@ -60,7 +60,7 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import IconWrapper from '../components/IconWrapper.vue'
+import UiIconWrapper from '../components/ui/UiIconWrapper.vue'
 import { coreTeam, communityContributors } from '../data/contributors'
 
 const { t } = useI18n()

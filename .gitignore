@@ -17,6 +17,9 @@ worker-configuration.d.ts
 # Antigravity CLI workspace state
 .antigravitycli/
 
+# OmO workspace state
+/.omo/
+
 # Git worktrees (local only)
 .worktrees/
 

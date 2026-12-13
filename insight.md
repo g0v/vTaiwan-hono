@@ -88,7 +88,7 @@ iOS Safari 的 `100vh` 同樣是 large viewport，照 A + B 層模型 iPhone 也
 
 **#124**
 
-1. 高度單位由 `vh` 改為 `dvh`／`svh`（`NavBar.vue` 的手機選單已經在用 `100dvh`，有前例；Tailwind v4 內建 `h-dvh`／`h-svh`／`h-lvh`，不需 arbitrary value）。依 #124 影片「工具列不收合」的證據，傾向 `svh`。
+1. 高度單位由 `vh` 改為 `dvh`／`svh`（`AppNavBar.vue` 的手機選單已經在用 `100dvh`，有前例；Tailwind v4 內建 `h-dvh`／`h-svh`／`h-lvh`，不需 arbitrary value）。依 #124 影片「工具列不收合」的證據，傾向 `svh`。
 2. 讓「NavBar + 會議區」剛好等於一個可視畫面，頁面不可捲：根元素改為 `calc(100svh − navbar token)`（單位依第 1 點的結論），iframe 用 `100%` 填滿，而不是再各自算一次 `100vh`。
 3. `/jitsi` 是否該隱藏 `<Footer>`（或至少讓它不影響首屏）——**需使用者裁定**，這會動到 `App.vue` 的共用外框。
 4. `configOverwrite.toolbarConfig.alwaysVisible: true` 讓工具列常駐（key 已確認在白名單內，實機驗一次即可）。

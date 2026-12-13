@@ -1,3 +1,4 @@
+// 將路由渲染為 SSR HTML 靜態殼，並回傳對應的 HTTP 狀態。
 import { renderToString } from '@vue/server-renderer'
 import type { ContentfulStatusCode } from 'hono/utils/http-status'
 import { createVueApp } from '../app'

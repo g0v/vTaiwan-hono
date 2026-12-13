@@ -1,3 +1,4 @@
+// 定義 Worker 綁定與 Hono API 共用的環境型別。
 import type { MeetingRoom } from '../../durable-objects/meeting-room'
 
 import type { D1Database, R2Bucket, Ai } from '@cloudflare/workers-types'

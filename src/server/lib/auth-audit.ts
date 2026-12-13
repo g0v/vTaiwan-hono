@@ -1,3 +1,4 @@
+// 擷取帳號管理動作前的資料，並為成功的回應寫入審計。
 import type { AppBindings } from '../api/types'
 import { auditActionForAdminPath, readAdminActionBody, readAdminSessionToken, readCreatedAuditUser, type AuditAction, type AuditDetail } from '../../lib/audit-log'
 import { findAuditUserIdBySessionToken, findAuditUserTarget, recordAudit, type AuditTarget } from './audit-log'

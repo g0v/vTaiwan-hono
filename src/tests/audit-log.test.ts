@@ -1,3 +1,4 @@
+// 驗證審計事件對照、資料解析、文案與讀取授權。
 import { describe, expect, it } from 'vite-plus/test'
 import app from '../index'
 import zhTW from '../l10n/zh-TW.json'
@@ -61,7 +62,7 @@ describe('變更日誌事件對應（#71）', () => {
     expect(auditActionForAdminPath('/api/auth/admin/set-user-password')).toBe('user.password.set')
   })
 
-  // 兩個端點互為前綴、事件名只差一個字母，調換了不會報錯只會顯示錯文案——相鄰釘住（#74）
+  // 兩個端點互為前綴、事件名只差一個字母，調換了不會報錯只會顯示錯文案——相鄰釘住
   it('撤銷單一工作階段與撤銷全部工作階段是兩個不同事件', () => {
     expect(auditActionForAdminPath('/api/auth/admin/revoke-user-session')).toBe('user.session.revoke')
     expect(auditActionForAdminPath('/api/auth/admin/revoke-user-sessions')).toBe('user.sessions.revoke')
@@ -107,7 +108,7 @@ describe('管理端點請求 body 的審計欄位', () => {
     expect(readAdminActionBody({ userId: 'u1', role: 42 }).role).toBeNull()
   })
 
-  // create-user 入帳後，這個函式也會吃到帶密碼的 body（#74）——只取白名單欄位，密碼不得外流到日誌
+  // create-user 入帳後，這個函式也會吃到帶密碼的 body——只取白名單欄位，密碼不得外流到日誌
   it('只取白名單欄位，create-user 的密碼不會被帶出來', () => {
     const parsed = readAdminActionBody({ email: 'new@example.com', password: 'super-secret', name: 'New', role: 'admin' })
     expect(parsed).toEqual({ userId: null, role: 'admin', reason: null })
