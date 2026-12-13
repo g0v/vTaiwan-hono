@@ -8,7 +8,7 @@
 
 - `GeneralNavBar.vue`、`GeneralFooter.vue`：全站外框；站內導覽資料在 `src/router/nav-links.ts`。
 - `GeneralSocialLogin.vue`：全站登入與個人資料頁共用，也由 `AdminStepUpAuth.vue` 用於複核。
-- `GeneralTranscriptionManager.vue`：公開頁瀏覽和後台維護共用；後台由 `manage` 啟用操作。
+- `TranscriptionManager.vue`：公開頁瀏覽和後台維護共用；後台由 `manage` 啟用操作。
 - `AdminCivicTalkManager.vue`：公民討論分頁、請求、二次驗證與刷新；建立紀錄、回報列表與預覽分別由子元件顯示。
 - `AdminCivicTalkManagerTypes.ts`、`AdminCivicTalkManagerDates.ts`：後台元件共用的資料型別與本地日期格式。
 - `Jitsi*.vue`：會議設定、操作列、離開確認及逐字稿介面；會議狀態仍由 `JitsiView.vue` 協調。
@@ -16,7 +16,7 @@
 
 ## CONVENTIONS
 
-- 全站或跨頁共用（含其專用子元件）用 `General`；只服務一頁的元件用頁名前綴，例如 `Admin`、`Jitsi`、`TopicDetail`。
+- 應用外框元件用 `General`；逐字稿元件統一用 `Transcription`；只服務一頁的元件用頁名前綴，例如 `Admin`、`Jitsi`、`TopicDetail`。
 - 父層提供資料與狀態，子層以具型別的事件回傳使用者動作；只和顯示有關的狀態可留在子元件。
 - 公民討論有跨子元件的表格、分頁與對話框樣式。`AdminCivicTalkManager.css` 由父元件 scoped 載入，`:deep()` 只匹配管理區下的選擇器。
 - 公民討論的事件及回報分頁用 `v-show` 保持掛載；切換分頁時要保留搜尋欄位狀態。

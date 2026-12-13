@@ -219,7 +219,7 @@
           <div class="admin-card">
             <h2 class="mb-vt-1 text-vt-xl font-semibold text-vt-fg-1">{{ t('admin.transcripts.title') }}</h2>
             <p class="mb-vt-4 text-vt-sm text-vt-fg-3">{{ t('admin.transcripts.hint') }}</p>
-            <GeneralTranscriptionManager manage :auth-session="props.authSession" @step-up-required="requireStepUp" />
+            <TranscriptionManager manage :auth-session="props.authSession" @step-up-required="requireStepUp" />
           </div>
         </section>
 
@@ -325,7 +325,7 @@ import GeneralIconWrapper from '../components/GeneralIconWrapper.vue'
 import AdminCivicTalkManager from '../components/AdminCivicTalkManager.vue'
 import GeneralSearchInput from '../components/GeneralSearchInput.vue'
 import AdminStepUpAuth from '../components/AdminStepUpAuth.vue'
-import GeneralTranscriptionManager from '../components/GeneralTranscriptionManager.vue'
+import TranscriptionManager from '../components/TranscriptionManager.vue'
 
 const { t } = useI18n()
 

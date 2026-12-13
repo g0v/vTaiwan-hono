@@ -67,7 +67,7 @@
         {{ t('transcriptions.search.noResults', { query: search.trim() }) }}
       </p>
       <div v-else class="flex flex-col-reverse gap-4">
-        <GeneralTranscriptionCard
+        <TranscriptionCard
           v-for="item in filteredTranscriptions"
           :key="item.meeting_id"
           :item="item"
@@ -86,10 +86,10 @@
     </div>
 
     <!-- 歷史版本彈出視窗（僅管理模式） -->
-    <GeneralTranscriptionVersionsModal v-if="versionsMeetingId" :meeting-id="versionsMeetingId" @close="versionsMeetingId = null" />
+    <TranscriptionVersionsModal v-if="versionsMeetingId" :meeting-id="versionsMeetingId" @close="versionsMeetingId = null" />
 
     <!-- 大綱彈出視窗 -->
-    <GeneralTranscriptionOutlineModal
+    <TranscriptionOutlineModal
       v-if="currentOutlineItem"
       :meeting-id="currentOutlineItem.meeting_id"
       :outline="currentOutlineItem.outline"
@@ -109,9 +109,9 @@ import { useI18n } from 'vue-i18n'
 import { hasPermission, responseRequiresStepUp, type AuthSession } from '../client/auth-session'
 import { downloadBlob } from '../lib/download'
 import GeneralSearchInput from './GeneralSearchInput.vue'
-import GeneralTranscriptionCard from './GeneralTranscriptionCard.vue'
-import GeneralTranscriptionOutlineModal from './GeneralTranscriptionOutlineModal.vue'
-import GeneralTranscriptionVersionsModal from './GeneralTranscriptionVersionsModal.vue'
+import TranscriptionCard from './TranscriptionCard.vue'
+import TranscriptionOutlineModal from './TranscriptionOutlineModal.vue'
+import TranscriptionVersionsModal from './TranscriptionVersionsModal.vue'
 import { extractMeetingIdFromFilename, formatMeetingId, matchesTranscriptionQuery, type Transcription } from '../lib/transcription-format'
 
 const { t } = useI18n()

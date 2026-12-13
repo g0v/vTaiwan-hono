@@ -8,14 +8,14 @@
       </div>
 
       <!-- 公開頁只提供瀏覽：上傳與大綱編輯已集中到 /admin 的逐字稿管理分頁 -->
-      <GeneralTranscriptionManager />
+      <TranscriptionManager />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import GeneralTranscriptionManager from '../components/GeneralTranscriptionManager.vue'
+import TranscriptionManager from '../components/TranscriptionManager.vue'
 
 const { t } = useI18n()
 
