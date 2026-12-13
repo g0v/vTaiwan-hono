@@ -96,13 +96,12 @@ src/
 │   ├── FaqView.vue、ContributorsView.vue、ProfileView.vue
 │   └── Word.vue、HundredChart.vue、Privacy.vue、Terms.vue、NotFound.vue
 ├── components/
-│   ├── NavBar.vue           # 毛玻璃導覽列（RouterLink + mobile state）/ glass header
-│   ├── LanguageSwitcher.vue # 語言切換（zh-TW / en / ja / de）/ locale switcher
-│   ├── Footer.vue、FooterNavLink.vue、FooterLinkIcon.vue  # 深色頁尾 / dark footer
-│   ├── GoogleLogin.vue      # Firebase Google 登入按鈕 / sign-in button
-│   ├── TopicProgress.vue、TopicTimeline.vue、TopicSlide.vue
-│   ├── TopicDiscussion.vue、TopicDiscussionComment.vue     # 議題詳情區塊 / topic detail blocks
-│   ├── ParticipationLink.vue、IconWrapper.vue
+│   ├── admin/              # 後台二次驗證 / step-up authentication
+│   │   └── civicTalk/      # 公民討論管理 / civic talk management
+│   ├── jitsi/              # 即時會議 / meetings
+│   ├── layout/             # AppNavBar、AppFooter 等共用元件 / shared UI
+│   ├── topicDetail/        # 議題詳情 / topic details
+│   └── transcription/      # 逐字稿 / transcripts
 ├── lib/
 │   ├── discourse.ts、discourse-server.ts、discourse-types.ts # Discourse 抓取 / fetch layer
 │   ├── firebase.ts      # Firebase app + Google auth（僅瀏覽器端）/ client-side only

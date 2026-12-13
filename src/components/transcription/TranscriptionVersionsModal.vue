@@ -69,9 +69,9 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { downloadBlob } from '../lib/download'
-import { formatMeetingId } from '../lib/transcription-format'
-import type { TranscriptionVersion } from '../lib/transcription-versions'
+import { downloadBlob } from '../../lib/download'
+import { formatMeetingId } from '../../lib/transcription-format'
+import type { TranscriptionVersion } from '../../lib/transcription-versions'
 
 const { t } = useI18n()
 

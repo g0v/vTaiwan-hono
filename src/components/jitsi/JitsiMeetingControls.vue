@@ -8,7 +8,7 @@
         class="flex items-center justify-center rounded-full border border-gray-300 bg-white p-4 text-gray-600 shadow-lg transition-all duration-300 hover:scale-105 hover:bg-gray-50 hover:text-gray-800"
         :title="$t('transcript.audioSettings')"
       >
-        <GeneralIconWrapper name="settings" :size="24" />
+        <AppIconWrapper name="settings" :size="24" />
         <div
           v-if="isMobile"
           class="absolute top-10 -right-1 z-15 flex h-5 w-5 items-center justify-center rounded-full bg-white text-sm shadow-xs"
@@ -30,7 +30,7 @@
         ]"
         :title="recordButtonTitle"
       >
-        <GeneralIconWrapper :name="isRecordingAudio ? 'square' : 'mic'" :size="24" />
+        <AppIconWrapper :name="isRecordingAudio ? 'square' : 'mic'" :size="24" />
         <div v-if="isRecordingAudio" class="absolute -top-2 -left-2 flex h-6 w-6 items-center justify-center rounded-full border-2 border-red-500 bg-white text-xs font-bold text-red-500">
           {{ recordingTimeLeft }}
         </div>
@@ -67,7 +67,7 @@
         class="audio-settings-button absolute -top-1 -right-1 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-500 shadow-lg transition-all duration-200 hover:scale-110 hover:bg-gray-50 hover:text-gray-700"
         :title="$t('transcript.audioSettings')"
       >
-        <GeneralIconWrapper name="settings" :size="14" />
+        <AppIconWrapper name="settings" :size="14" />
         <div
           v-if="!isMobile"
           class="absolute top-4 -right-1 z-15 flex h-5 w-5 items-center justify-center rounded-full bg-white text-sm shadow-xs"
@@ -87,14 +87,14 @@
       ]"
       :title="showTranscript ? $t('transcript.hideTranscript') : $t('transcript.showTranscript')"
     >
-      <GeneralIconWrapper :name="showTranscript ? 'x' : 'file-text'" :size="24" />
+      <AppIconWrapper :name="showTranscript ? 'x' : 'file-text'" :size="24" />
     </button>
   </div>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import GeneralIconWrapper from './GeneralIconWrapper.vue'
+import AppIconWrapper from '../layout/AppIconWrapper.vue'
 
 const { t } = useI18n()
 

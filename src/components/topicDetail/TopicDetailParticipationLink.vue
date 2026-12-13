@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import GeneralIconWrapper from './GeneralIconWrapper.vue'
+import AppIconWrapper from '../layout/AppIconWrapper.vue'
 
 const props = withDefaults(
   defineProps<{
@@ -124,7 +124,7 @@ watch(() => props.urllink, processLinks)
         :title="item.long"
         class="inline-flex size-vt-8 items-center justify-center rounded-vt-full border border-vt-jade-green/15 bg-vt-green-tint transition-colors hover:bg-vt-jade-green/20"
       >
-        <GeneralIconWrapper :name="item.icon" :size="16" type="teal" />
+        <AppIconWrapper :name="item.icon" :size="16" type="teal" />
         <span class="sr-only">{{ item.text }}</span>
       </a>
     </div>

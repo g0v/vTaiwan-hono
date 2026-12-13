@@ -43,7 +43,7 @@
           rel="noopener noreferrer"
           class="vt-btn vt-btn-primary flex items-center gap-2 rounded-md"
         >
-          <GeneralIconWrapper name="calendar" :size="18" color="#FFFFFF" />
+          <AppIconWrapper name="calendar" :size="18" color="#FFFFFF" />
           <span>{{ t('meetups.calendar.googleCalendar') }}</span>
         </a>
       </div>
@@ -66,7 +66,7 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import GeneralIconWrapper from '../components/GeneralIconWrapper.vue'
+import AppIconWrapper from '../components/layout/AppIconWrapper.vue'
 
 const { t } = useI18n()
 </script>

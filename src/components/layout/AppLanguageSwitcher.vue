@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, inject, onMounted, onUnmounted, ref } from 'vue'
-import { localeKey, supportedLocales, type SupportedLocale } from '../i18n'
+import { localeKey, supportedLocales, type SupportedLocale } from '../../i18n'
 
 // block：是否為區塊（整寬）樣式，用於行動選單
 // dropUp：下拉選單是否往上展開，避免在漢堡選單中往下溢出版面

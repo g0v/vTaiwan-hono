@@ -2,11 +2,11 @@
 import { ref, onMounted, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import GeneralIconWrapper from '../components/GeneralIconWrapper.vue'
-import TopicDetailProgress from '../components/TopicDetailProgress.vue'
-import TopicDetailSlide from '../components/TopicDetailSlide.vue'
-import TopicDetailTimeline from '../components/TopicDetailTimeline.vue'
-import TopicDetailDiscussion from '../components/TopicDetailDiscussion.vue'
+import AppIconWrapper from '../components/layout/AppIconWrapper.vue'
+import TopicDetailProgress from '../components/topicDetail/TopicDetailProgress.vue'
+import TopicDetailSlide from '../components/topicDetail/TopicDetailSlide.vue'
+import TopicDetailTimeline from '../components/topicDetail/TopicDetailTimeline.vue'
+import TopicDetailDiscussion from '../components/topicDetail/TopicDetailDiscussion.vue'
 import discourseApi, { type FormattedTopicData } from '../lib/discourse'
 import { titleForTopicDetail } from '../ssr/heads'
 
@@ -125,7 +125,7 @@ watch(locale, syncTopicTitle)
                 ]"
                 @click="activeTab = 'timeline'"
               >
-                <GeneralIconWrapper name="calendar" :size="16" class="mr-2" />
+                <AppIconWrapper name="calendar" :size="16" class="mr-2" />
                 <span class="hidden md:inline">{{ t('topics.detail.timeline') }}</span>
                 <span class="md:hidden">{{ t('topics.detail.timelineShort') }}</span>
               </button>
@@ -137,7 +137,7 @@ watch(locale, syncTopicTitle)
                 ]"
                 @click="activeTab = 'discussion'"
               >
-                <GeneralIconWrapper name="message-circle" :size="16" class="mr-2" />
+                <AppIconWrapper name="message-circle" :size="16" class="mr-2" />
                 <span class="hidden md:inline">{{ t('topics.detail.discussion') }}</span>
                 <span class="md:hidden">{{ t('topics.detail.discussionShort') }}</span>
               </button>

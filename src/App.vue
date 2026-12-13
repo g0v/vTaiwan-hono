@@ -2,9 +2,9 @@
 import { computed, onMounted, provide, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import GeneralFooter from './components/GeneralFooter.vue'
-import GeneralSocialLogin from './components/GeneralSocialLogin.vue'
-import GeneralNavBar from './components/GeneralNavBar.vue'
+import AppFooter from './components/layout/AppFooter.vue'
+import AppSocialLogin from './components/layout/AppSocialLogin.vue'
+import AppNavBar from './components/layout/AppNavBar.vue'
 import { authClient } from './client/authClient'
 import { loadAuthSession, isAdminSession, type AuthSession } from './client/auth-session'
 import { detectPreferredLocale, isSupportedLocale, localeKey, persistLocale, supportedLocales, type SupportedLocale } from './i18n'
@@ -143,7 +143,7 @@ watch(
 
 <template>
   <div class="flex flex-col font-serif" :class="fitViewport ? 'h-svh overflow-hidden' : 'min-h-screen'">
-    <GeneralNavBar :current="activeNavKey" :user="user" :is-admin="isAdmin" @show-login="showLoginModal = true" @logout="handleLogout" />
+    <AppNavBar :current="activeNavKey" :user="user" :is-admin="isAdmin" @show-login="showLoginModal = true" @logout="handleLogout" />
     <!-- min-h-0：flex 子項預設 min-height:auto，不歸零的話內層 h-full 撐不進剩餘高度 -->
     <div class="flex-1" :class="{ 'min-h-0': fitViewport }">
       <RouterView
@@ -157,7 +157,7 @@ watch(
         @profile-updated="handleProfileUpdated"
       />
     </div>
-    <GeneralFooter v-if="!fitViewport" />
+    <AppFooter v-if="!fitViewport" />
 
     <div
       v-if="showLoginModal"
@@ -180,7 +180,7 @@ watch(
           </button>
         </div>
 
-        <GeneralSocialLogin :in-app="isInApp" />
+        <AppSocialLogin :in-app="isInApp" />
 
         <div class="mt-5 text-center">
           <button type="button" class="font-sans text-vt-sm text-vt-fg-2 hover:text-vt-fg-1" @click="showLoginModal = false">

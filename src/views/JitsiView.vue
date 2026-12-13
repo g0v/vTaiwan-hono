@@ -117,7 +117,7 @@
           {{ $t('jitsi.tipBanner.message') }}
         </div>
         <button @click="dismissJitsiTipBanner" class="ml-2 text-yellow-900/70 transition-colors hover:text-yellow-900" :title="$t('jitsi.tipBanner.dismiss')" aria-label="close">
-          <GeneralIconWrapper name="x" :size="18" />
+          <AppIconWrapper name="x" :size="18" />
         </button>
       </div>
     </div>
@@ -127,11 +127,11 @@
 </template>
 
 <script>
-import JitsiTranscriptPanel from '../components/JitsiTranscriptPanel.vue'
-import GeneralIconWrapper from '../components/GeneralIconWrapper.vue'
-import JitsiAudioSettings from '../components/JitsiAudioSettings.vue'
-import JitsiMeetingControls from '../components/JitsiMeetingControls.vue'
-import JitsiLeaveConfirmation from '../components/JitsiLeaveConfirmation.vue'
+import JitsiTranscriptPanel from '../components/jitsi/JitsiTranscriptPanel.vue'
+import AppIconWrapper from '../components/layout/AppIconWrapper.vue'
+import JitsiAudioSettings from '../components/jitsi/JitsiAudioSettings.vue'
+import JitsiMeetingControls from '../components/jitsi/JitsiMeetingControls.vue'
+import JitsiLeaveConfirmation from '../components/jitsi/JitsiLeaveConfirmation.vue'
 import { useI18n } from 'vue-i18n'
 import { supportedLocales } from '../i18n'
 import { hasPermission } from '../client/auth-session'
@@ -141,7 +141,7 @@ import { meetingMethods } from './JitsiViewMeetingConnection'
 // SSR 保護：此模組頂層不存取瀏覽器 API
 export default {
   name: 'JitsiView',
-  components: { JitsiTranscriptPanel, GeneralIconWrapper, JitsiAudioSettings, JitsiMeetingControls, JitsiLeaveConfirmation },
+  components: { JitsiTranscriptPanel, AppIconWrapper, JitsiAudioSettings, JitsiMeetingControls, JitsiLeaveConfirmation },
 
   props: {
     authSession: { type: Object, required: false, default: null },

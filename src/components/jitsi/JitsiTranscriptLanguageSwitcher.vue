@@ -33,7 +33,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { supportedLocales, type SupportedLocale } from '../i18n'
+import { supportedLocales, type SupportedLocale } from '../../i18n'
 
 const props = defineProps<{
   modelValue: SupportedLocale

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, inject } from 'vue'
 import { useI18n } from 'vue-i18n'
-import GeneralFooterLinkIcon from './GeneralFooterLinkIcon.vue'
-import GeneralFooterNavLink from './GeneralFooterNavLink.vue'
-import { localeKey, supportedLocales, type SupportedLocale } from '../i18n'
-import { contact, legal, type FooterContactItem } from '../router/nav-links'
+import AppFooterLinkIcon from './AppFooterLinkIcon.vue'
+import AppFooterNavLink from './AppFooterNavLink.vue'
+import { localeKey, supportedLocales, type SupportedLocale } from '../../i18n'
+import { contact, legal, type FooterContactItem } from '../../router/nav-links'
 
 type FooterIconName = 'mastodon' | 'facebook' | 'x' | 'instagram' | 'linkedin' | 'hackmd' | 'mail' | 'calendar' | 'document'
 
@@ -67,12 +67,12 @@ function contactIcon(item: FooterContactItem): FooterIconName {
           </div>
           <ul class="m-0 flex list-none flex-col gap-0.5 p-0">
             <li v-for="item in connect" :key="item.label">
-              <GeneralFooterNavLink :href="item.href" external>
+              <AppFooterNavLink :href="item.href" external>
                 <template #icon>
-                  <GeneralFooterLinkIcon :name="connectIcons[item.label]" />
+                  <AppFooterLinkIcon :name="connectIcons[item.label]" />
                 </template>
                 {{ item.label }}
-              </GeneralFooterNavLink>
+              </AppFooterNavLink>
             </li>
           </ul>
         </div>
@@ -85,12 +85,12 @@ function contactIcon(item: FooterContactItem): FooterIconName {
           </div>
           <ul class="m-0 flex list-none flex-col gap-0.5 p-0">
             <li v-for="item in contact" :key="item.to ?? item.href">
-              <GeneralFooterNavLink :to="item.to" :href="item.href">
+              <AppFooterNavLink :to="item.to" :href="item.href">
                 <template #icon>
-                  <GeneralFooterLinkIcon :name="contactIcon(item)" />
+                  <AppFooterLinkIcon :name="contactIcon(item)" />
                 </template>
                 {{ item.labelKey ? t(item.labelKey) : item.label }}
-              </GeneralFooterNavLink>
+              </AppFooterNavLink>
             </li>
           </ul>
         </div>

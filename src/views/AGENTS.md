@@ -7,9 +7,9 @@
 ## WHERE TO LOOK
 
 - `src/router/routes.server.ts`：靜態頁面與別名；`src/router/routes.ts`、`src/ssr/heads.ts`：頁首和狀態碼。
-- `AdminView.vue`：後台頁面守衛、分頁、二次驗證倒數；公民討論交給 `src/components/AdminCivicTalkManager.vue`。
+- `AdminView.vue`：後台頁面守衛、分頁、二次驗證倒數；公民討論交給 `src/components/admin/civicTalk/AdminCivicTalkManager.vue`。
 - `TranscriptionsView.vue`：公開逐字稿頁，以不帶 `manage` 的 `TranscriptionManager` 提供瀏覽。
-- `TopicDetailView.vue`：根據路由決定議題，並組合 `src/components/TopicDetail*.vue`。
+- `TopicDetailView.vue`：根據路由決定議題，並組合 `src/components/topicDetail/TopicDetail*.vue`。
 - `JitsiView.vue`：Jitsi 頁面狀態、加入與退出會議、iframe、逐字稿抽屜及子元件的事件協調。
 - `JitsiViewMeetingConnection.ts`：會議日期、WebSocket 連線與逐字稿同步方法。
 - `JitsiViewAudioRecording.ts`：錄音生命週期、通知與轉錄佇列方法。

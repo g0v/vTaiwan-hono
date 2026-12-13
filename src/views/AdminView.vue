@@ -68,7 +68,7 @@
           </p>
 
           <template v-else>
-            <GeneralSearchInput v-model="memberQuery" :placeholder="t('admin.search.placeholder.members')" :label="t('admin.search.label')" :clear-label="t('admin.search.clear')" />
+            <AppSearchInput v-model="memberQuery" :placeholder="t('admin.search.placeholder.members')" :label="t('admin.search.label')" :clear-label="t('admin.search.clear')" />
 
             <div class="admin-card">
               <div class="mb-vt-4 flex flex-wrap items-center justify-between gap-vt-2">
@@ -156,7 +156,7 @@
                     </td>
                     <td v-for="p in permKeys" :key="p" class="px-vt-3 py-vt-3 text-center" :data-label="t('admin.perms.' + p)">
                       <span v-if="roleHasPermission(role, p)" class="flex justify-center" role="img" :aria-label="t('admin.perms.' + p) + ' — ' + t(roleLabelKey(role))">
-                        <GeneralIconWrapper name="circle-check-big" :size="18" type="primary" aria-hidden="true" />
+                        <AppIconWrapper name="circle-check-big" :size="18" type="primary" aria-hidden="true" />
                       </span>
                       <span v-else aria-hidden="true">—</span>
                     </td>
@@ -179,7 +179,7 @@
               <button type="button" class="admin-btn-ghost" :disabled="logsLoading" @click="loadLogs">{{ t('admin.logs.refresh') }}</button>
             </div>
             <p class="mb-vt-4 text-vt-sm text-vt-fg-3">{{ t('admin.logs.hint', { n: AUDIT_LOG_LIMIT }) }}</p>
-            <GeneralSearchInput v-model="logQuery" class="mb-vt-4" :placeholder="t('admin.search.placeholder.logs')" :label="t('admin.search.label')" :clear-label="t('admin.search.clear')" />
+            <AppSearchInput v-model="logQuery" class="mb-vt-4" :placeholder="t('admin.search.placeholder.logs')" :label="t('admin.search.label')" :clear-label="t('admin.search.clear')" />
 
             <p v-if="logsLoading" class="py-vt-6 text-center text-vt-sm text-vt-fg-3">{{ t('admin.logs.loading') }}</p>
             <p v-else-if="logsError" class="py-vt-6 text-center text-vt-sm text-vt-democratic-red">{{ logsError }}</p>
@@ -321,11 +321,11 @@ import { authClient } from '../client/authClient'
 import { isAdminSession, isSessionNotFreshPayload, isSuperAdminSession, isWrongAccountAfterStepUp, responseRequiresStepUp, type AppRole, type AuthSession } from '../client/auth-session'
 import { ADMIN_PERMISSION_DISPLAY_KEYS, roleHasDisplayedPermission, type AdminPermissionDisplayKey } from '../lib/admin-permissions'
 import { auditActionLabelKey, AUDIT_LOG_LIMIT, restoreCommandFor, type AuditEntry } from '../lib/audit-log'
-import GeneralIconWrapper from '../components/GeneralIconWrapper.vue'
-import AdminCivicTalkManager from '../components/AdminCivicTalkManager.vue'
-import GeneralSearchInput from '../components/GeneralSearchInput.vue'
-import AdminStepUpAuth from '../components/AdminStepUpAuth.vue'
-import TranscriptionManager from '../components/TranscriptionManager.vue'
+import AppIconWrapper from '../components/layout/AppIconWrapper.vue'
+import AdminCivicTalkManager from '../components/admin/civicTalk/AdminCivicTalkManager.vue'
+import AppSearchInput from '../components/layout/AppSearchInput.vue'
+import AdminStepUpAuth from '../components/admin/AdminStepUpAuth.vue'
+import TranscriptionManager from '../components/transcription/TranscriptionManager.vue'
 
 const { t } = useI18n()
 

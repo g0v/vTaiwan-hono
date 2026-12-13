@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ExternalLink } from 'lucide-vue-next'
-import type { AuthSession } from '../client/auth-session'
+import type { AuthSession } from '../../../client/auth-session'
 import type { AbuseReport } from './AdminCivicTalkManagerTypes'
 import { formatDate } from './AdminCivicTalkManagerDates'
 
