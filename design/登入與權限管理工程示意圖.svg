@@ -398,5 +398,5 @@
 
   <!-- ══════════════ 頁尾 ══════════════ -->
   <text class="tiny" x="40" y="2424">繪製依據（main 分支原始碼）：src/index.ts ・ src/server/api/{auth,admin,transcription,jitsi_token,meeting,cors,types}.ts ・ src/server/lib/{createAuth,authorization,step-up,audit-log,auth-audit}.ts</text>
-  <text class="tiny" x="40" y="2444">src/lib/{audit-log,transcription-versions}.ts ・ src/client/{auth-session,authClient}.ts ・ src/App.vue ・ src/views/AdminView.vue ・ src/components/{layout/AppSocialLogin,admin/AdminStepUpAuth}.vue ・ src/router/routes.server.ts ・ wrangler.jsonc ・ migrations/</text>
+  <text class="tiny" x="40" y="2444">src/lib/{audit-log,transcription-versions}.ts ・ src/client/{auth-session,authClient}.ts ・ src/App.vue ・ src/views/AdminView.vue ・ src/components/{ui/UiSocialLogin,admin/AdminStepUpAuth}.vue ・ src/router/routes.server.ts ・ wrangler.jsonc ・ migrations/</text>
 </svg>

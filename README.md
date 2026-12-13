@@ -99,9 +99,10 @@ src/
 │   ├── admin/              # 後台二次驗證 / step-up authentication
 │   │   └── civicTalk/      # 公民討論管理 / civic talk management
 │   ├── jitsi/              # 即時會議 / meetings
-│   ├── layout/             # AppNavBar、AppFooter 等共用元件 / shared UI
+│   ├── layout/             # AppNavBar、AppFooter 等應用外框 / app layout
 │   ├── topicDetail/        # 議題詳情 / topic details
-│   └── transcription/      # 逐字稿 / transcripts
+│   ├── transcription/      # 逐字稿 / transcripts
+│   └── ui/                 # UiSearchInput 等共用元件 / shared UI
 ├── lib/
 │   ├── discourse.ts、discourse-server.ts、discourse-types.ts # Discourse 抓取 / fetch layer
 │   ├── firebase.ts      # Firebase app + Google auth（僅瀏覽器端）/ client-side only

@@ -2,7 +2,7 @@
 import { ref, onMounted, onUnmounted, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import AppIconWrapper from '../components/layout/AppIconWrapper.vue'
+import UiIconWrapper from '../components/ui/UiIconWrapper.vue'
 import { copyTextToClipboard } from '../lib/clipboard'
 import discourseApi, { type FormattedTopicData } from '../lib/discourse'
 import { parseBookmarkedTopicIds, toggleBookmarkedTopicId, TOPIC_BOOKMARKS_STORAGE_KEY } from '../lib/topic-bookmarks'
@@ -230,18 +230,18 @@ onUnmounted(() => {
         <p class="mb-8 max-w-2xl text-left text-gray-600">{{ t('topics.recentDesc') }}</p>
 
         <div v-if="loading" class="py-8 text-center">
-          <AppIconWrapper name="calendar" :size="48" color="#9CA3AF" class="mx-auto mb-4" />
+          <UiIconWrapper name="calendar" :size="48" color="#9CA3AF" class="mx-auto mb-4" />
           <p class="text-gray-500">{{ t('common.loading') }}</p>
         </div>
         <div v-else-if="recentTopics.length > 0" class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3">
           <div v-for="topic in recentTopics" :key="topic.id" class="vt-topic-card min-h-[260px] max-w-sm cursor-pointer p-6" @click="goToTopic(topic)">
             <div class="vt-topic-card-arrow">
-              <AppIconWrapper name="arrow-up-right" :size="14" type="primary" />
+              <UiIconWrapper name="arrow-up-right" :size="14" type="primary" />
             </div>
 
             <div class="mb-5 flex items-start gap-4 pr-10">
               <div class="vt-topic-bubble vt-topic-bubble-red">
-                <AppIconWrapper name="message-circle" :size="24" type="primary" />
+                <UiIconWrapper name="message-circle" :size="24" type="primary" />
               </div>
               <div class="min-w-0">
                 <h3 class="mb-2 line-clamp-2 text-[19px] leading-tight font-bold tracking-[-0.01em] text-vt-gray-800">
@@ -263,18 +263,18 @@ onUnmounted(() => {
 
             <div class="vt-topic-card-footer mt-auto flex-wrap">
               <span class="vt-topic-stat">
-                <AppIconWrapper name="message-circle" :size="14" />
+                <UiIconWrapper name="message-circle" :size="14" />
                 <span>{{ topic.posts_count || 0 }}</span>
               </span>
               <span class="vt-topic-stat">
-                <AppIconWrapper name="eye" :size="14" />
+                <UiIconWrapper name="eye" :size="14" />
                 <span>{{ topic.views || 0 }}</span>
               </span>
             </div>
           </div>
         </div>
         <div v-else class="py-8 text-center">
-          <AppIconWrapper name="calendar" :size="48" color="#9CA3AF" class="mx-auto mb-4" />
+          <UiIconWrapper name="calendar" :size="48" color="#9CA3AF" class="mx-auto mb-4" />
           <p class="text-gray-500">{{ t('topics.noRecent') }}</p>
         </div>
       </div>
@@ -292,9 +292,9 @@ onUnmounted(() => {
               :placeholder="t('topics.search.placeholder')"
               class="w-full min-w-64 rounded-lg border border-gray-300 bg-white px-4 py-3 pr-12 pl-12 text-gray-900 focus:ring-2 focus:ring-jade-green focus:outline-hidden"
             />
-            <AppIconWrapper name="search" :size="20" class="absolute top-1/2 left-4 -translate-y-1/2 transform text-gray-400" />
+            <UiIconWrapper name="search" :size="20" class="absolute top-1/2 left-4 -translate-y-1/2 transform text-gray-400" />
             <button v-if="searchQuery" class="absolute top-1/2 right-4 -translate-y-1/2 transform text-gray-400 transition-colors hover:text-gray-600" @click="clearSearch">
-              <AppIconWrapper name="x" :size="16" />
+              <UiIconWrapper name="x" :size="16" />
             </button>
           </div>
         </div>
@@ -318,7 +318,7 @@ onUnmounted(() => {
             ]"
             @click="toggleBookmarksOnly"
           >
-            <AppIconWrapper name="bookmark" :size="18" :class="showBookmarksOnly ? 'fill-white' : 'fill-none'" />
+            <UiIconWrapper name="bookmark" :size="18" :class="showBookmarksOnly ? 'fill-white' : 'fill-none'" />
             <span>{{ t('topics.bookmarks.myBookmarks') }}</span>
           </button>
         </div>
@@ -334,7 +334,7 @@ onUnmounted(() => {
             </option>
           </select>
           <span class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 transform">
-            <AppIconWrapper name="chevron-down" :size="20" />
+            <UiIconWrapper name="chevron-down" :size="20" />
           </span>
         </div>
       </div>
@@ -360,12 +360,12 @@ onUnmounted(() => {
           <div v-if="filteredTopicsBigImg.length > 0" class="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
             <div v-for="topic in filteredTopicsBigImg" :key="topic.id" class="vt-topic-card min-h-[320px] w-full p-6">
               <RouterLink :to="`/topic/${topic.routeName}`" class="vt-topic-card-arrow" :aria-label="topic.title">
-                <AppIconWrapper name="arrow-up-right" :size="14" type="primary" />
+                <UiIconWrapper name="arrow-up-right" :size="14" type="primary" />
               </RouterLink>
 
               <div class="mb-5 flex items-start gap-4 pr-10">
                 <div class="vt-topic-bubble vt-topic-bubble-red">
-                  <AppIconWrapper name="message-circle" :size="24" type="primary" />
+                  <UiIconWrapper name="message-circle" :size="24" type="primary" />
                 </div>
                 <div class="min-w-0">
                   <h3 class="mb-2 line-clamp-2 text-2xl leading-tight font-bold tracking-[-0.01em] text-vt-gray-800">
@@ -390,15 +390,15 @@ onUnmounted(() => {
 
                 <div class="mb-4 grid grid-cols-3 gap-2 text-xs text-vt-fg-2 sm:flex sm:flex-wrap">
                   <span class="vt-topic-pill">
-                    <AppIconWrapper name="message-circle" :size="16" />
+                    <UiIconWrapper name="message-circle" :size="16" />
                     <span>{{ topic.posts_count || 0 }}</span>
                   </span>
                   <span class="vt-topic-pill">
-                    <AppIconWrapper name="eye" :size="16" />
+                    <UiIconWrapper name="eye" :size="16" />
                     <span>{{ topic.views || 0 }}</span>
                   </span>
                   <span class="vt-topic-pill">
-                    <AppIconWrapper name="calendar" :size="16" />
+                    <UiIconWrapper name="calendar" :size="16" />
                     <span>{{ formatDate(topic.created_at || topic.last_posted_at) }}</span>
                   </span>
                 </div>
@@ -421,13 +421,13 @@ onUnmounted(() => {
           <div v-if="filteredTopicsSmallImg.length > 0" class="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
             <div v-for="topic in filteredTopicsSmallImg" :key="topic.id" class="vt-topic-card min-h-[190px] cursor-pointer p-5" @click="goToTopic(topic)">
               <div class="vt-topic-card-arrow">
-                <AppIconWrapper name="arrow-up-right" :size="14" type="primary" />
+                <UiIconWrapper name="arrow-up-right" :size="14" type="primary" />
               </div>
 
               <div class="mb-4 flex items-start gap-3 pr-10">
                 <div v-if="topic.cover" class="vt-topic-cover-thumb" :style="{ backgroundImage: `url(${topic.cover})` }" />
                 <div v-else class="vt-topic-bubble vt-topic-bubble-red vt-topic-bubble-sm">
-                  <AppIconWrapper name="message-circle" :size="18" type="primary" />
+                  <UiIconWrapper name="message-circle" :size="18" type="primary" />
                 </div>
                 <div class="min-w-0">
                   <h3 class="mb-2 line-clamp-2 text-[17px] leading-tight font-bold tracking-[-0.01em] text-vt-gray-800">
@@ -447,18 +447,18 @@ onUnmounted(() => {
 
                 <div class="mb-4 flex flex-wrap items-center gap-2 text-xs text-vt-fg-2">
                   <span class="vt-topic-pill">
-                    <AppIconWrapper name="message-circle" :size="12" />
+                    <UiIconWrapper name="message-circle" :size="12" />
                     <span>{{ topic.posts_count || 0 }}</span>
                   </span>
                   <span class="vt-topic-pill">
-                    <AppIconWrapper name="eye" :size="12" />
+                    <UiIconWrapper name="eye" :size="12" />
                     <span>{{ topic.views || 0 }}</span>
                   </span>
                 </div>
 
                 <div class="vt-topic-card-footer mt-auto text-xs text-vt-fg-3">
                   <div class="flex items-center gap-1 whitespace-nowrap">
-                    <AppIconWrapper name="calendar" :size="10" />
+                    <UiIconWrapper name="calendar" :size="10" />
                     <span>{{ formatDate(topic.created_at) }}</span>
                   </div>
                   <div class="flex items-center gap-1">
@@ -468,7 +468,7 @@ onUnmounted(() => {
                       :aria-label="t('topics.actions.share')"
                       @click.stop="shareTopic(topic)"
                     >
-                      <AppIconWrapper name="share-2" :size="12" />
+                      <UiIconWrapper name="share-2" :size="12" />
                     </button>
                     <button
                       class="vt-topic-pill p-1 transition-colors"
@@ -477,7 +477,7 @@ onUnmounted(() => {
                       :aria-pressed="isBookmarked(topic)"
                       @click.stop="bookmarkTopic(topic)"
                     >
-                      <AppIconWrapper name="bookmark" :size="12" :class="isBookmarked(topic) ? 'fill-democratic-red text-democratic-red' : 'text-gray-400 hover:text-democratic-red'" />
+                      <UiIconWrapper name="bookmark" :size="12" :class="isBookmarked(topic) ? 'fill-democratic-red text-democratic-red' : 'text-gray-400 hover:text-democratic-red'" />
                     </button>
                   </div>
                 </div>
@@ -487,7 +487,7 @@ onUnmounted(() => {
         </div>
 
         <div v-else class="py-12 text-center">
-          <AppIconWrapper :name="searchQuery ? 'search' : 'message-circle'" :size="64" color="#9CA3AF" class="mx-auto mb-4" />
+          <UiIconWrapper :name="searchQuery ? 'search' : 'message-circle'" :size="64" color="#9CA3AF" class="mx-auto mb-4" />
           <p class="text-lg text-gray-500">
             {{ searchQuery ? t('topics.search.noResults') : t('topics.list.empty') }}
           </p>
@@ -505,7 +505,7 @@ onUnmounted(() => {
     role="status"
     aria-live="polite"
   >
-    <AppIconWrapper name="circle-check-big" :size="18" color="currentColor" aria-hidden="true" />
+    <UiIconWrapper name="circle-check-big" :size="18" color="currentColor" aria-hidden="true" />
     <span>{{ shareStatus }}</span>
   </div>
 </template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import AppIconWrapper from '../layout/AppIconWrapper.vue'
+import UiIconWrapper from '../ui/UiIconWrapper.vue'
 import discourseApi from '../../lib/discourse'
 import { sanitizeEmbedHtml, sanitizeUntrustedHtml } from '../../lib/html-sanitizer'
 
@@ -103,7 +103,7 @@ watch(
     <div class="px-vt-4">
       <div class="mx-auto max-w-5xl">
         <h2 class="mb-vt-4 flex items-center justify-center gap-vt-2 font-vt-serif text-vt-xl font-bold">
-          <AppIconWrapper name="info" :size="20" type="primary" />
+          <UiIconWrapper name="info" :size="20" type="primary" />
           {{ t('topics.detail.introduction') }}
         </h2>
 

@@ -7,7 +7,7 @@
 ## WHERE TO LOOK
 
 - `layout/AppNavBar.vue`、`layout/AppFooter.vue`：全站外框；站內導覽資料在 `src/router/nav-links.ts`。
-- `layout/AppSocialLogin.vue`：全站登入與個人資料頁共用，也由 `admin/AdminStepUpAuth.vue` 用於複核。
+- `ui/UiSocialLogin.vue`：全站登入與個人資料頁共用，也由 `admin/AdminStepUpAuth.vue` 用於複核。
 - `transcription/TranscriptionManager.vue`：公開頁瀏覽和後台維護共用；後台由 `manage` 啟用操作。
 - `admin/civicTalk/AdminCivicTalkManager.vue`：公民討論分頁、請求、二次驗證與刷新；建立紀錄、回報列表與預覽分別由子元件顯示。
 - `admin/civicTalk/AdminCivicTalkManagerTypes.ts`、`admin/civicTalk/AdminCivicTalkManagerDates.ts`：後台元件共用的資料型別與本地日期格式。
@@ -16,7 +16,7 @@
 
 ## CONVENTIONS
 
-- 依元件前綴分目錄。應用外框元件使用前綴 `App`；逐字稿元件統一用 `Transcription`；只服務一頁的元件用頁名前綴，例如 `Admin`、`Jitsi`、`TopicDetail`。
+- 依元件前綴分目錄。應用外框元件使用前綴 `App`；跨頁共用介面元件放在 `ui/`，使用前綴 `Ui`；逐字稿元件統一用 `Transcription`；只服務一頁的元件用頁名前綴，例如 `Admin`、`Jitsi`、`TopicDetail`。
 - 父層提供資料與狀態，子層以具型別的事件回傳使用者動作；只和顯示有關的狀態可留在子元件。
 - 公民討論有跨子元件的表格、分頁與對話框樣式。`admin/civicTalk/AdminCivicTalkManager.css` 由父元件 scoped 載入，`:deep()` 只匹配管理區下的選擇器。
 - 公民討論的事件及回報分頁用 `v-show` 保持掛載；切換分頁時要保留搜尋欄位狀態。

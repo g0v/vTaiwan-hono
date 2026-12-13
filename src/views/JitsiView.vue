@@ -117,7 +117,7 @@
           {{ $t('jitsi.tipBanner.message') }}
         </div>
         <button @click="dismissJitsiTipBanner" class="ml-2 text-yellow-900/70 transition-colors hover:text-yellow-900" :title="$t('jitsi.tipBanner.dismiss')" aria-label="close">
-          <AppIconWrapper name="x" :size="18" />
+          <UiIconWrapper name="x" :size="18" />
         </button>
       </div>
     </div>
@@ -128,7 +128,7 @@
 
 <script>
 import JitsiTranscriptPanel from '../components/jitsi/JitsiTranscriptPanel.vue'
-import AppIconWrapper from '../components/layout/AppIconWrapper.vue'
+import UiIconWrapper from '../components/ui/UiIconWrapper.vue'
 import JitsiAudioSettings from '../components/jitsi/JitsiAudioSettings.vue'
 import JitsiMeetingControls from '../components/jitsi/JitsiMeetingControls.vue'
 import JitsiLeaveConfirmation from '../components/jitsi/JitsiLeaveConfirmation.vue'
@@ -141,7 +141,7 @@ import { meetingMethods } from './JitsiViewMeetingConnection'
 // SSR 保護：此模組頂層不存取瀏覽器 API
 export default {
   name: 'JitsiView',
-  components: { JitsiTranscriptPanel, AppIconWrapper, JitsiAudioSettings, JitsiMeetingControls, JitsiLeaveConfirmation },
+  components: { JitsiTranscriptPanel, UiIconWrapper, JitsiAudioSettings, JitsiMeetingControls, JitsiLeaveConfirmation },
 
   props: {
     authSession: { type: Object, required: false, default: null },

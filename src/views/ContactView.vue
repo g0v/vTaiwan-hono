@@ -13,14 +13,14 @@
           <!-- vTaiwan 工作組 Book -->
           <div class="rounded-lg bg-white p-8 shadow-lg">
             <div class="mb-6 flex items-center">
-              <AppIconWrapper name="book-open" :size="32" color="#D82000" />
+              <UiIconWrapper name="book-open" :size="32" color="#D82000" />
               <h2 class="ml-3 text-2xl font-bold text-gray-900">{{ t('contact.workingGroup.title') }}</h2>
             </div>
             <p class="mb-6 text-gray-600">
               {{ t('contact.workingGroup.description') }}
             </p>
             <a href="https://g0v.hackmd.io/@tmonk/rJHYWR9S4/%2Ff9c4pS_TQjClh0g6wCJ8iw?type=book" target="_blank" rel="noopener noreferrer" class="vt-btn vt-btn-primary inline-flex items-center">
-              <AppIconWrapper name="external-link" :size="20" class="mr-2" color="white" />
+              <UiIconWrapper name="external-link" :size="20" class="mr-2" color="white" />
               {{ t('contact.workingGroup.button') }}
             </a>
           </div>
@@ -28,7 +28,7 @@
           <!-- g0v Slack 頻道 -->
           <div class="rounded-lg bg-white p-8 shadow-lg">
             <div class="mb-6 flex items-center">
-              <AppIconWrapper name="message-circle" :size="32" color="#D82000" />
+              <UiIconWrapper name="message-circle" :size="32" color="#D82000" />
               <h2 class="ml-3 text-2xl font-bold text-gray-900">{{ t('contact.slack.title') }}</h2>
             </div>
             <p class="mb-6 text-gray-600">
@@ -36,7 +36,7 @@
             </p>
             <div class="space-y-4">
               <div class="flex items-center rounded-lg bg-gray-50 p-4">
-                <AppIconWrapper name="hash" :size="20" color="#D82000" />
+                <UiIconWrapper name="hash" :size="20" color="#D82000" />
                 <span class="ml-3 font-medium text-gray-900">{{ t('contact.slack.channel') }}</span>
               </div>
               <p class="text-sm text-gray-500">
@@ -49,7 +49,7 @@
               rel="noopener noreferrer"
               class="vt-btn vt-btn-primary mt-4 inline-flex items-center rounded-lg px-6 py-3 font-medium transition duration-200"
             >
-              <AppIconWrapper name="slack" :size="20" class="mr-2" color="#FFFFFF" />
+              <UiIconWrapper name="slack" :size="20" class="mr-2" color="#FFFFFF" />
               {{ t('contact.slack.button') }}
             </a>
           </div>
@@ -60,7 +60,7 @@
           <h2 class="mb-6 text-2xl font-bold text-gray-900">{{ t('contact.otherMethods.title') }}</h2>
           <div class="grid gap-6 md:grid-cols-3">
             <div class="text-center">
-              <AppIconWrapper name="github" :size="32" color="#D82000" class="mx-auto mb-3" />
+              <UiIconWrapper name="github" :size="32" color="#D82000" class="mx-auto mb-3" />
               <h3 class="mb-2 font-semibold text-gray-900">{{ t('contact.otherMethods.github.title') }}</h3>
               <p class="mb-3 text-sm text-gray-600">{{ t('contact.otherMethods.github.description') }}</p>
               <a href="https://github.com/orgs/g0v/projects/2" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-democratic-red hover:text-red-700">
@@ -68,7 +68,7 @@
               </a>
             </div>
             <div class="text-center">
-              <AppIconWrapper name="mail" :size="32" color="#D82000" class="mx-auto mb-3" />
+              <UiIconWrapper name="mail" :size="32" color="#D82000" class="mx-auto mb-3" />
               <h3 class="mb-2 font-semibold text-gray-900">{{ t('contact.otherMethods.email.title') }}</h3>
               <p class="mb-3 text-sm text-gray-600">{{ t('contact.otherMethods.email.description') }}</p>
               <a href="mailto:info@vtaiwan.tw" class="text-sm font-medium text-democratic-red hover:text-red-700">
@@ -76,7 +76,7 @@
               </a>
             </div>
             <div class="text-center">
-              <AppIconWrapper name="calendar" :size="32" color="#D82000" class="mx-auto mb-3" />
+              <UiIconWrapper name="calendar" :size="32" color="#D82000" class="mx-auto mb-3" />
               <h3 class="mb-2 font-semibold text-gray-900">{{ t('contact.otherMethods.meetups.title') }}</h3>
               <p class="mb-3 text-sm text-gray-600">{{ t('contact.otherMethods.meetups.description') }}</p>
               <RouterLink to="/meetups" class="text-sm font-medium text-democratic-red hover:text-red-700">
@@ -99,7 +99,7 @@
               rel="noopener noreferrer"
               class="inline-flex items-center rounded-lg bg-white px-6 py-3 font-medium text-democratic-red transition duration-200 hover:bg-gray-100"
             >
-              <AppIconWrapper name="book-open" :size="20" type="primary" class="mr-2" />
+              <UiIconWrapper name="book-open" :size="20" type="primary" class="mr-2" />
               {{ t('contact.cta.workingGroup') }}
             </a>
             <a
@@ -108,7 +108,7 @@
               rel="noopener noreferrer"
               class="group vt-btn vt-btn-primary inline-flex items-center rounded-lg border-2 px-6 py-3 font-medium transition duration-200 hover:bg-white hover:text-democratic-red"
             >
-              <AppIconWrapper name="slack" :size="20" class="mr-2 stroke-white group-hover:stroke-democratic-red" />
+              <UiIconWrapper name="slack" :size="20" class="mr-2 stroke-white group-hover:stroke-democratic-red" />
               {{ t('contact.cta.slack') }}
             </a>
           </div>
@@ -120,7 +120,7 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import AppIconWrapper from '../components/layout/AppIconWrapper.vue'
+import UiIconWrapper from '../components/ui/UiIconWrapper.vue'
 
 const { t } = useI18n()
 </script>

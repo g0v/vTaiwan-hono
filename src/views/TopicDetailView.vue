@@ -2,7 +2,7 @@
 import { ref, onMounted, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import AppIconWrapper from '../components/layout/AppIconWrapper.vue'
+import UiIconWrapper from '../components/ui/UiIconWrapper.vue'
 import TopicDetailProgress from '../components/topicDetail/TopicDetailProgress.vue'
 import TopicDetailSlide from '../components/topicDetail/TopicDetailSlide.vue'
 import TopicDetailTimeline from '../components/topicDetail/TopicDetailTimeline.vue'
@@ -125,7 +125,7 @@ watch(locale, syncTopicTitle)
                 ]"
                 @click="activeTab = 'timeline'"
               >
-                <AppIconWrapper name="calendar" :size="16" class="mr-2" />
+                <UiIconWrapper name="calendar" :size="16" class="mr-2" />
                 <span class="hidden md:inline">{{ t('topics.detail.timeline') }}</span>
                 <span class="md:hidden">{{ t('topics.detail.timelineShort') }}</span>
               </button>
@@ -137,7 +137,7 @@ watch(locale, syncTopicTitle)
                 ]"
                 @click="activeTab = 'discussion'"
               >
-                <AppIconWrapper name="message-circle" :size="16" class="mr-2" />
+                <UiIconWrapper name="message-circle" :size="16" class="mr-2" />
                 <span class="hidden md:inline">{{ t('topics.detail.discussion') }}</span>
                 <span class="md:hidden">{{ t('topics.detail.discussionShort') }}</span>
               </button>

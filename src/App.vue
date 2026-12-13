@@ -3,7 +3,7 @@ import { computed, onMounted, provide, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import AppFooter from './components/layout/AppFooter.vue'
-import AppSocialLogin from './components/layout/AppSocialLogin.vue'
+import UiSocialLogin from './components/ui/UiSocialLogin.vue'
 import AppNavBar from './components/layout/AppNavBar.vue'
 import { authClient } from './client/authClient'
 import { loadAuthSession, isAdminSession, type AuthSession } from './client/auth-session'
@@ -180,7 +180,7 @@ watch(
           </button>
         </div>
 
-        <AppSocialLogin :in-app="isInApp" />
+        <UiSocialLogin :in-app="isInApp" />
 
         <div class="mt-5 text-center">
           <button type="button" class="font-sans text-vt-sm text-vt-fg-2 hover:text-vt-fg-1" @click="showLoginModal = false">

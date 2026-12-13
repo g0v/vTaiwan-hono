@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import AppIconWrapper from '../layout/AppIconWrapper.vue'
+import UiIconWrapper from '../ui/UiIconWrapper.vue'
 import discourseApi from '../../lib/discourse'
 import { sanitizeUntrustedHtml } from '../../lib/html-sanitizer'
 
@@ -114,19 +114,19 @@ onMounted(() => {
     <div v-else-if="comments.length > 0" class="space-y-6">
       <div class="flex items-center gap-4 border-b border-gray-200 pb-4 text-sm text-gray-500">
         <div class="flex items-center gap-1">
-          <AppIconWrapper name="message-circle" :size="16" />
+          <UiIconWrapper name="message-circle" :size="16" />
           <span>{{ t('topicDetail.commentsCount', { count: comments.length }) }}</span>
         </div>
         <div class="flex items-center gap-1">
-          <AppIconWrapper name="eye" :size="16" />
+          <UiIconWrapper name="eye" :size="16" />
           <span>{{ t('topicDetail.viewsCount', { count: views.views || 0 }) }}</span>
         </div>
         <div class="flex items-center gap-1">
-          <AppIconWrapper name="users" :size="16" />
+          <UiIconWrapper name="users" :size="16" />
           <span>{{ t('topicDetail.participantsCount', { count: views.participant_count || 0 }) }}</span>
         </div>
         <div class="flex items-center gap-1">
-          <AppIconWrapper name="calendar" :size="16" />
+          <UiIconWrapper name="calendar" :size="16" />
           <span>{{ formatDate(views.last_posted_at) }}</span>
         </div>
       </div>
@@ -148,17 +148,17 @@ onMounted(() => {
 
       <div class="border-t border-gray-200 pt-6 text-center">
         <a :href="`https://talk.vtaiwan.tw/t/topic/${commentId}`" target="_blank" rel="noopener noreferrer" class="vt-btn vt-btn-primary inline-flex items-center">
-          <AppIconWrapper name="edit" :size="20" class="mr-2" />
+          <UiIconWrapper name="edit" :size="20" class="mr-2" />
           {{ t('topicDetail.postComment') }}
         </a>
       </div>
     </div>
 
     <div v-else class="py-8 text-center">
-      <AppIconWrapper name="message-circle" :size="48" color="#9CA3AF" class="mx-auto mb-4" />
+      <UiIconWrapper name="message-circle" :size="48" color="#9CA3AF" class="mx-auto mb-4" />
       <p class="text-gray-500">{{ t('topics.detail.noDiscussion') }}</p>
       <a :href="`https://talk.vtaiwan.tw/t/topic/${commentId}`" target="_blank" rel="noopener noreferrer" class="vt-btn vt-btn-primary mt-4 inline-flex items-center">
-        <AppIconWrapper name="edit" :size="20" class="mr-2" />
+        <UiIconWrapper name="edit" :size="20" class="mr-2" />
         {{ t('topicDetail.firstComment') }}
       </a>
     </div>

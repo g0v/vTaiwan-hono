@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ChevronDown } from 'lucide-vue-next'
 import AppLanguageSwitcher from './AppLanguageSwitcher.vue'
-import AppUserAvatar from './AppUserAvatar.vue'
+import UiUserAvatar from '../ui/UiUserAvatar.vue'
 import { adminNavLink, navLinks as links } from '../../router/nav-links'
 
 interface AuthenticatedUser {
@@ -124,12 +124,12 @@ function showLogin() {
           :aria-label="t('header.openAccountMenu')"
           @click="toggleMobileAccountMenu"
         >
-          <AppUserAvatar :src="profilePhotoUrl" :alt="profileName" class="h-9 w-9 shrink-0 rounded-vt-full border border-vt-border" />
+          <UiUserAvatar :src="profilePhotoUrl" :alt="profileName" class="h-9 w-9 shrink-0 rounded-vt-full border border-vt-border" />
           <ChevronDown aria-hidden="true" class="h-3 w-3 shrink-0 text-vt-fg-2 transition-transform" :class="mobileAccountOpen ? 'rotate-180' : ''" />
         </button>
         <span class="hidden h-5 w-px bg-vt-border sm:block" />
         <RouterLink v-if="user" to="/profile" class="hidden items-center gap-2 rounded-full px-2 py-1 transition-colors hover:bg-vt-bg-2 sm:inline-flex" :title="t('common.profile')">
-          <AppUserAvatar :src="profilePhotoUrl" :alt="profileName" class="h-8 w-8 rounded-vt-full border border-vt-border" />
+          <UiUserAvatar :src="profilePhotoUrl" :alt="profileName" class="h-8 w-8 rounded-vt-full border border-vt-border" />
           <span class="hidden max-w-24 truncate text-vt-sm text-vt-fg-1 xl:block">{{ profileName }}</span>
         </RouterLink>
         <button

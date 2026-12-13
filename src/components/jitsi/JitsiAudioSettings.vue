@@ -7,7 +7,7 @@
             {{ $t('transcript.audioSettings') }}
           </h3>
           <button @click="emit('close')" class="p-1 text-gray-400 transition-colors hover:text-gray-600">
-            <AppIconWrapper name="x" :size="20" class="sm:h-6 sm:w-6" />
+            <UiIconWrapper name="x" :size="20" class="sm:h-6 sm:w-6" />
           </button>
         </div>
 
@@ -101,7 +101,7 @@
 </template>
 
 <script setup lang="ts">
-import AppIconWrapper from '../layout/AppIconWrapper.vue'
+import UiIconWrapper from '../ui/UiIconWrapper.vue'
 import JitsiTranscriptLanguageSwitcher from './JitsiTranscriptLanguageSwitcher.vue'
 import type { SupportedLocale } from '../../i18n'
 
