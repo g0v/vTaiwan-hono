@@ -6,6 +6,7 @@ import { selectActiveTopics } from '../lib/active-topics'
 import discourseApi, { type FormattedTopicData } from '../lib/discourse'
 
 const { t, locale } = useI18n()
+const heroSeparator = computed(() => (locale.value === 'fr' ? ', ' : '、'))
 
 // 本頁是多段 section 的 fragment root，不承接 RouterView 傳下的頁面共用 attrs。
 defineOptions({ inheritAttrs: false })
@@ -60,10 +61,13 @@ onMounted(() => void loadActiveTopics())
         {{ t('home.hero.eyebrow') }}
       </div>
 
-      <h1 class="mb-9 text-[clamp(2.75rem,7vw,4.75rem)] leading-[1.1] font-bold tracking-[-0.02em] wrap-break-word hyphens-auto">
+      <h1
+        class="mb-9 leading-[1.1] font-bold tracking-[-0.02em] wrap-break-word"
+        :class="locale === 'fr' ? 'text-vt-3xl sm:text-vt-4xl lg:text-vt-5xl' : 'text-[clamp(2.75rem,7vw,4.75rem)] hyphens-auto'"
+      >
         <span class="text-democratic-red">{{ t('home.hero.title.open') }}</span
-        >、<span class="text-jade-green">{{ t('home.hero.title.collaborate') }}</span
-        >、<span class="text-wheat-yellow">{{ t('home.hero.title.coCreate') }}</span>
+        >{{ heroSeparator }}<span class="text-jade-green">{{ t('home.hero.title.collaborate') }}</span
+        >{{ heroSeparator }}<span class="text-wheat-yellow">{{ t('home.hero.title.coCreate') }}</span>
         <span class="mt-6 block font-normal text-white/55">{{ t('home.hero.title.taiwanFuture') }}</span>
       </h1>
 

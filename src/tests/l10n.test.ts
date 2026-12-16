@@ -1,11 +1,12 @@
-// 驗證四語系字典鍵值結構一致及必要的文案約束。
+// 驗證多語系字典鍵值結構一致及必要的文案約束。
 import { describe, it, expect } from 'vite-plus/test'
 import zhTW from '../l10n/zh-TW.json'
 import en from '../l10n/en.json'
 import ja from '../l10n/ja.json'
 import de from '../l10n/de.json'
+import fr from '../l10n/fr.json'
 
-// i18n 四檔同步：新增介面文字時 zh-TW / en / ja / de 都要有相同 key。
+// 新增介面文字時，所有語系都要有相同 key。
 // 以 zh-TW 為基準，斷言其他語系的 key 集合完全一致，所有 leaf 值皆為非空字串。
 
 type Messages = Record<string, unknown>
@@ -29,9 +30,10 @@ const locales: Array<[string, Messages]> = [
   ['en', en],
   ['ja', ja],
   ['de', de],
+  ['fr', fr],
 ]
 
-describe('l10n 四檔同步', () => {
+describe('l10n 字典同步', () => {
   for (const [name, messages] of locales.slice(1)) {
     it(`${name}.json 的 key 集合與 zh-TW.json 完全一致`, () => {
       const keys = new Set(flattenKeys(messages))

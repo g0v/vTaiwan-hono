@@ -2,6 +2,7 @@
   <div class="relative">
     <button
       @click="isOpen = !isOpen"
+      :aria-expanded="isOpen"
       class="flex items-center space-x-1 rounded-lg border border-gray-300 px-1 py-2 transition-colors hover:border-gray-400 focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
     >
       <span class="text-lg">{{ currentLocaleFlag }}</span>
@@ -11,7 +12,7 @@
       </svg>
     </button>
 
-    <div v-if="isOpen" class="absolute right-0 z-50 mt-2 w-48 rounded-lg border border-gray-300 bg-white shadow-lg">
+    <div v-if="isOpen" class="mt-2 w-48 rounded-lg border border-gray-300 bg-white shadow-lg" :class="{ 'absolute right-0 z-50': locale !== 'fr' }">
       <div class="py-1">
         <button
           v-for="loc in supportedLocales"
@@ -33,7 +34,10 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { supportedLocales, type SupportedLocale } from '../../i18n'
+
+const { locale } = useI18n()
 
 const props = defineProps<{
   modelValue: SupportedLocale

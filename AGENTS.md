@@ -32,7 +32,7 @@
 | 路由、alias、head/status        | [`src/router/AGENTS.md`](./src/router/AGENTS.md)                   |
 | 測試邊界與驗收                  | [`src/tests/AGENTS.md`](./src/tests/AGENTS.md)                     |
 | CSS、token、生成流程            | [`src/styles/AGENTS.md`](./src/styles/AGENTS.md)                   |
-| 四語字典與 FAQ                  | [`src/l10n/AGENTS.md`](./src/l10n/AGENTS.md)                       |
+| 多語字典與 FAQ                  | [`src/l10n/AGENTS.md`](./src/l10n/AGENTS.md)                       |
 | MeetingRoom 持久化與訊息        | [`src/durable-objects/AGENTS.md`](./src/durable-objects/AGENTS.md) |
 | D1 與 Better Auth migration     | [`migrations/AGENTS.md`](./migrations/AGENTS.md)                   |
 | SSR/app/head                    | `src/app.ts`、`src/ssr/render.ts`、`src/ssr/heads.ts`              |
@@ -56,7 +56,7 @@
 
 - 有歧義先確認。新增大結構、測試框架、SDK、Cloudflare binding，或修改 SSR 策略及重大基礎設施前，先取得使用者確認。
 - SSR 每請求建立 app/router/i18n，只輸出靜態殼；動態資料與登入態在 hydration 後載入。預設 SSR locale 固定 `zh-TW`，不使用 Firebase。`/api/auth/me` 固定先於 Better Auth auth 子 app 的 catch-all 掛載。
-- locale 偵測及持久化僅在瀏覽器；`zh-TW`、`en`、`ja`、`de` 字典 key 一致，FAQ 支援四語。新頁面同步 route、head、四語文字；沉浸頁使用 `meta.fitViewport`。
+- locale 偵測及持久化僅在瀏覽器；`zh-TW`、`en`、`ja`、`de`、`fr` 字典 key 一致，FAQ 支援相同語系。新頁面同步 route、head、各語系文字；沉浸頁使用 `meta.fitViewport`。
 - 色彩、字級、間距取 `app.css` design token/工具類；View SFC 樣式原則 scoped，共用樣式放全域 CSS。識別字及技術用語用英文；註解與 commit 訊息用繁體中文；手寫 TypeScript 首行寫正體中文職責。
 - Worker-only `src/server/lib/` 不可由 client 匯入；跨端純函式放 `src/lib/`。client 權限只供 UX，安全邊界在 Worker。
 - Vite+（`vp`）是唯一專案介面；工具命令及依賴安裝均走 `vp`/`vp install`。Vite+、LemmaScript、Dafny 版本相依，升級前先告知。
@@ -103,6 +103,6 @@ vp run deploy               # 僅使用者明確要求
 
 ### LemmaScript / Dafny
 
-四個既有 proof obligations：`src/ssr/heads.ts` 的 `buildOg`（title/url 非空是前置條件；驗結果長度 10，2 VCs）、`src/i18n/index.ts` 的 `isSupportedLocaleCode`（四個支援 locale，1 VC）、`src/router/routes.ts` 的 `resolveRouteStatus`（回傳 200 或指定 meta status，1 VC）。標注只放函式/迴圈 body 第一行；標注函式必有 `//@ verify`，只寫 Dafny 可驗證規格，不寫 doc-only 標注。新增或修改標注須驗證為 `verified, 0 errors`；不能建模的邏輯用一般註解，必要時抽窄型別純核心。`.dfy.gen` 不手改；tracked `.dfy` 僅可新增 proof addition 行。`src/ssr/heads.dfy` 必要 addition `type MetaEntry = (string, string)` 不可刪；修改已驗證函式簽名/body 後重生 `.dfy`，補回仍需 additions。
+四個既有 proof obligations：`src/ssr/heads.ts` 的 `buildOg`（title/url 非空是前置條件；驗結果長度 10，2 VCs）、`src/i18n/index.ts` 的 `isSupportedLocaleCode`（支援的 locale 代碼，1 VC）、`src/router/routes.ts` 的 `resolveRouteStatus`（回傳 200 或指定 meta status，1 VC）。標注只放函式/迴圈 body 第一行；標注函式必有 `//@ verify`，只寫 Dafny 可驗證規格，不寫 doc-only 標注。新增或修改標注須驗證為 `verified, 0 errors`；不能建模的邏輯用一般註解，必要時抽窄型別純核心。`.dfy.gen` 不手改；tracked `.dfy` 僅可新增 proof addition 行。`src/ssr/heads.dfy` 必要 addition `type MetaEntry = (string, string)` 不可刪；修改已驗證函式簽名/body 後重生 `.dfy`，補回仍需 additions。
 
 Admin/Auth 的授權、step-up、審計、版本控制、缺口及專屬驗收依 [`src/server/AGENTS.md`](./src/server/AGENTS.md)；schema 生成規則依 [`migrations/AGENTS.md`](./migrations/AGENTS.md)。修改授權機制時同步更新 `design/登入與權限管理工程示意圖.svg`。端點層級帶 session 整合測試尚未涵蓋。

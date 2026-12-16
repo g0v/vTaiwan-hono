@@ -1,0 +1,1430 @@
+{
+  "head": {
+    "home": {
+      "title": "vTaiwan – Collaboration ouverte sur les politiques publiques",
+      "description": "vTaiwan est une plateforme taïwanaise de collaboration ouverte qui favorise le dialogue entre les pouvoirs publics et la population et permet à chacun de participer à l’élaboration des politiques publiques."
+    },
+    "about": {
+      "title": "À propos | vTaiwan",
+      "description": "Découvrez la mission de vTaiwan, son histoire et son approche de la collaboration ouverte sur les politiques publiques."
+    },
+    "word": {
+      "title": "{word} | vTaiwan",
+      "description": "Explorez les contenus sur « {word} » et la collaboration ouverte sur les politiques publiques."
+    },
+    "hundred": {
+      "title": "Tableau des nombres de 1 à 100 | vTaiwan",
+      "description": "Découvrez le tableau interactif des nombres de 1 à 100 de vTaiwan."
+    },
+    "privacy": {
+      "title": "Politique de confidentialité | vTaiwan",
+      "description": "Découvrez comment vTaiwan collecte, utilise et protège vos données personnelles. La date de création de votre compte est publique."
+    },
+    "terms": {
+      "title": "Conditions d’utilisation | vTaiwan",
+      "description": "Pour utiliser les services de vidéo et de transcription de vTaiwan, vous devez créer un compte et accepter la licence CC-BY-SA."
+    },
+    "topics": {
+      "title": "Sujets | vTaiwan",
+      "description": "Prenez part aux discussions de vTaiwan et participez à l’élaboration des politiques publiques."
+    },
+    "topicDetail": {
+      "title": "Détails du sujet",
+      "description": "Suivez l’avancement d’une discussion sur vTaiwan et découvrez comment y participer."
+    },
+    "polis": {
+      "title": "Discussion sur les propositions | vTaiwan",
+      "description": "Choisissez sur Polis le sujet de la prochaine discussion."
+    },
+    "profile": {
+      "title": "Profil | vTaiwan",
+      "description": "Gérez votre profil vTaiwan."
+    },
+    "notFound": {
+      "title": "404 – Page en construction | vTaiwan",
+      "description": "Cette page est en construction. La plateforme de démocratie numérique vTaiwan continue d’évoluer."
+    },
+    "blogs": {
+      "title": "Articles sur Medium | vTaiwan",
+      "description": "Articles et analyses publiés par vTaiwan sur Medium."
+    },
+    "mastodon": {
+      "title": "Publications de la communauté | vTaiwan",
+      "description": "Publications de la communauté portant le mot-dièse vTaiwan sur g0v.social."
+    },
+    "newsletters": {
+      "title": "Lettres d’information | vTaiwan",
+      "description": "Lettres d’information de vTaiwan publiées sur Substack."
+    },
+    "newsletterDetail": {
+      "title": "Lettre d’information | vTaiwan",
+      "description": "Consultez ce numéro de la lettre d’information de vTaiwan."
+    },
+    "contributors": {
+      "title": "Contributeurs et contributrices | vTaiwan",
+      "description": "Rencontrez l’équipe et les membres de la communauté qui font vivre la collaboration ouverte sur les politiques publiques."
+    },
+    "faq": {
+      "title": "FAQ | vTaiwan",
+      "description": "Questions fréquentes sur la plateforme vTaiwan."
+    },
+    "meetups": {
+      "title": "Rencontres | vTaiwan",
+      "description": "vTaiwan organise régulièrement des rencontres en ligne et en présentiel pour discuter de l’avancement du projet et des enjeux de politique publique. Ces rencontres sont ouvertes à tous !"
+    },
+    "transcriptions": {
+      "title": "Gestion des transcriptions | vTaiwan",
+      "description": "Recherchez, téléchargez ou importez des transcriptions de réunions vTaiwan."
+    },
+    "transcriptionDetail": {
+      "title": "Détail de la transcription | vTaiwan",
+      "description": "Consultez la transcription intégrale de la réunion vTaiwan."
+    },
+    "jitsi": {
+      "title": "Réunion en direct | vTaiwan",
+      "description": "vTaiwan organise régulièrement des rencontres en ligne et en présentiel pour discuter de l’avancement du projet et des enjeux de politique publique. Ces rencontres sont ouvertes à tous !"
+    },
+    "contact": {
+      "title": "Nous contacter | vTaiwan",
+      "description": "Rejoignez la communauté vTaiwan et aidez-nous à promouvoir la démocratie numérique."
+    },
+    "propose": {
+      "title": "Proposer un projet | vTaiwan",
+      "description": "Vous souhaitez débattre d’un enjeu de politique publique ? Proposez un projet."
+    },
+    "admin": {
+      "title": "Console d’administration",
+      "description": "Gérez les rôles des membres et les transcriptions de vTaiwan."
+    },
+    "authError": {
+      "title": "Erreur de connexion",
+      "description": "Une erreur de connexion s’est produite. Réessayez ou contactez l’équipe vTaiwan."
+    }
+  },
+  "即將開始": "À venir",
+  "意見徵集": "Consultation en cours",
+  "研擬草案": "Rédaction en cours",
+  "送交院會": "Transmission au Parlement",
+  "歷史案件": "Archivés",
+  "common": {
+    "login": "Se connecter",
+    "logout": "Se déconnecter",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "save": "Enregistrer",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "search": "Rechercher",
+    "loading": "Chargement…",
+    "error": "Erreur",
+    "success": "Réussite",
+    "warning": "Avertissement",
+    "info": "Info",
+    "profile": "Profil",
+    "registerLogin": "S’inscrire / Se connecter",
+    "retry": "Réessayer"
+  },
+  "underConstruction": {
+    "title": "En construction",
+    "message": "Bienvenue sur vTaiwan ! Le site est en construction. Pour proposer des fonctionnalités ou signaler des bugs, utilisez GitHub Issues.",
+    "messageEn": "Bienvenue sur vTaiwan ! Le site est en construction. Pour proposer des fonctionnalités ou signaler des bugs, utilisez GitHub Issues.",
+    "githubIssues": "GitHub Issues"
+  },
+  "header": {
+    "home": "Accueil",
+    "about": "À propos",
+    "contact": "Contact",
+    "profile": "Profil",
+    "projects": "Projets",
+    "topics": "Sujets",
+    "meetups": "Rencontres",
+    "blogs": "Articles",
+    "newsletters": "Lettres d’info",
+    "mastodon": "Publications",
+    "transcriptions": "Transcriptions",
+    "faq": "FAQ",
+    "contributors": "Contributeurs",
+    "admin": "Administration",
+    "openMenu": "Ouvrir le menu",
+    "openAccountMenu": "Ouvrir le menu du compte"
+  },
+  "about": {
+    "title": "À propos",
+    "mission": {
+      "title": "La mission de vTaiwan",
+      "description": "vTaiwan est une plateforme taïwanaise de collaboration ouverte sur les politiques publiques. Elle favorise le dialogue entre les pouvoirs publics et la population pour permettre à chacun de participer à leur élaboration. Nous pensons que l’ouverture, la collaboration et la cocréation aident à trouver de meilleures solutions pour l’avenir de Taïwan."
+    },
+    "values": {
+      "title": "Nos valeurs",
+      "open": {
+        "title": "Ouverture",
+        "description": "Une information transparente, une démarche ouverte"
+      },
+      "collaborate": {
+        "title": "Collaboration",
+        "description": "Participation de toutes les parties et discussion collective"
+      },
+      "coCreate": {
+        "title": "Cocréation",
+        "description": "Des idées nouvelles pour résoudre les problèmes"
+      }
+    },
+    "newsletter": {
+      "title": "Lettres d’information",
+      "description": "Retrouvez les nouvelles de la communauté, les événements et les débats sur les politiques publiques dans nos lettres d’information.",
+      "button": "Consulter les lettres d’information"
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "description": "Vous voulez savoir comment fonctionne vTaiwan et comment y participer ? Consultez nos réponses aux questions fréquentes.",
+      "button": "Consulter la FAQ"
+    },
+    "contact": {
+      "title": "Nous contacter",
+      "description": "Une question ou une suggestion ? Contactez-nous :",
+      "contactUs": "Nous contacter",
+      "facebook": "Facebook"
+    }
+  },
+  "auth": {
+    "loginTitle": "Connexion",
+    "loginWithGoogle": "Se connecter avec Google",
+    "loginWithGithub": "Se connecter avec GitHub",
+    "loggingIn": "Connexion en cours…",
+    "loginFailed": "Échec de la connexion. Réessayez.",
+    "logoutConfirm": "Voulez-vous vraiment vous déconnecter ?",
+    "loginError": "Une erreur est survenue lors de la connexion. Réessayez plus tard.",
+    "logoutError": "Une erreur est survenue lors de la déconnexion. Réessayez plus tard.",
+    "inAppBrowserNotSupported": "La connexion n’est pas possible depuis le navigateur intégré à Facebook ou à LINE. Ouvrez cette page dans votre navigateur habituel pour vous connecter."
+  },
+  "authError": {
+    "eyebrow": "Une erreur est survenue",
+    "title": "Échec de la connexion",
+    "description": "Vous n’avez pas pu vous connecter. Le motif et le code de l’erreur figurent ci-dessous.",
+    "reasonLabel": "Motif de l’erreur",
+    "descriptionFallback": "Aucun motif indiqué",
+    "codeLabel": "Code d’erreur",
+    "retryLogin": "Réessayer de se connecter",
+    "goHome": "Retour à l’accueil",
+    "helpTitle": "Toujours impossible de vous connecter ?",
+    "helpDescription": "Conservez le code d’erreur et indiquez-nous la méthode de connexion et le navigateur utilisés.",
+    "contact": "Nous contacter",
+    "reasons": {
+      "BANNED_USER": "Ce compte a été banni et ne peut pas se connecter.",
+      "UNKNOWN": "Le système n’a renvoyé aucun code d’erreur reconnu.",
+      "account_already_linked_to_different_user": "Ce compte externe est déjà associé à un autre compte utilisateur.",
+      "email_doesn't_match": "L’adresse e-mail du compte externe ne correspond pas à celle du compte actuellement connecté.",
+      "email_not_found": "La connexion a échoué, car le compte externe n’a fourni aucune adresse e-mail.",
+      "invalid_callback_request": "La requête de retour de connexion est invalide. Réessayez de vous connecter.",
+      "invalid_code": "Le code d’autorisation est invalide ou a expiré. Réessayez de vous connecter.",
+      "no_callback_url": "L’URL de retour de connexion est manquante. Réessayez de vous connecter.",
+      "no_code": "Le fournisseur d’identité n’a renvoyé aucun code d’autorisation. Réessayez de vous connecter.",
+      "oauth_provider_not_found": "Le fournisseur d’identité indiqué est introuvable.",
+      "state_generation_error": "Impossible de créer le paramètre de vérification de la connexion. Réessayez plus tard.",
+      "state_invalid": "Le paramètre de vérification de la connexion est invalide. Réessayez de vous connecter.",
+      "state_mismatch": "Le paramètre de vérification de la connexion ne correspond pas à celui attendu. Réessayez de vous connecter.",
+      "state_not_found": "Le paramètre de vérification de la connexion est manquant. Réessayez de vous connecter.",
+      "unable_to_get_user_info": "Impossible de récupérer les informations du compte auprès du fournisseur d’identité.",
+      "unable_to_link_account": "Impossible d’associer ce compte externe."
+    }
+  },
+  "footer": {
+    "description": "Plateforme de collaboration ouverte sur les politiques publiques",
+    "community": "Communauté",
+    "contact": "Nous contacter",
+    "copyright": "© {year} vTaiwan. Publié sous licence Creative Commons CC-BY-SA",
+    "sourceCode": "Code source",
+    "privacyPolicy": "Politique de confidentialité",
+    "termsOfService": "Conditions d’utilisation",
+    "brandDescription": "Une plateforme de collaboration ouverte sur les politiques publiques pour que chacun puisse contribuer à l’avenir de Taïwan.",
+    "connectTitle": "Nous retrouver",
+    "contactTitle": "Contact",
+    "joinNextMeeting": "Participer à la prochaine réunion",
+    "proposeTopic": "Proposer un nouveau sujet"
+  },
+  "home": {
+    "title": "vTaiwan – Collaboration ouverte sur les politiques publiques",
+    "welcome": "Bienvenue sur vTaiwan",
+    "description": "Une plateforme innovante pour la gouvernance numérique à Taïwan",
+    "hero": {
+      "title": {
+        "open": "Ouverture",
+        "collaborate": "Collaboration",
+        "coCreate": "Cocréation",
+        "taiwanFuture": "L'avenir de Taïwan"
+      },
+      "subtitle": "vTaiwan est une plateforme de collaboration ouverte qui favorise le dialogue entre les pouvoirs publics et la population, pour que chacun puisse participer à l’élaboration des politiques publiques.",
+      "buttons": {
+        "browseTopics": "Explorer les sujets",
+        "learnMore": "En savoir plus"
+      },
+      "eyebrow": "Plateforme de collaboration ouverte sur les politiques publiques"
+    },
+    "features": {
+      "title": "Comment ça marche ?",
+      "items": {
+        "propose": {
+          "title": "Proposer un sujet",
+          "description": "Tout le monde peut proposer un enjeu de politique publique. Après un premier examen, le sujet est ouvert à la discussion."
+        },
+        "discuss": {
+          "title": "Discuter ouvertement",
+          "description": "Les échanges en ligne et les rencontres en présentiel permettent de recueillir les avis de toutes les parties et d’en tirer des recommandations concrètes."
+        },
+        "policy": {
+          "title": "Élaborer des politiques publiques",
+          "description": "Les points d’accord issus des débats citoyens deviennent des recommandations concrètes, que les administrations concernées peuvent examiner et mettre en œuvre."
+        }
+      }
+    },
+    "activeTopics": {
+      "eyebrow": "Sujets en cours",
+      "title": "Débats publics en cours",
+      "viewAll": "Voir tous les sujets",
+      "empty": "Aucun débat en cours pour le moment.",
+      "loadError": "Impossible de charger les sujets pour le moment. Vous pouvez toujours consulter la liste complète."
+    },
+    "cta": {
+      "title": "Façonnons ensemble l’avenir de Taïwan",
+      "description": "Citoyens, spécialistes, agents publics ou simples curieux des affaires publiques : rejoignez vTaiwan et partagez vos idées.",
+      "buttons": {
+        "browseProjects": "Explorer les projets",
+        "browseTopics": "Explorer les sujets",
+        "learnMore": "En savoir plus"
+      },
+      "make": {
+        "descriptionLine1": "Donnez la parole à toute votre communauté",
+        "descriptionLine2": "Construisez un consensus et approfondissez le dialogue",
+        "reference": "Voir",
+        "linkText": "Sensemaker"
+      }
+    }
+  },
+  "profile": {
+    "title": "Profil",
+    "name": "Nom",
+    "email": "Adresse e-mail",
+    "role": "Rôle",
+    "createdAt": "Date de création",
+    "lastLogin": "Dernière connexion",
+    "loginRequired": "Connectez-vous pour consulter et modifier votre profil.",
+    "notSet": "Non renseigné",
+    "avatarAlt": "Photo de profil",
+    "updateFailed": "Impossible de mettre à jour votre profil. Réessayez.",
+    "nameChangeCooldown": "Vous ne pouvez changer de nom qu’une fois tous les 30 jours.",
+    "nameChangeCooldownRemaining": "Délai avant le prochain changement de nom : {days} j.",
+    "nameChangeConfirm": "Après ce changement, vous devrez attendre {days} j pour changer de nom à nouveau. Confirmer ?"
+  },
+  "contributors": {
+    "title": "Contributeurs et contributrices",
+    "coreTeam": "Équipe principale",
+    "communityContributors": "Contributeurs de la communauté",
+    "joinUs": "Rejoignez-nous",
+    "joinUsDescription": "Citoyens, spécialistes, agents publics ou simples curieux des affaires publiques : vous êtes les bienvenus sur vTaiwan.",
+    "learnMore": "En savoir plus",
+    "roles": {
+      "projectManager": "Chef de projet",
+      "techDirector": "Responsable technique",
+      "designer": "Designer",
+      "processDesigner": "Concepteur de processus",
+      "fullStackDeveloper": "Développeur full stack"
+    },
+    "descriptions": {
+      "projectManager": "Planifie et coordonne l’ensemble du projet",
+      "techDirector": "Pilote l’architecture technique et le développement de la plateforme",
+      "designer": "Conçoit le site de vTaiwan et son expérience utilisateur",
+      "processDesigner": "Conçoit les processus et le système de vTaiwan",
+      "fullStackDeveloper": "Développe et maintient le système"
+    },
+    "contributions": {
+      "policyResearch": "Recherche sur les politiques publiques",
+      "uiuxDesign": "Design UI/UX",
+      "frontendDev": "Développement front-end",
+      "contentEditor": "Édition des contenus",
+      "dataAnalysis": "Analyse de données",
+      "translationSupport": "Aide à la traduction",
+      "backendDev": "Développement back-end",
+      "eventPlanning": "Organisation d’événements",
+      "contentManager": "Gestion des contenus",
+      "processDesign": "Conception de processus",
+      "participation": "Participation aux débats de vTaiwan et à la rencontre hebdomadaire",
+      "normal_participation": "Participant"
+    }
+  },
+  "blog": {
+    "loading": "Chargement...",
+    "notFound": "Article introuvable",
+    "backToList": "Retour aux articles",
+    "editArticle": "Modifier l’article",
+    "deleteArticle": "Supprimer l’article",
+    "saving": "Enregistrement...",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "title": "Titre",
+    "author": "Auteur",
+    "publishDate": "Date de publication",
+    "tags": "Mots-clés (séparés par des virgules)",
+    "tagsPlaceholder": "Ex. : vTaiwan, démocratie numérique, gouvernement ouvert",
+    "summary": "Résumé",
+    "content": "Contenu (Markdown)",
+    "contentPlaceholder": "Saisissez votre texte en Markdown...",
+    "preview": "Aperçu",
+    "deleteConfirmTitle": "Confirmer la suppression",
+    "deleteConfirmMessage": "Supprimer cet article ? Cette action est irréversible.",
+    "deleting": "Suppression...",
+    "confirmDelete": "Confirmer la suppression",
+    "saveError": "Impossible d’enregistrer. Réessayez plus tard.",
+    "deleteError": "Impossible de supprimer l’article. Réessayez plus tard.",
+    "loginRequired": "Connectez-vous pour publier un article",
+    "postNewArticle": "Publier un nouvel article",
+    "publisher": "Éditeur",
+    "posting": "Publication...",
+    "postArticle": "Publier l’article",
+    "postError": "Impossible de publier l’article. Réessayez plus tard.",
+    "language": "Langue",
+    "languageAll": "Toutes les langues",
+    "languageZhTW": "Chinois traditionnel",
+    "languageEn": "Anglais",
+    "languageJa": "Japonais",
+    "languageSelect": "Choisir la langue d’affichage",
+    "isPrototype": "Ceci est un prototype",
+    "prototype": "Prototype",
+    "fetchError": "Impossible de charger les articles. Réessayez plus tard.",
+    "noPosts": "Aucun article dans la langue sélectionnée",
+    "viewOriginal": "Voir la publication originale",
+    "allLanguages": "Toutes les langues",
+    "currentLanguage": "Langue actuelle",
+    "sourceDescription": "Source : publications avec le mot-clé vTaiwan sur g0v.social (résumés uniquement)."
+  },
+  "medium": {
+    "title": "Articles Medium",
+    "sourceDescription": "Source des articles : ",
+    "configTitle": "Configurer le profil Medium",
+    "usernameLabel": "Identifiant ou URL Medium",
+    "usernamePlaceholder": "Ex. : vtaiwan ou https://medium.com/{'@'}vtaiwan",
+    "usernameHint": "Saisissez l’identifiant ou collez l’URL Medium complète",
+    "usernameRequired": "Saisissez un identifiant Medium",
+    "invalidUsername": "Identifiant introuvable. Vérifiez le format de votre saisie.",
+    "loadArticles": "Charger les articles",
+    "loading": "Chargement...",
+    "retry": "Réessayer",
+    "readMore": "Lire la suite",
+    "noArticles": "Aucun article disponible",
+    "noArticlesFound": "Aucun article trouvé. Vérifiez l’identifiant.",
+    "fetchError": "Impossible de charger les articles. Réessayez plus tard.",
+    "corsError": "Impossible d’accéder au flux RSS de Medium, peut-être à cause de restrictions CORS. Consultez la console du navigateur.",
+    "userNotFound": "Aucun flux RSS Medium trouvé pour cet identifiant. Vérifiez votre saisie.",
+    "configHint": "Saisissez un identifiant Medium ci-dessus, puis cliquez sur \"Charger les articles\"",
+    "howToFind": "Comment trouver votre identifiant Medium ?",
+    "step1": "Ouvrez votre profil Medium (ex. : https://medium.com/{'@'}votre-identifiant)",
+    "step2": "Ou consultez l’URL d’un de vos articles, généralement au format https://medium.com/{'@'}identifiant/titre-de-l-article",
+    "step3": "L’identifiant suit le symbole {'@'} (sans inclure le {'@'})"
+  },
+  "newsletter": {
+    "title": "Lettres d’information",
+    "description": "Retrouvez les lettres d’information de vTaiwan sur Substack pour suivre l’actualité de la communauté, ses événements et ses discussions.",
+    "loading": "Chargement des lettres d’information...",
+    "readMore": "Lire la suite",
+    "backToList": "← Retour aux lettres d’information",
+    "viewOriginal": "Lire l’original sur Substack",
+    "visitSubstack": "Aller sur Substack",
+    "fetchError": "Impossible de charger les lettres d’information. Réessayez plus tard.",
+    "empty": "Aucune lettre d’information pour le moment",
+    "notFound": "Lettre d’information introuvable"
+  },
+  "transcript": {
+    "title": "Transcription en direct",
+    "subtitle": "Transcription et relecture des réunions en temps réel",
+    "selectDate": "Choisir une date",
+    "toggleTranscript": "Afficher ou masquer la transcription",
+    "hideTranscript": "Masquer la transcription",
+    "showTranscript": "Afficher la transcription",
+    "noContent": "Pas encore de transcription",
+    "connecting": "Connexion...",
+    "disconnected": "Connexion perdue",
+    "edit": "Modifier",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "editing": "Mode édition",
+    "timestamp": "Horodatage",
+    "speaker": "Intervenant",
+    "content": "Contenu",
+    "addEntry": "Ajouter un passage",
+    "deleteEntry": "Supprimer le passage",
+    "exportTranscript": "Exporter la transcription",
+    "clearAll": "Tout effacer",
+    "confirmClear": "Voulez-vous vraiment effacer cette transcription ?",
+    "autoScroll": "Défilement automatique",
+    "fontSize": "Taille du texte",
+    "fontSizeSmall": "Petite",
+    "fontSizeMedium": "Moyenne",
+    "fontSizeLarge": "Grande",
+    "iAmRecorder": "Je me charge de l’enregistrement",
+    "manualTranscript": "Transcription manuelle",
+    "addManualTranscript": "Ajouter une transcription manuelle",
+    "audioSettings": "Paramètres audio",
+    "selectAudioSource": "Choisir la source audio",
+    "selectTranscriptionLanguage": "Choisir la langue de transcription",
+    "loadingAudioDevices": "Chargement des périphériques audio...",
+    "unknownDevice": "Périphérique inconnu",
+    "testAudioDevice": "Tester le périphérique audio",
+    "testingAudio": "Test en cours...",
+    "audioLevel": "Niveau sonore",
+    "speakToTest": "Parlez dans le micro pour tester le niveau sonore",
+    "stopTest": "Arrêter le test",
+    "editEntry": "Modifier le passage",
+    "close": "Fermer",
+    "speakerPlaceholder": "Saisissez le nom de l’intervenant",
+    "contentPlaceholder": "Saisissez le texte de la transcription..."
+  },
+  "projects": {
+    "title": "Liste des projets",
+    "description": "Tous les projets collaboratifs de vTaiwan sur les politiques publiques, de la proposition aux recommandations, en passant par la discussion et la recherche d’un consensus.",
+    "filters": {
+      "status": "Statut",
+      "category": "Catégorie",
+      "search": "Rechercher",
+      "searchPlaceholder": "Rechercher des projets..."
+    },
+    "status": {
+      "all": "Tous",
+      "active": "En cours",
+      "completed": "Terminés"
+    },
+    "categories": {
+      "all": "Toutes les catégories"
+    },
+    "participants": "participants",
+    "created": "Créé en",
+    "cta": {
+      "title": "Envie de proposer un projet ?",
+      "description": "Un sujet de politique publique mérite d’être débattu ? Proposez un projet.",
+      "button": "Proposer un projet"
+    }
+  },
+  "projectDetail": {
+    "objectives": "Objectifs du projet",
+    "howToParticipate": "Comment participer",
+    "discuss": "Participer à la discussion",
+    "discussDesc": "Partagez vos idées et suggestions dans l’espace de discussion du projet et échangez avec les autres participants.",
+    "contribute": "Apporter une contribution",
+    "contributeDesc": "Faites avancer le projet en partageant votre expertise, vos données de recherche ou votre expérience de terrain.",
+    "share": "Relayer le projet",
+    "shareDesc": "Faites connaître le projet à d’autres personnes qui s’intéressent au sujet.",
+    "join": "Rejoindre l’équipe",
+    "joinDesc": "Intégrez l’équipe du projet et participez aux décisions et à leur mise en œuvre.",
+    "relatedLinks": "Liens utiles",
+    "githubRepo": "Dépôt GitHub",
+    "documentation": "Documentation du projet",
+    "discussion": "Forum de discussion",
+    "backToProjects": "Retour à la liste des projets",
+    "joinProject": "Rejoindre le projet",
+    "notFound": "Projet introuvable",
+    "notFoundDesc": "Ce projet n’existe pas ou a été supprimé."
+  },
+  "meetups": {
+    "title": "Rencontres",
+    "description": "vTaiwan organise des rencontres en ligne et en personne pour discuter de l’avancement des projets et des enjeux de politique publique. Tout le monde est bienvenu !",
+    "search": {
+      "placeholder": "Rechercher une rencontre ou un sujet...",
+      "noResults": "Aucune rencontre trouvée pour \"{query}\"",
+      "resultsFor": "Résultats pour : \"{query}\"",
+      "clearSearch": "Effacer la recherche"
+    },
+    "upcoming": {
+      "title": "Prochaines rencontres",
+      "empty": "Aucune rencontre prévue pour le moment"
+    },
+    "past": {
+      "title": "Rencontres passées",
+      "empty": "Aucune rencontre passée dans les archives"
+    },
+    "calendar": {
+      "title": "Calendrier des rencontres",
+      "description": "Abonnez-vous au calendrier pour ne manquer aucune rencontre importante.",
+      "googleCalendar": "Google Agenda",
+      "icalFile": "Fichier iCal"
+    },
+    "relatedProject": "Projet associé",
+    "register": "S’inscrire",
+    "details": "Détails",
+    "watchRecording": "Voir l’enregistrement",
+    "meetingRecord": "Compte rendu",
+    "viewMorePast": "Voir plus de rencontres passées",
+    "host": {
+      "title": "Envie d’organiser une rencontre ?",
+      "description": "Contactez-nous pour organiser une discussion sur un projet ou un enjeu de politique publique.",
+      "contactUs": "Nous contacter"
+    },
+    "jitsi": "Jitsi Meet",
+    "transcriptions": "Consulter les transcriptions"
+  },
+  "meetupDetail": {
+    "upcoming": "À venir",
+    "past": "Terminée",
+    "details": "Détails de la rencontre",
+    "date": "Date",
+    "time": "Heure",
+    "location": "Lieu",
+    "relatedProject": "Projet associé",
+    "tags": "Mots-clés",
+    "relatedLinks": "Liens utiles",
+    "registration": "Lien d’inscription",
+    "recording": "Lien vers l’enregistrement",
+    "summary": "Résumé de la rencontre",
+    "hackmd": "Notes HackMD",
+    "kktix": "Inscription sur KKTIX",
+    "googleForm": "Formulaire Google",
+    "backToMeetups": "Retour aux rencontres",
+    "register": "S’inscrire",
+    "notFound": "Rencontre introuvable",
+    "notFoundDesc": "Cette rencontre n’existe pas ou a été supprimée.",
+    "share": {
+      "title": "Partager ce sujet",
+      "facebook": "Partager sur Facebook",
+      "line": "Partager sur Line",
+      "twitter": "Partager sur X (Twitter)"
+    }
+  },
+  "polis": {
+    "title": "Discussion des propositions",
+    "subtitle": "Choisissons avec Polis le sujet de la prochaine discussion sur Polis",
+    "intro": {
+      "p1": "Bienvenue dans MetaPolis 🌀",
+      "p2": "Voici une consultation un peu méta proposée par vTaiwan :",
+      "p3": "On veut demander à tout le monde, sur Polis, de quoi parler dans la prochaine discussion sur Polis. (lol)",
+      "p4": "Les débats ne manquent pas à Taïwan. vTaiwan souhaite que le public puisse lui aussi lancer de nouveaux sujets, sans laisser ce choix aux seules discussions internes de la communauté !"
+    },
+    "reportLabel": "Page du rapport :",
+    "civicPlatform": {
+      "title": "Envie de débattre des enjeux publics ?",
+      "description": "Découvrez les débats en cours et participez-y sur la plateforme de discussion publique.",
+      "linkLabel": "Accéder à la plateforme de discussion publique"
+    }
+  },
+  "topics": {
+    "title": "Sujets",
+    "description": "Participez aux discussions de vTaiwan et à l’élaboration des politiques publiques.",
+    "tryPolisLink": "Essayer maintenant",
+    "list": {
+      "title": "Liste des sujets",
+      "empty": "Aucun sujet disponible",
+      "loading": "Chargement...",
+      "found": "Nombre de sujets trouvés : {count}",
+      "lastUpdated": "Dernière mise à jour"
+    },
+    "search": {
+      "placeholder": "Rechercher un sujet...",
+      "results": "{count} résultat(s) pour « {query} »",
+      "noResults": "Aucun sujet ne correspond à votre recherche",
+      "clearSearch": "Effacer la recherche"
+    },
+    "sort": {
+      "latest": "Les plus récents",
+      "views": "Vues"
+    },
+    "metrics": {
+      "posts": "Messages",
+      "views": "Vues",
+      "lastActivity": "Dernière activité"
+    },
+    "actions": {
+      "share": "Partager le sujet",
+      "shareCopied": "Lien du sujet copié dans le presse-papiers",
+      "shareCopyFailed": "Impossible de copier le lien du sujet. Réessayez plus tard.",
+      "bookmark": "Ajouter aux favoris",
+      "removeBookmark": "Retirer des favoris"
+    },
+    "bookmarks": {
+      "myBookmarks": "Favoris"
+    },
+    "detail": {
+      "title": "Détails du sujet",
+      "discussion": "Commentaires et discussion",
+      "discussionShort": "Commentaires",
+      "timeline": "Suivi du sujet",
+      "timelineShort": "Suivi",
+      "introduction": "Présentation du sujet",
+      "notFound": "Sujet introuvable",
+      "comments": "Commentaires",
+      "participate": "Participer à la discussion",
+      "noSlide": "Aucun support de présentation disponible",
+      "noInfo": "Aucun détail disponible",
+      "enterDiscussion": "Accéder à la discussion",
+      "backToList": "← Retour aux sujets",
+      "noDiscussion": "Aucun contenu de discussion disponible",
+      "noTimeline": "Aucune étape renseignée",
+      "loading": "Chargement..."
+    },
+    "status": {
+      "preparing": "En préparation",
+      "discussion": "En discussion",
+      "voting": "Vote en cours",
+      "completed": "Terminé",
+      "draft": "Rédaction en cours",
+      "collection": "Collecte des avis"
+    },
+    "recentTitle": "Sujets récents (3 derniers mois)",
+    "recentDesc": "Découvrez les sujets mis à jour ces trois derniers mois pour savoir sur quoi travaille vTaiwan.",
+    "steps": {
+      "all": "Tous",
+      "即將開始": "À venir",
+      "意見徵集": "Collecte des avis",
+      "研擬草案": "Rédaction",
+      "送交院會": "Transmission au Parlement",
+      "歷史案件": "Archivés"
+    },
+    "noRecent": "Aucun sujet récent pour le moment.",
+    "timeline": {
+      "loading": "Chargement de la chronologie...",
+      "externalLinksTitle": "Légende des liens externes*",
+      "columns": {
+        "time": "Date",
+        "stage": "Étape",
+        "links": "Liens associés"
+      },
+      "linkTypes": {
+        "related": "Voir aussi",
+        "relatedDesc": "Liens en rapport avec le sujet",
+        "hackpad": "Notes",
+        "hackpadDesc": "Notes de réunion collaboratives",
+        "record": "Compte rendu",
+        "recordDesc": "Points clés des notes de réunion",
+        "live": "Direct",
+        "liveDesc": "Diffusion de la réunion en direct",
+        "discuss": "Discuter",
+        "discussDesc": "Accéder à la discussion",
+        "comment": "Commentaires",
+        "commentDesc": "Accéder aux commentaires"
+      }
+    },
+    "participation": {
+      "noLinks": "Aucun lien associé",
+      "types": {
+        "hackpad": "Notes",
+        "hackpadLong": "Notes de réunion collaboratives",
+        "sayit": "Compte rendu",
+        "sayitLong": "Points clés des notes de réunion",
+        "youtube": "Direct",
+        "youtubeLong": "Diffusion de la réunion en direct sur YouTube",
+        "livehouse": "Direct",
+        "livehouseLong": "Diffusion de la réunion en direct sur Livehouse",
+        "polis": "Discuter",
+        "polisLong": "Accéder à la discussion",
+        "discourse": "Commentaires",
+        "discourseLong": "Accéder aux commentaires",
+        "slido": "Questions-réponses",
+        "slidoLong": "Notes de réunion collaboratives",
+        "pdf": "PDF",
+        "pdfLong": "Notes de réunion collaboratives",
+        "gitbook": "GitBook",
+        "gitbookLong": "Notes de réunion collaboratives",
+        "related": "Voir aussi",
+        "relatedLong": "Liens en rapport avec le sujet"
+      }
+    }
+  },
+  "topicDetail": {
+    "discussion": "Discussion",
+    "admin": "Admin",
+    "moderator": "Modération",
+    "showAllPosts": "Afficher les {count} messages",
+    "showLess": "Afficher moins",
+    "commentsCount": "{count} commentaire(s)",
+    "viewsCount": "{count} vue(s)",
+    "participantsCount": "{count} participant(s)",
+    "postComment": "Publier un commentaire",
+    "firstComment": "Laissez le premier commentaire",
+    "today": "Aujourd’hui",
+    "yesterday": "Hier",
+    "daysAgo": "Il y a {count} jour(s)"
+  },
+  "contact": {
+    "title": "Nous contacter",
+    "subtitle": "Rejoignez la communauté vTaiwan et faites vivre la démocratie numérique",
+    "workingGroup": {
+      "title": "Groupe de travail vTaiwan",
+      "description": "Le groupe de travail vTaiwan fait avancer la démocratie numérique : on y débat des politiques publiques, on partage des idées et on mène des projets ensemble.",
+      "button": "Consulter le guide du groupe"
+    },
+    "slack": {
+      "title": "Canal Slack de g0v",
+      "description": "Rejoignez l’espace Slack de g0v pour échanger en direct avec la communauté et participer aux projets sur le canal #vtaiwan.",
+      "channel": "#vtaiwan",
+      "channelDesc": "Canal principal pour débattre des politiques publiques, collaborer et échanger avec la communauté",
+      "button": "Rejoindre le Slack de g0v"
+    },
+    "otherMethods": {
+      "title": "Autres moyens de nous contacter",
+      "github": {
+        "title": "GitHub",
+        "description": "Découvrez nos projets open source",
+        "link": "Aller sur GitHub →"
+      },
+      "email": {
+        "title": "E-mail",
+        "description": "Écrivez-nous par e-mail",
+        "link": "Envoyer un e-mail →"
+      },
+      "meetups": {
+        "title": "Rencontres en présentiel",
+        "description": "Participez à nos rencontres régulières",
+        "link": "Voir les rencontres →"
+      }
+    },
+    "cta": {
+      "title": "Envie de nous rejoindre ?",
+      "description": "Que vous travailliez dans le développement, le design ou les politiques publiques, ou que la démocratie numérique vous intéresse, la communauté vTaiwan vous accueille !",
+      "workingGroup": "Découvrir le groupe de travail",
+      "slack": "Rejoindre Slack"
+    }
+  },
+  "transcriptions": {
+    "title": "Gestion des transcriptions",
+    "description": "Parcourez les transcriptions des réunions, consultez les résumés et téléchargez le texte intégral. L’importation et la modification des résumés se font désormais dans l’interface d’administration.",
+    "search": {
+      "label": "Recherche par mot-clé",
+      "placeholder": "Rechercher par identifiant de réunion ou dans les résumés…",
+      "clearSearch": "Effacer la recherche",
+      "noResults": "Aucune transcription ne correspond à « {query} »"
+    },
+    "upload": {
+      "title": "Importer une transcription",
+      "description": "En important une transcription, vous acceptez sa publication sous licence Creative Commons CC-BY-SA et la génération de résumés par l’IA, publiés sous CC0",
+      "selectFile": "Choisir un fichier (.txt)",
+      "uploading": "Importation en cours... L’IA prépare le résumé. Comptez environ 60 secondes.",
+      "uploadButton": "Importer la transcription",
+      "loginRequired": "Connectez-vous pour importer des fichiers de transcription"
+    },
+    "list": {
+      "title": "Liste des transcriptions",
+      "prototypeBadge": "Prototype",
+      "meetingId": "Identifiant de la réunion",
+      "fileName": "Nom du fichier",
+      "viewOutline": "Voir le résumé",
+      "viewDetail": "Voir les détails",
+      "download": "Télécharger le texte intégral",
+      "empty": "Aucune transcription disponible",
+      "copyLink": "Copier le lien de la transcription",
+      "copyLinkSuccess": "Lien de la transcription copié dans le presse-papiers",
+      "copyLinkError": "Impossible de copier le lien. Réessayez plus tard."
+    },
+    "versions": {
+      "button": "Versions",
+      "title": "Versions de la transcription",
+      "hint": "Chaque importation crée une version distincte. Pour restaurer une version, téléchargez-la puis importez-la de nouveau.",
+      "loading": "Chargement des versions…",
+      "empty": "Aucune version (transcription importée avant l’activation de l’historique)",
+      "loadError": "Impossible de charger les versions. Réessayez plus tard.",
+      "download": "Télécharger",
+      "downloading": "Téléchargement…",
+      "downloadError": "Impossible de télécharger cette version. Réessayez plus tard.",
+      "close": "Fermer",
+      "latest": "La plus récente",
+      "truncated": "Trop de versions : seules les {n} plus anciennes sont affichées",
+      "col": {
+        "uploadedAt": "Date d’importation",
+        "uploadedBy": "Importé par",
+        "size": "Taille",
+        "action": "Action"
+      }
+    },
+    "outline": {
+      "title": "Résumé de la réunion",
+      "close": "Fermer",
+      "copy": "Copier le résumé",
+      "download": "Télécharger le résumé",
+      "edit": "Modifier le résumé",
+      "saveAndEndEdit": "Enregistrer et terminer",
+      "cancel": "Annuler la modification",
+      "copySuccess": "Résumé copié dans le presse-papiers",
+      "copyError": "Impossible de copier le résumé. Réessayez plus tard.",
+      "editRequireAdmin": "La modification du résumé nécessite des droits d’administration"
+    },
+    "messages": {
+      "selectFileFirst": "Choisissez un fichier",
+      "invalidFileName": "Nom de fichier invalide. Utilisez le format transcript-YYYY-MM-DD.txt",
+      "existsRequireAdmin": "Une transcription existe déjà pour cette réunion. Sa mise à jour nécessite des droits d’administration",
+      "confirmUpdate": "Une transcription existe déjà pour la réunion {meetingId}. Voulez-vous la mettre à jour ?",
+      "uploadSuccess": "Transcription importée !",
+      "uploadError": "Échec de l’importation. Réessayez plus tard.",
+      "loadError": "Impossible de charger la liste des transcriptions. Réessayez plus tard."
+    }
+  },
+  "transcriptionDetail": {
+    "title": "Transcription de la réunion",
+    "description": "Consultez la transcription intégrale de la réunion",
+    "backToList": "Retour à la liste",
+    "speaker": "Prise de parole",
+    "noContent": "Aucun contenu disponible pour cette transcription",
+    "loadError": "Impossible de charger la transcription. Réessayez plus tard.",
+    "photoAlt": "Photo de profil",
+    "loading": "Chargement...",
+    "error": "Échec du chargement"
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "description": "Retrouvez les réponses aux questions les plus fréquentes sur vTaiwan. Pour toute autre question, contactez-nous.",
+    "contact": {
+      "title": "D’autres questions ?",
+      "description": "Pour poser une question ou obtenir de l’aide, contactez-nous par l’un des moyens suivants :",
+      "email": {
+        "title": "E-mail"
+      },
+      "social": {
+        "title": "Réseaux sociaux"
+      }
+    }
+  },
+  "propose": {
+    "title": "Proposer un projet",
+    "description": "Vous souhaitez ouvrir un débat sur une question de politique publique ? Consultez les conditions de participation avant de proposer un projet.",
+    "requirements": {
+      "title": "Conditions de participation",
+      "meeting": {
+        "title": "Participer aux réunions en ligne de vTaiwan",
+        "description": "Avant de déposer une proposition, participez aux réunions en ligne de vTaiwan pour découvrir le fonctionnement de la communauté et la façon dont elle discute.",
+        "bullet1": "Participer à au moins une réunion en ligne de vTaiwan",
+        "bullet2": "Comprendre les sujets abordés et le déroulement des réunions",
+        "bullet3": "Faire connaissance avec la communauté"
+      },
+      "admin": {
+        "title": "Prendre en charge la gestion du contenu",
+        "description": "En déposant une proposition, vous devez prendre en charge son contenu et la faire avancer.",
+        "bullet1": "Gérer et mettre à jour le contenu de la proposition",
+        "bullet2": "Coordonner les discussions et recueillir les avis",
+        "bullet3": "Faire avancer la proposition et suivre sa mise en œuvre"
+      }
+    },
+    "process": {
+      "title": "Les étapes d’une proposition",
+      "step1": {
+        "title": "Participer aux réunions",
+        "description": "Participez aux réunions en ligne de vTaiwan pour découvrir le fonctionnement de la communauté"
+      },
+      "step2": {
+        "title": "Proposer des idées",
+        "description": "Présentez vos idées en réunion pour obtenir le soutien de la communauté"
+      },
+      "step3": {
+        "title": "Prendre en charge la proposition",
+        "description": "Prenez en charge le contenu de la proposition et faites-la avancer"
+      }
+    },
+    "contact": {
+      "title": "Commencer à participer",
+      "description": "Vous souhaitez proposer un projet ? Participez d’abord à nos réunions ou contactez la communauté.",
+      "meeting": {
+        "title": "Rejoindre les réunions en ligne",
+        "description": "Découvrez le fonctionnement de vTaiwan et échangez avec la communauté lors de nos réunions en ligne.",
+        "button": "Rejoindre la réunion"
+      },
+      "community": {
+        "title": "Contacter la communauté",
+        "description": "Vous avez une question ou besoin d’aide ? Contactez la communauté vTaiwan par le moyen qui vous convient.",
+        "button": "Nous contacter"
+      }
+    }
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "metaDescription": "Politique de confidentialité de vTaiwan : découvrez comment nous collectons, utilisons et protégeons vos données personnelles, et notez que la date de création de votre compte est publique.",
+    "introduction": {
+      "title": "Introduction",
+      "content": "vTaiwan s’engage à protéger la vie privée de ses utilisateurs. Cette politique de confidentialité explique comment nous collectons, utilisons, conservons et protégeons vos données personnelles."
+    },
+    "dataCollection": {
+      "title": "Collecte des données",
+      "content": "Nous pouvons collecter les types de données suivants :",
+      "item1": "Informations relatives au compte : nom, adresse e-mail et autres renseignements fournis lors de la création de votre compte",
+      "item2": "Données d’utilisation : historique de vos activités et préférences lorsque vous utilisez nos services",
+      "item3": "Données techniques : adresse IP, type de navigateur, système d’exploitation et autres informations techniques"
+    },
+    "dataUsage": {
+      "title": "Utilisation des données",
+      "content": "Nous utilisons les données collectées aux fins suivantes :",
+      "item1": "Fournir et améliorer nos services",
+      "item2": "Communiquer avec vous et vous fournir une assistance",
+      "item3": "Assurer la sécurité de la plateforme et prévenir les abus"
+    },
+    "dataSharing": {
+      "title": "Partage des données",
+      "content": "Nous nous engageons à ne pas vendre, louer ni partager avec des tiers votre historique de navigation ou vos données personnelles, sauf en ce qui concerne les informations publiques ci-dessous et dans la mesure nécessaire aux activités d’analyse et de tenue de registres.",
+      "publicInfo": "La date de création de votre compte vTaiwan est publique et peut être consultée par tout le monde.",
+      "highlight": "Important : à l’exception des informations publiques mentionnées ci-dessus, nous ne partagerons pas vos données personnelles avec des tiers"
+    },
+    "dataSecurity": {
+      "title": "Sécurité des données",
+      "content": "Nous prenons des mesures techniques et organisationnelles appropriées pour protéger vos données personnelles contre tout accès, toute utilisation ou toute divulgation non autorisés."
+    },
+    "userRights": {
+      "title": "Vos droits",
+      "content": "Vous disposez des droits suivants concernant vos données personnelles :",
+      "item1": "Droit d’accès : demander à consulter les données personnelles que nous détenons à votre sujet",
+      "item2": "Droit de rectification : demander la correction de données personnelles inexactes",
+      "item3": "Droit à l’effacement : demander la suppression de vos données personnelles"
+    },
+    "contact": {
+      "title": "Nous contacter",
+      "content": "Si vous avez des questions sur cette politique de confidentialité ou si vous souhaitez exercer vos droits, vous pouvez nous contacter par les moyens suivants :",
+      "email": "E-mail",
+      "github": "GitHub"
+    },
+    "updates": {
+      "title": "Mises à jour de la politique",
+      "content": "Nous pouvons mettre à jour cette politique de confidentialité de temps à autre. Toute modification importante sera annoncée sur le site.",
+      "lastUpdated": "Dernière mise à jour : 19 novembre 2026"
+    },
+    "backToHome": "Retour à l’accueil"
+  },
+  "terms": {
+    "title": "Conditions d’utilisation",
+    "metaDescription": "Conditions d’utilisation de vTaiwan : l’utilisation de nos services de visioconférence et de transcription nécessite la création d’un compte et l’acceptation de la licence CC-BY-SA.",
+    "introduction": {
+      "title": "Introduction",
+      "content": "Bienvenue sur la plateforme vTaiwan. Les présentes conditions régissent l’utilisation de nos services."
+    },
+    "acceptance": {
+      "title": "Acceptation des conditions",
+      "content": "En utilisant nos services, vous acceptez de respecter les présentes conditions d’utilisation. Si vous ne les acceptez pas, veuillez ne pas utiliser nos services."
+    },
+    "account": {
+      "title": "Conditions liées au compte",
+      "content": "Pour utiliser certaines fonctionnalités, vous devez créer un compte :",
+      "highlight": "Important : l’utilisation des services de visioconférence et de transcription nécessite la création d’un compte",
+      "item1": "Vous devez fournir des informations véridiques et exactes",
+      "item2": "Vous êtes responsable de la sécurité de votre compte",
+      "item3": "Vous devez avoir au moins 18 ans ou avoir l’autorisation de votre représentant légal"
+    },
+    "videoService": {
+      "title": "Service de visioconférence",
+      "content": "Notre service de visioconférence vous permet de discuter et de collaborer en ligne.",
+      "highlight": "L’utilisation du service de visioconférence nécessite la création d’un compte et l’acceptation des conditions applicables"
+    },
+    "transcriptionService": {
+      "title": "Service de transcription",
+      "content": "Nous proposons un service de transcription des réunions pour faciliter la consignation et l’organisation des échanges. Pour utiliser ce service, vous devez :",
+      "highlight": "Le contenu des transcriptions sera publié sous licence CC-BY-SA",
+      "item1": "Créer un compte et vous connecter",
+      "item2": "Accepter les conditions de licence applicables au contenu des transcriptions",
+      "item3": "Respecter les règles de la communauté et les usages de courtoisie dans les échanges"
+    },
+    "contentLicense": {
+      "title": "Licence du contenu",
+      "content": "En utilisant notre service de transcription, vous acceptez ce qui suit :",
+      "highlight": "L’intégralité du contenu des transcriptions sera publiée sous licence Creative Commons CC-BY-SA",
+      "details": "La licence CC-BY-SA permet à d’autres personnes d’utiliser, de modifier et de partager librement votre contenu, à condition de créditer l’auteur d’origine et de publier les œuvres dérivées sous la même licence."
+    },
+    "userConduct": {
+      "title": "Règles de conduite",
+      "content": "En utilisant nos services, vous vous engagez à :",
+      "item1": "Respecter les autres utilisateurs et participer à des échanges constructifs",
+      "item2": "Ne pas publier de contenu illégal, préjudiciable ou offensant",
+      "item3": "Ne pas faire un usage abusif du système ni adopter de comportement malveillant",
+      "item4": "Respecter l’ensemble des lois et règlements applicables"
+    },
+    "disclaimer": {
+      "title": "Exclusion de garantie et de responsabilité",
+      "content": "Nos services sont fournis « en l’état », sans garantie expresse ni implicite. Nous déclinons toute responsabilité pour les pertes directes ou indirectes résultant de l’utilisation de ces services."
+    },
+    "modifications": {
+      "title": "Modification des conditions",
+      "content": "Nous nous réservons le droit de modifier les présentes conditions d’utilisation à tout moment. Les conditions modifiées seront publiées sur le site. En continuant à utiliser les services, vous acceptez les conditions modifiées."
+    },
+    "contact": {
+      "title": "Nous contacter",
+      "content": "Si vous avez des questions sur ces conditions d’utilisation, vous pouvez nous contacter par les moyens suivants :",
+      "email": "E-mail",
+      "github": "GitHub"
+    },
+    "effectiveDate": {
+      "title": "Entrée en vigueur",
+      "content": "Les présentes conditions d’utilisation entrent en vigueur à leur date de publication.",
+      "lastUpdated": "Dernière mise à jour : septembre 2025"
+    },
+    "backToHome": "Retour à l’accueil"
+  },
+  "jitsi": {
+    "title": "Visioconférence vTaiwan",
+    "ready": "Vous allez rejoindre la salle : {room}",
+    "namePlaceholder": "Saisissez votre nom",
+    "join": "Rejoindre la réunion",
+    "tokenError": "Impossible d’obtenir un jeton d’accès à la réunion. Réessayez plus tard.",
+    "startRecording": "Lancer l’enregistrement pour la transcription (appuyez de nouveau pour l’arrêter)",
+    "stopRecording": "Arrêter l’enregistrement ({seconds} s restantes)",
+    "transcribingQueued": "Transcription en cours. Les nouveaux enregistrements seront mis en file d’attente.",
+    "transcribing": "Transcription…",
+    "capturingList": "Transcription en cours : {names}",
+    "capturingListSeparator": ", ",
+    "captureUnavailable": "Liste désynchronisée",
+    "queueStatus": "Fichiers audio en attente : {count}",
+    "transcriptionLanguage": "Langue de transcription : {lang}",
+    "unknownSpeaker": "Personne non identifiée",
+    "micError": "Impossible de lancer l’enregistrement. Réessayez plus tard. Si une autre application enregistre avec le micro, arrêtez d’abord son enregistrement.",
+    "micPermissionError": "Accès au micro refusé. Autorisez ce site à utiliser le micro dans les paramètres du navigateur ou du système.",
+    "micDeviceError": "Le micro sélectionné est indisponible ou ses réglages ne sont plus valides. Sélectionnez de nouveau une entrée audio.",
+    "micFormatError": "Votre navigateur ne prend en charge aucun format d’enregistrement disponible. Mettez à jour le navigateur ou le système, puis réessayez.",
+    "audioTestError": "Le test audio a échoué. Vérifiez les autorisations d’accès au micro.",
+    "leaveConfirm": {
+      "title": "Quitter la réunion ?",
+      "message": "Si vous revenez en arrière, vous serez déconnecté de la visioconférence en cours.",
+      "stay": "Rester",
+      "leave": "Quitter la réunion"
+    },
+    "notify": {
+      "timeUp": {
+        "title": "Fin du segment de transcription",
+        "body": "L’enregistrement de 60 secondes est terminé. Traitement de l’audio et préparation du segment suivant."
+      },
+      "autoMode": {
+        "title": "Transcription en continu activée",
+        "body": "L’enchaînement automatique des enregistrements s’arrêtera à votre retour sur cette page."
+      },
+      "autoError": {
+        "title": "Erreur de transcription",
+        "body": "Impossible de lancer automatiquement l’enregistrement suivant. Relancez-le manuellement."
+      }
+    },
+    "loginHint": "Connectez-vous pour rejoindre la réunion et accéder à toutes les fonctions de transcription.",
+    "noPermission": "Votre compte ne permet pas de rejoindre les réunions. Contactez l’équipe d’administration.",
+    "tipBanner": {
+      "message": "Pour activer le micro ou la caméra, cliquez une fois dans la zone noire, puis sur l’icône correspondante en bas à gauche.",
+      "dismiss": "Compris"
+    }
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "description": "Désolé, cette page n’existe pas ou a été supprimée.",
+    "suggestion": "Vérifiez l’adresse ou utilisez les boutons ci-dessous pour revenir sur le site.",
+    "buttons": {
+      "backToHome": "Retour à l’accueil",
+      "browseTopics": "Parcourir les sujets",
+      "contactUs": "Nous contacter"
+    },
+    "help": {
+      "title": "Besoin d’aide ?",
+      "checkUrl": "• Vérifiez que l’adresse est correcte",
+      "useNavigation": "• Utilisez le menu ci-dessus pour parcourir le site",
+      "contactSupport": "• Contactez-nous si vous avez des questions"
+    }
+  },
+  "admin": {
+    "guard": {
+      "checking": "Vérification des droits d’accès…",
+      "forbiddenTitle": "Accès refusé",
+      "forbiddenDesc": "Cette page est réservée aux administrateurs. Si vous pensez qu’il s’agit d’une erreur, veuillez contacter un administrateur du site.",
+      "wrongAccountAlert": "Vous êtes connecté avec un autre compte ({email}), qui ne dispose pas de droits d’administration. Si le compte que vous venez d’utiliser pour la connexion via un service tiers a une adresse e-mail différente de celle de votre compte administrateur, il est considéré comme un nouveau compte. Déconnectez-vous, puis reconnectez-vous avec l’adresse e-mail de votre compte administrateur. Retour à la page d’accueil.",
+      "backHome": "Retour à l’accueil",
+      "reauthTitle": "Nouvelle authentification requise",
+      "reauthDesc": "L’accès à la console d’administration est une opération sensible. Même si vous êtes déjà connecté, veuillez confirmer votre identité une nouvelle fois avec Google ou GitHub. L’accès vous sera alors accordé pour une durée limitée.",
+      "sessionRemaining": "Temps restant pour cette session : {time}",
+      "sessionRemainingAria": "Temps restant avec les droits d’accès renforcés"
+    },
+    "title": "Console d’administration",
+    "subtitle": "La gestion des membres, des transcriptions et de Civic Talk s’appuie sur les données en temps réel.",
+    "search": {
+      "label": "Recherche par mot-clé",
+      "clear": "Effacer la recherche",
+      "empty": "Aucun résultat pour « {q} »",
+      "placeholder": {
+        "members": "Rechercher par nom, e-mail, rôle ou statut…",
+        "logs": "Rechercher par date et heure, auteur ou action…"
+      }
+    },
+    "tabs": {
+      "members": "Membres et autorisations",
+      "logs": "Journal des modifications",
+      "transcripts": "Transcriptions",
+      "civicTalks": "Civic Talk"
+    },
+    "members": {
+      "listTitle": "Liste des membres",
+      "count": "Nombre de membres : {n}",
+      "countFiltered": "Membres affichés : {n} sur {total}",
+      "showDetails": "Afficher les informations détaillées de {name}",
+      "detailsTitle": "Informations sur le compte de {name}",
+      "loading": "Chargement des membres…",
+      "empty": "Aucun membre pour le moment",
+      "loadFailed": "Impossible de charger la liste des membres. Réessayez plus tard.",
+      "roleUpdateFailed": "Impossible de modifier le rôle. Réessayez plus tard.",
+      "banFailed": "Impossible de bannir ce membre. Réessayez plus tard.",
+      "unbanFailed": "Impossible de lever le bannissement de ce membre. Réessayez plus tard.",
+      "needSuperAdmin": "Seuls les superadministrateurs peuvent consulter la liste des membres et modifier leurs rôles. Les administrateurs peuvent tout de même utiliser l’onglet Transcriptions.",
+      "col": {
+        "name": "Nom",
+        "email": "E-mail",
+        "role": "Rôle",
+        "joinedAt": "Date d’inscription",
+        "status": "Statut",
+        "actions": "Actions"
+      }
+    },
+    "status": {
+      "active": "Actif",
+      "banned": "Banni"
+    },
+    "roles": {
+      "superAdmin": "Superadministrateur",
+      "admin": "Administrateur",
+      "user": "Utilisateur",
+      "confirm": "Attribuer le rôle « {role} » à {member} ?"
+    },
+    "perms": {
+      "title": "Autorisations par rôle",
+      "hint": "Ce tableau est en lecture seule. Seuls les superadministrateurs peuvent gérer les rôles et les autorisations des membres.",
+      "col": {
+        "member": "Rôle"
+      },
+      "meeting": {
+        "join": "Participer aux réunions",
+        "moderate": "Modérer les réunions"
+      },
+      "transcription": {
+        "update": "Mettre à jour les transcriptions"
+      },
+      "permission": {
+        "manage": "Gérer les autorisations"
+      }
+    },
+    "ban": {
+      "button": "Bannir",
+      "title": "Bannir {name}",
+      "reasonLabel": "Motif du bannissement (obligatoire)",
+      "reasonPlaceholder": "Indiquez le motif du bannissement…",
+      "reasonRequired": "Le motif est obligatoire.",
+      "submit": "Bannir ce membre"
+    },
+    "unban": {
+      "button": "Lever le bannissement",
+      "confirm": "Voulez-vous vraiment lever le bannissement de {name} ? Cette personne pourra de nouveau se connecter."
+    },
+    "logs": {
+      "title": "Journal des modifications",
+      "hint": "Modifications enregistrées par le serveur : changements de rôle et de statut de bannissement, importations et remplacements de transcriptions, et modifications de plans. Seules les {n} entrées les plus récentes sont affichées.",
+      "needSuperAdmin": "Seuls les superadministrateurs peuvent consulter le journal des modifications.",
+      "refresh": "Actualiser",
+      "loading": "Chargement du journal des modifications…",
+      "loadFailed": "Impossible de charger le journal des modifications. Réessayez plus tard.",
+      "empty": "Aucune modification enregistrée pour le moment",
+      "col": {
+        "time": "Date et heure",
+        "actor": "Auteur de l’action",
+        "action": "Action",
+        "manage": "Actions"
+      },
+      "action": {
+        "userCreate": "Création du compte de {target} (rôle : {to})",
+        "userRoleSet": "Modification du rôle de {target} : de {from} à {to}",
+        "userBan": "Bannissement de {target}",
+        "userBanWithReason": "Bannissement de {target}, motif : {reason}",
+        "userUnban": "Levée du bannissement de {target}",
+        "userRemove": "Suppression du compte de {target}",
+        "userUpdate": "Mise à jour des données du compte de {target}",
+        "userImpersonate": "Utilisation du compte de {target} en son nom",
+        "userPasswordSet": "Réinitialisation du mot de passe de {target}",
+        "userSessionRevokeSingle": "Révocation d’une seule session de {target}",
+        "userSessionsRevoke": "Révocation de toutes les sessions de {target}",
+        "transcriptionCreate": "Ajout de la transcription pour {target} (version {version})",
+        "transcriptionReplace": "Remplacement de la transcription pour {target} (version {version})",
+        "transcriptionDelete": "Suppression de la transcription pour {target}",
+        "transcriptionRestore": "Restauration de la transcription pour {target} à la version {version}",
+        "transcriptionOutlineUpdate": "Modification du plan de la transcription pour {target}",
+        "transcriptionOutlineRestore": "Restauration du plan pour {target} à la version {version}",
+        "unknown": "Modification inconnue"
+      },
+      "restore": "Restaurer la version antérieure",
+      "restoring": "Opération en cours…",
+      "restoreConfirm": "Restaurer {target} dans sa version antérieure à cette modification ({time}) ? Le contenu actuel sera remplacé, mais conservé dans l’historique des versions.",
+      "restoreSuccess": "La version antérieure à la modification a été restaurée.",
+      "restoreFailed": "L’opération a échoué. Réessayez plus tard.",
+      "restoreUnavailable": "Aucune version antérieure à restaurer pour cette modification",
+      "deleteButton": "Supprimer cette transcription",
+      "deleteConfirm": "Cette modification a ajouté une transcription. Pour l’annuler, il faut donc supprimer la transcription pour {target}. Les versions sont conservées et vous pourrez restaurer la transcription ultérieurement depuis ce journal. Voulez-vous la supprimer ?",
+      "deleteSuccess": "Transcription supprimée (versions conservées)."
+    },
+    "transcripts": {
+      "title": "Gestion des transcriptions",
+      "hint": "Cet onglet utilise des données réelles. Connectez-vous pour importer des transcriptions. Pour remplacer une transcription existante ou modifier un plan généré par l’IA, vous devez disposer de droits d’administration."
+    },
+    "civicTalk": {
+      "title": "Gestion de Civic Talk",
+      "hint": "Gérez les sujets, les ressources et les avis dans vtaiwan-civic-talks. Les données ne sont chargées qu’après vérification des droits d’accès renforcés.",
+      "refresh": "Actualiser",
+      "loading": "Chargement des données…",
+      "loadFailed": "Impossible de charger les données de Civic Talk. Réessayez plus tard.",
+      "saveFailed": "Impossible d’enregistrer la modification. Réessayez plus tard.",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "edit": "Modifier",
+      "manageMaterials": "Gérer les ressources",
+      "manageOpinions": "Gérer les avis",
+      "delete": "Supprimer",
+      "backToIssues": "Retour aux sujets",
+      "switcher": {
+        "ariaLabel": "Sélection de la rubrique de gestion de Civic Talk",
+        "agenda": "Gestion de l’ordre du jour"
+      },
+      "tabs": {
+        "ariaLabel": "Onglets de gestion de Civic Talk",
+        "agenda": "Ordre du jour",
+        "events": "Journal des événements",
+        "reports": "Signalements d’abus"
+      },
+      "events": {
+        "button": "Journal des événements",
+        "title": "Journal des événements de Civic Talk",
+        "hint": "Les ajouts les plus récents sont affichés en premier, à raison de {n} par page.",
+        "loadFailed": "Impossible de charger le journal des événements de Civic Talk. Réessayez plus tard.",
+        "empty": "Aucun ajout pour le moment.",
+        "search": {
+          "label": "Rechercher des événements",
+          "placeholder": "Rechercher dans les titres des sujets ou le contenu des événements",
+          "submit": "Rechercher",
+          "clear": "Effacer la recherche",
+          "empty": "Aucun événement ne correspond à « {q} »."
+        },
+        "columns": {
+          "time": "Date et heure",
+          "action": "Action"
+        },
+        "action": {
+          "on": "{actor} a ajouté un élément au sujet",
+          "created": ":"
+        },
+        "type": {
+          "material": "une ressource",
+          "briefing": "un outil pour les bénévoles",
+          "opinion": "un avis du public"
+        },
+        "pagination": {
+          "ariaLabel": "Pagination du journal des événements",
+          "previous": "Précédent",
+          "next": "Suivant",
+          "status": "Page {page} sur {total}"
+        },
+        "preview": {
+          "title": "Aperçu : {type}",
+          "createdBy": "Créé par {author} · {time}",
+          "sourceName": "Nom de la source",
+          "stance": "Position",
+          "verifiedCount": "Nombre de vérifications",
+          "version": "Version {version}",
+          "consensus": "Consensus",
+          "disputes": "Points de désaccord",
+          "positions": "Positions",
+          "narrative": "Récit",
+          "opinionPrompt": "Question soumise à l’avis du public"
+        }
+      },
+      "selectIssue": "Sélectionner un sujet",
+      "selectPlaceholder": "Sélectionnez un sujet…",
+      "selectRequired": "Sélectionnez d’abord un sujet.",
+      "unknownAuthor": "Auteur inconnu",
+      "unknownSource": "Source inconnue",
+      "author": "Contribution de {name}",
+      "stats": {
+        "ariaLabel": "Statistiques de Civic Talk",
+        "issues": "Sujets",
+        "materials": "Ressources",
+        "opinions": "Avis"
+      },
+      "sections": {
+        "issues": "Sujets",
+        "materials": "Ressources",
+        "opinions": "Avis"
+      },
+      "columns": {
+        "title": "Titre",
+        "status": "Statut",
+        "materials": "Ressources",
+        "opinions": "Avis",
+        "author": "Auteur",
+        "createdAt": "Date de création",
+        "actions": "Actions"
+      },
+      "status": {
+        "collecting": "Collecte de ressources",
+        "summarizing": "Synthèse en cours",
+        "published": "Publié"
+      },
+      "stance": {
+        "pro": "Pour",
+        "con": "Contre",
+        "neutral": "Neutre",
+        "unknown": "Non précisée"
+      },
+      "issue": {
+        "title": "Gestion des sujets",
+        "hint": "Modifiez ou supprimez des sujets dans Civic Talk. La suppression d’un sujet entraîne aussi celle de ses ressources, de ses avis et de ses fiches de synthèse.",
+        "empty": "Aucun sujet pour le moment.",
+        "search": {
+          "label": "Rechercher des sujets",
+          "placeholder": "Saisissez le titre d’un sujet",
+          "empty": "Aucun sujet ne correspond à la recherche."
+        },
+        "editTitle": "Modifier un sujet de Civic Talk",
+        "titleRequired": "Saisissez le titre du sujet.",
+        "confirmDelete": "Supprimer « {title} » ? Les ressources, les avis et les fiches de synthèse associés seront également supprimés.",
+        "fields": {
+          "title": "Titre",
+          "description": "Description",
+          "status": "Statut",
+          "polisEnabled": "Activer la discussion sur Polis"
+        }
+      },
+      "material": {
+        "title": "Gestion des ressources",
+        "hint": "Consultez les ressources de chaque sujet et vérifiez qui les a ajoutées. Supprimez les contenus inappropriés.",
+        "empty": "Ce sujet ne comporte pas encore de ressources.",
+        "confirmDelete": "Supprimer cette ressource ?"
+      },
+      "opinion": {
+        "title": "Gestion des avis",
+        "hint": "Consultez les avis sur chaque sujet et vérifiez qui les a publiés. Supprimez les contenus inappropriés.",
+        "empty": "Ce sujet ne comporte pas encore d’avis.",
+        "confirmDelete": "Supprimer cet avis ?"
+      },
+      "admin": {
+        "reportsTab": "Signalements d’abus",
+        "reportsEmpty": "Aucun signalement d’abus à examiner",
+        "rptSearchLabel": "Rechercher des signalements d’abus",
+        "rptSearchPlaceholder": "Rechercher par identifiant, auteur du signalement ou description",
+        "rptSearchEmpty": "Aucun signalement d’abus ne correspond à la recherche.",
+        "rptThId": "#",
+        "rptThReporter": "Auteur du signalement",
+        "rptThTarget": "Contenu signalé",
+        "rptThReason": "Motif",
+        "rptThDesc": "Description",
+        "rptThStatus": "Statut",
+        "rptThCreated": "Date de création",
+        "rptStatusPending": "En attente",
+        "rptStatusFalse": "Signalement non fondé",
+        "rptStatusAbuse": "Abus confirmé",
+        "rptBtnFalse": "Rejeter le signalement et bannir son auteur",
+        "rptBtnAbuse": "Confirmer l’abus et bannir l’auteur du contenu",
+        "rptBtnFalseNoBan": "Rejeter le signalement sans bannir son auteur",
+        "rptBtnAbuseNoBan": "Confirmer l’abus sans bannir l’auteur du contenu",
+        "rptNeedSuperAdmin": "Droits de superadministrateur requis",
+        "rptCannotBanSelf": "Vous ne pouvez pas bannir votre propre compte",
+        "rptToastResolved": "Signalement traité",
+        "rptToastFail": "L’action a échoué",
+        "rptTargetMaterial": "Ressource #",
+        "rptTargetOpinion": "Avis #",
+        "rptTargetBriefing": "Fiche de synthèse #",
+        "rptTargetDeleted": "(contenu signalé supprimé)",
+        "rptPreviewTitle": "Contenu signalé",
+        "rptOpenTarget": "Ouvrir le contenu signalé dans un nouvel onglet",
+        "rptNoAuthor": "(Auteur introuvable, bannissement impossible)",
+        "rptConfirmFalse": "Déclarer le signalement non fondé et bannir son auteur ?",
+        "rptConfirmAbuse": "Confirmer l’abus et bannir l’auteur du contenu ?",
+        "rptConfirmFalseNoBan": "Déclarer le signalement non fondé et retirer le marquage du contenu sans bannir l’auteur du signalement ?",
+        "rptConfirmAbuseNoBan": "Confirmer l’abus et marquer le contenu comme contraire aux règles sans bannir son auteur ?",
+        "rptReasonSpam": "Spam",
+        "rptReasonHate": "Discours haineux",
+        "rptReasonDefame": "Diffamation",
+        "rptReasonMisinfo": "Informations trompeuses",
+        "rptReasonOther": "Autre"
+      }
+    }
+  }
+}
