@@ -264,7 +264,7 @@ describe('Jitsi 錄音生命週期', () => {
     state.cleanupAudioRecording()
   })
 
-  it.each(['zh-TW', 'de'])('MP4 上傳保持實際檔案型別與副檔名，並使用選定語言 %s', async language => {
+  it.each(['zh-TW', 'de', 'fr'])('MP4 上傳保持實際檔案型別與副檔名，並使用選定語言 %s', async language => {
     const fetchMock = vi.fn().mockResolvedValue(new Response('測試逐字稿'))
     vi.stubGlobal('fetch', fetchMock)
     const state = context()

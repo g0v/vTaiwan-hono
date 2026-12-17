@@ -35,14 +35,14 @@ Worker 專屬 Hono API、認證授權與審計；本目錄不得進入 client bu
 - client 共用的純邏輯與型別放在 `src/lib`；本目錄只供 Worker 使用。
 - 權限端點以伺服器 session 與 permission 判斷，UI 顯示狀態不構成授權。
 - 受保護 API 先經全域 CSRF（無 Origin／Sec-Fetch-Site 的表單寫入回 403），再依序由 `getAuthContext`（401）、`hasPermission`（403）把關；敏感操作再檢查 `context.fresh`（403、`SESSION_NOT_FRESH`）。
-- `Permission` 每項都須由 Worker 端點實際檢查；移除權限同步 `src/client/auth-session.ts`、`AdminView.vue` 矩陣及四語 `admin.perms.*`。矩陣唯讀，`topic.*` 不屬本站授權。
+- `Permission` 每項都須由 Worker 端點實際檢查；移除權限同步 `src/client/auth-session.ts`、`AdminView.vue` 矩陣及各語系 `admin.perms.*`。矩陣唯讀，`topic.*` 不屬本站授權。
 - `createAuth.ts` 的 `adminRoleAccess` 是 admin plugin 唯一授權來源。調整它必跑 `vp test`；角色／權限變更同步流程圖。
 - Step-up 僅由 Google/GitHub OAuth 複核登入明確帶 `purpose=step-up` 簽發 15 分鐘 httpOnly HMAC cookie，並綁定新 session id；一般登入不簽發，不可用 session 年齡或前端倒數代替。`AdminStepUpAuth.vue` 必須送 purpose。
 - OAuth 錯誤帳號 UI 以伺服器回報 `fresh` 判斷，不可用前端計時或 `needsStepUp` 推斷。
 - WebSocket 必須先驗同源 `Origin` 再查 session；缺少 Origin 僅可走匿名流程，不得視為可信同源。
 - OAuth profile 同步只保留頭像，姓名、email 與驗證狀態不覆寫使用者資料。
 - `admin_audit_log` 欄位須同步新增式 migration 與 `api/transcription.ts` 的 `/create-table` bootstrap；auth schema 不在此 bootstrap。
-- 新增審計事件同步 `ACTION_LABEL_KEYS`、四語 `admin.logs.action.*` 與測試 `ALL_ACTIONS`；狀態變更端點須呼叫 `recordAudit`。
+- 新增審計事件同步 `ACTION_LABEL_KEYS`、各語系 `admin.logs.action.*` 與測試 `ALL_ACTIONS`；狀態變更端點須呼叫 `recordAudit`。
 - R2 逐字稿版本 key 統一透過 `src/lib/transcription-versions.ts` 純函式建立。
 - OAuth provider/plugin 變更同步 `.dev.vars.example`（若需新設定），執行 `vp check`、`vp run build`；secret 不可進版控。
 - 逐字稿版本 ID/key 變更執行 `vp test`，確認 `transcription-versions.test.ts` 通過。
@@ -61,7 +61,7 @@ Worker 專屬 Hono API、認證授權與審計；本目錄不得進入 client bu
 - 不要用 `session.createdAt` 判 step-up，不要新增無實際 Worker 端點的孤兒 Permission。
 - 不要在管理操作成功後因審計寫入失敗而回報操作失敗；不得漏記狀態變更。
 - 調整 Auth/Admin 授權流程時同步更新流程圖、`.dev.vars.example`（若新增設定）及設定/契約測試。
-- 新增審計 action 時同步 `ACTION_LABEL_KEYS`、四語 `admin.logs.action.*`、`ALL_ACTIONS`；改狀態的端點須呼叫 `recordAudit`。
+- 新增審計 action 時同步 `ACTION_LABEL_KEYS`、各語系 `admin.logs.action.*`、`ALL_ACTIONS`；改狀態的端點須呼叫 `recordAudit`。
 - 保持設計範圍：權限矩陣唯讀、`topic.*` 由外部 Discourse 管理；一般 `admin` 進 `/admin` 的伺服器端守衛僅按角色，頁面 HTML 不變。
 
 ## 驗證

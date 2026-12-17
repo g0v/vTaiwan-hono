@@ -31,6 +31,7 @@ const LANG_MAP: Record<string, string> = {
   en: 'en',
   ja: 'ja',
   de: 'de',
+  fr: 'fr',
 }
 
 // 轉錄端點的語言碼路徑：**直接由 LANG_MAP 的 key 生成**，兩者永遠不會走鐘。

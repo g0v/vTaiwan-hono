@@ -40,6 +40,7 @@ const profilePhotoUrl = computed(() => props.user?.photoURL)
 const { locale } = useI18n()
 const isJapanese = computed(() => locale.value === 'ja')
 const isChinese = computed(() => locale.value.includes('zh'))
+const isFrench = computed(() => locale.value === 'fr')
 
 watch(
   () => route.fullPath,
@@ -85,13 +86,13 @@ function showLogin() {
       </RouterLink>
 
       <!-- 桌面導覽 -->
-      <nav class="hidden items-center gap-0.5 xl:flex" :class="isJapanese ? 'text-xs' : isChinese ? 'text-md' : 'text-sm'">
+      <nav class="hidden items-center gap-0.5 xl:flex" :class="isJapanese || isFrench ? 'text-xs' : isChinese ? 'text-md' : 'text-sm'">
         <RouterLink
           v-for="l in links"
           :key="l.key"
           :to="l.href"
-          class="relative rounded-full px-3.5 py-2 whitespace-nowrap transition-colors hover:bg-vt-gray-100"
-          :class="activeKey === l.key ? 'text-democratic-red' : 'text-vt-gray-800'"
+          class="relative rounded-full py-2 whitespace-nowrap transition-colors hover:bg-vt-gray-100"
+          :class="[isFrench ? 'px-2.5' : 'px-3.5', activeKey === l.key ? 'text-democratic-red' : 'text-vt-gray-800']"
         >
           {{ t(l.labelKey) }}
           <span v-if="activeKey === l.key" class="absolute -bottom-px left-1/2 h-[5px] w-[5px] -translate-x-1/2 rounded-full bg-democratic-red" />

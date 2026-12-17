@@ -2,10 +2,10 @@
 
 function isSupportedLocaleCode(value: string): bool
 {
-  ((((value == "zh-TW") || (value == "en")) || (value == "ja")) || (value == "de"))
+  (((((value == "zh-TW") || (value == "en")) || (value == "ja")) || (value == "de")) || (value == "fr"))
 }
 
 lemma isSupportedLocaleCode_ensures(value: string)
-  ensures (isSupportedLocaleCode(value) == ((((value == "zh-TW") || (value == "en")) || (value == "ja")) || (value == "de")))
+  ensures (isSupportedLocaleCode(value) == (((((value == "zh-TW") || (value == "en")) || (value == "ja")) || (value == "de")) || (value == "fr")))
 {
 }
