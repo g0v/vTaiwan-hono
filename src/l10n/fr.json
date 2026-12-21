@@ -292,11 +292,11 @@
         "browseTopics": "Explorer les sujets",
         "learnMore": "En savoir plus"
       },
-      "make": {
+      "civicTalk": {
         "descriptionLine1": "Donnez la parole à toute votre communauté",
         "descriptionLine2": "Construisez un consensus et approfondissez le dialogue",
         "reference": "Voir",
-        "linkText": "Sensemaker"
+        "linkText": "Civic Talk – Plateforme de délibération publique"
       }
     }
   },

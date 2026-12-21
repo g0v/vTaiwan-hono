@@ -190,13 +190,13 @@ onMounted(() => void loadActiveTopics())
 
       <div class="mx-auto mt-12 max-w-2xl">
         <p class="mb-6 text-3xl font-bold">
-          <span class="block">{{ t('home.cta.make.descriptionLine1') }}</span>
-          <span class="block">{{ t('home.cta.make.descriptionLine2') }}</span>
+          <span class="block">{{ t('home.cta.civicTalk.descriptionLine1') }}</span>
+          <span class="block">{{ t('home.cta.civicTalk.descriptionLine2') }}</span>
         </p>
         <p class="text-xl">
-          {{ t('home.cta.make.reference') }}
-          <a href="https://make.vtaiwan.tw" target="_blank" rel="noopener noreferrer" class="underline hover:text-white/60">
-            {{ t('home.cta.make.linkText') }}
+          {{ t('home.cta.civicTalk.reference') }}
+          <a href="https://civic.vtaiwan.tw" target="_blank" rel="noopener noreferrer" class="underline hover:text-white/60">
+            {{ t('home.cta.civicTalk.linkText') }}
           </a>
         </p>
       </div>

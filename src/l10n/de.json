@@ -292,11 +292,11 @@
         "browseTopics": "Themen ansehen",
         "learnMore": "Mehr erfahren"
       },
-      "make": {
+      "civicTalk": {
         "descriptionLine1": "Fördern Sie breit angelegtes Zuhören in Ihrer Gemeinschaft",
         "descriptionLine2": "Schaffen Sie Konsens und vertiefen Sie den Austausch",
         "reference": "Siehe",
-        "linkText": "Sensemaker"
+        "linkText": "Civic Talk – Plattform zur Beratung öffentlicher Themen"
       }
     }
   },

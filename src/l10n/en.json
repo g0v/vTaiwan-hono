@@ -292,11 +292,11 @@
         "browseTopics": "Browse Topics",
         "learnMore": "Learn More"
       },
-      "make": {
+      "civicTalk": {
         "descriptionLine1": "Bring broad listening to your community",
         "descriptionLine2": "Build consensus and deepen communication",
         "reference": "See",
-        "linkText": "Sensemaker"
+        "linkText": "Civic Talk — Public Deliberation Platform"
       }
     }
   },
