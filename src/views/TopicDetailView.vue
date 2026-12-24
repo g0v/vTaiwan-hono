@@ -6,27 +6,18 @@ import UiIconWrapper from '../components/ui/UiIconWrapper.vue'
 import TopicDetailProgress from '../components/topicDetail/TopicDetailProgress.vue'
 import TopicDetailSlide from '../components/topicDetail/TopicDetailSlide.vue'
 import TopicDetailTimeline from '../components/topicDetail/TopicDetailTimeline.vue'
-import TopicDetailDiscussion from '../components/topicDetail/TopicDetailDiscussion.vue'
-import discourseApi, { type FormattedTopicData } from '../lib/discourse'
+import { getTopicDetail, getTopicSummaries, type TopicPost, type TopicSummary } from '../lib/topic-history'
 import { titleForTopicDetail } from '../ssr/heads'
 
 const route = useRoute()
 const { t, locale } = useI18n()
 
-const topic = ref<FormattedTopicData | null>(null)
+const topic = ref<TopicSummary | null>(null)
+const posts = ref<readonly TopicPost[]>([])
 const loading = ref(true)
-const activeTab = ref<'timeline' | 'discussion'>('timeline')
-const realTopicId = ref<number | null>(null)
 let topicLoadRequestId = 0
 
 const topicId = computed(() => String(route.params.id ?? ''))
-
-const showDiscussionButton = computed(() => {
-  if (!topic.value?.status) return false
-  return ['意見徵集', '研擬草案'].includes(topic.value.status)
-})
-
-const showDiscussionTab = computed(() => showDiscussionButton.value)
 
 const syncTopicTitle = () => {
   if (typeof window === 'undefined' || typeof document === 'undefined' || !topic.value) return
@@ -41,34 +32,20 @@ const loadTopic = async () => {
   try {
     loading.value = true
     topic.value = null
-    realTopicId.value = null
-    const allTopics = await discourseApi.getAllTopics()
+    const allTopics = await getTopicSummaries()
 
     if (!isCurrentRequest()) return
 
-    const targetTopic = allTopics.find(item => {
-      const routeName = item.title.split(' ')[1]
-      return routeName === requestedTopicId
-    })
+    const targetTopic = allTopics.find(item => item.routeName === requestedTopicId)
+    if (!targetTopic) return
 
-    if (!targetTopic) {
-      topic.value = null
-      return
-    }
-
-    realTopicId.value = targetTopic.id
-    const topicData = await discourseApi.getTopic(targetTopic.id)
+    const detail = await getTopicDetail(targetTopic.id)
 
     if (!isCurrentRequest()) return
 
-    topic.value = discourseApi.formatTopicData(topicData)
+    posts.value = detail.posts
+    topic.value = targetTopic
     syncTopicTitle()
-
-    if (route.hash === '#discussion' && showDiscussionButton.value) {
-      activeTab.value = 'discussion'
-    } else {
-      activeTab.value = 'timeline'
-    }
   } catch (error) {
     if (!isCurrentRequest()) return
 
@@ -99,7 +76,7 @@ watch(locale, syncTopicTitle)
         <RouterLink to="/topics" class="mb-vt-4 inline-flex items-center gap-vt-2 text-vt-sm text-vt-fg-3 transition-colors hover:text-vt-democratic-red">
           {{ t('topics.detail.backToList') }}
         </RouterLink>
-        <TopicDetailProgress v-if="realTopicId" :topic-id="realTopicId" />
+        <TopicDetailProgress :status="topic.status" />
       </div>
 
       <section class="px-vt-4 pt-vt-12 pb-vt-8 text-center">
@@ -112,45 +89,17 @@ watch(locale, syncTopicTitle)
         </div>
       </section>
 
-      <TopicDetailSlide v-if="realTopicId" :topic-id="realTopicId" :show-discussion-button="showDiscussionButton" />
+      <TopicDetailSlide v-if="posts[0]" :post="posts[0]" />
 
       <section class="pt-vt-8">
         <div class="mx-auto max-w-5xl px-vt-4">
-          <div>
-            <div class="mx-auto mb-vt-6 flex w-fit rounded-vt-full border border-vt-border bg-vt-gray-200/60 p-vt-1">
-              <button
-                :class="[
-                  'flex items-center justify-center rounded-vt-full px-vt-6 py-vt-2 text-vt-sm font-bold transition-colors',
-                  activeTab === 'timeline' ? 'bg-vt-bg-1 text-vt-democratic-red shadow-vt-sm' : 'text-vt-fg-2 hover:text-vt-fg-1',
-                ]"
-                @click="activeTab = 'timeline'"
-              >
-                <UiIconWrapper name="calendar" :size="16" class="mr-2" />
-                <span class="hidden md:inline">{{ t('topics.detail.timeline') }}</span>
-                <span class="md:hidden">{{ t('topics.detail.timelineShort') }}</span>
-              </button>
-              <button
-                v-if="showDiscussionTab"
-                :class="[
-                  'flex items-center justify-center rounded-vt-full px-vt-6 py-vt-2 text-vt-sm font-bold transition-colors',
-                  activeTab === 'discussion' ? 'bg-vt-bg-1 text-vt-democratic-red shadow-vt-sm' : 'text-vt-fg-2 hover:text-vt-fg-1',
-                ]"
-                @click="activeTab = 'discussion'"
-              >
-                <UiIconWrapper name="message-circle" :size="16" class="mr-2" />
-                <span class="hidden md:inline">{{ t('topics.detail.discussion') }}</span>
-                <span class="md:hidden">{{ t('topics.detail.discussionShort') }}</span>
-              </button>
-            </div>
-
-            <div class="tab-content overflow-hidden rounded-vt-2xl bg-vt-bg-1 shadow-vt-lg">
-              <div v-if="activeTab === 'timeline' && realTopicId">
-                <TopicDetailTimeline :topic-id="realTopicId" />
-              </div>
-              <div v-if="activeTab === 'discussion' && realTopicId && showDiscussionTab">
-                <TopicDetailDiscussion :topic-id="realTopicId" />
-              </div>
-            </div>
+          <h2 class="mx-auto mb-vt-6 flex w-fit items-center rounded-vt-full bg-vt-bg-1 px-vt-6 py-vt-2 text-vt-sm font-bold text-vt-democratic-red shadow-vt-sm">
+            <UiIconWrapper name="calendar" :size="16" class="mr-2" />
+            <span class="hidden md:inline">{{ t('topics.detail.timeline') }}</span>
+            <span class="md:hidden">{{ t('topics.detail.timelineShort') }}</span>
+          </h2>
+          <div class="overflow-hidden rounded-vt-2xl bg-vt-bg-1 shadow-vt-lg">
+            <TopicDetailTimeline :posts="posts" />
           </div>
         </div>
       </section>

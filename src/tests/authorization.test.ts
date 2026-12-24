@@ -12,7 +12,7 @@ describe('Better Auth 業務權限', () => {
   })
 
   // 權限集合刻意逐字釘住：每個值都必須有實際強制它的 Worker 端點，
-  // 否則就是孤兒權限（議題管理即屬此類，已移交 talk.vtaiwan.tw 而不在本站定義）。
+  // 否則就是孤兒權限（歷史議題是唯讀快照，本站不定義管理權限）。
   it('admin 擁有目前所有業務管理權限', () => {
     expect(permissionsForRole('admin')).toEqual(['meeting.join', 'meeting.moderate', 'transcription.update'])
   })

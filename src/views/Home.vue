@@ -3,7 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import UiIconWrapper from '../components/ui/UiIconWrapper.vue'
 import { selectActiveTopics } from '../lib/active-topics'
-import discourseApi, { type FormattedTopicData } from '../lib/discourse'
+import { getTopicSummaries, type TopicSummary } from '../lib/topic-history'
 
 const { t, locale } = useI18n()
 const heroSeparator = computed(() => (locale.value === 'fr' ? ', ' : '、'))
@@ -18,7 +18,7 @@ const steps = [
   { key: 'policy', color: 'orange', icon: 'circle-check-big' },
 ]
 
-const topics = ref<FormattedTopicData[]>([])
+const topics = ref<TopicSummary[]>([])
 const topicsLoading = ref(true)
 const topicsLoadError = ref(false)
 
@@ -29,7 +29,7 @@ const loadActiveTopics = async () => {
   topicsLoadError.value = false
 
   try {
-    topics.value = await discourseApi.getFormattedTopics()
+    topics.value = await getTopicSummaries()
   } catch (error) {
     console.error('Error loading active topics:', error)
     topicsLoadError.value = true
@@ -38,7 +38,7 @@ const loadActiveTopics = async () => {
   }
 }
 
-const formatDate = (topic: FormattedTopicData): string => {
+const formatDate = (topic: TopicSummary): string => {
   const date = topic.created_at || topic.last_posted_at
   if (!date) return ''
 

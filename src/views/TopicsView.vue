@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import UiIconWrapper from '../components/ui/UiIconWrapper.vue'
 import { copyTextToClipboard } from '../lib/clipboard'
-import discourseApi, { type FormattedTopicData } from '../lib/discourse'
+import { getTopicSummaries, type TopicSummary } from '../lib/topic-history'
 import { parseBookmarkedTopicIds, toggleBookmarkedTopicId, TOPIC_BOOKMARKS_STORAGE_KEY } from '../lib/topic-bookmarks'
 
 const router = useRouter()
@@ -12,7 +12,7 @@ const { t } = useI18n()
 
 const STEP_KEYS = ['即將開始', '意見徵集', '研擬草案', '送交院會', '歷史案件'] as const
 
-const topics = ref<FormattedTopicData[]>([])
+const topics = ref<TopicSummary[]>([])
 const loading = ref(true)
 const searchQuery = ref('')
 const sortBy = ref<'latest' | 'views'>('latest')
@@ -105,7 +105,7 @@ const getStatusText = (status: string): string => {
   return textMap[status] || status
 }
 
-const formatDate = (dateString?: string): string => {
+const formatDate = (dateString: string | null): string => {
   if (!dateString) return ''
   const date = new Date(dateString)
   return date.toLocaleDateString('zh-TW', {
@@ -123,8 +123,8 @@ const toggleBookmarksOnly = () => {
   showBookmarksOnly.value = !showBookmarksOnly.value
 }
 
-const goToTopic = (topic: FormattedTopicData) => {
-  router.push(`/topic/${topic.routeName}`)
+const goToTopic = (topic: TopicSummary) => {
+  if (topic.routeName) router.push(`/topic/${topic.routeName}`)
 }
 
 const showShareStatus = (message: string) => {
@@ -136,8 +136,8 @@ const showShareStatus = (message: string) => {
   }, 4000)
 }
 
-const shareTopic = async (topic: FormattedTopicData) => {
-  if (typeof window === 'undefined') return
+const shareTopic = async (topic: TopicSummary) => {
+  if (typeof window === 'undefined' || !topic.routeName) return
 
   const url = new URL(`/topic/${encodeURIComponent(topic.routeName)}`, window.location.origin).href
 
@@ -173,11 +173,11 @@ const saveBookmarks = () => {
   }
 }
 
-const isBookmarked = (topic: FormattedTopicData): boolean => {
+const isBookmarked = (topic: TopicSummary): boolean => {
   return bookmarkedIds.value.includes(topic.id)
 }
 
-const bookmarkTopic = (topic: FormattedTopicData) => {
+const bookmarkTopic = (topic: TopicSummary) => {
   bookmarkedIds.value = toggleBookmarkedTopicId(bookmarkedIds.value, topic.id)
   saveBookmarks()
 }
@@ -185,8 +185,9 @@ const bookmarkTopic = (topic: FormattedTopicData) => {
 const loadTopics = async () => {
   try {
     loading.value = true
-    topics.value = await discourseApi.getFormattedTopics()
-    lastUpdated.value = new Date().toLocaleString('zh-TW')
+    topics.value = await getTopicSummaries()
+    const latest = Math.max(...topics.value.map(topic => Date.parse(topic.last_posted_at || topic.created_at)))
+    lastUpdated.value = Number.isFinite(latest) ? new Date(latest).toLocaleString('zh-TW') : ''
   } catch (error) {
     console.error('Error loading topics:', error)
   } finally {
@@ -348,7 +349,7 @@ onUnmounted(() => {
           <div class="text-gray-600">
             {{ t('topics.list.found', { count: filteredTopics.length }) }}
           </div>
-          <div class="text-sm text-gray-500">{{ t('topics.list.lastUpdated') }}: {{ lastUpdated }}</div>
+          <div v-if="lastUpdated" class="text-sm text-gray-500">{{ t('topics.list.lastUpdated') }}: {{ lastUpdated }}</div>
         </div>
 
         <div v-if="loading" class="py-12 text-center">

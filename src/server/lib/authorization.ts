@@ -5,8 +5,7 @@ import { nameChangeCooldownRemainingDays } from '../../lib/profile-name'
 import { readStepUpExpiry } from './step-up'
 
 export type AppRole = 'user' | 'admin' | 'super-admin'
-// 只列本專案真的會強制的權限。議題（Topic）的上架與內容修改由 talk.vtaiwan.tw（Discourse）
-// 的管理員負責，不屬於本站的授權範圍，故刻意不定義 topic.* 權限。
+// 只列本專案真的會強制的權限。歷史議題是唯讀快照，故不定義 topic.* 權限。
 export type Permission = 'meeting.join' | 'meeting.moderate' | 'transcription.update'
 
 export interface AuthContext {

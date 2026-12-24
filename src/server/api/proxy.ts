@@ -6,7 +6,6 @@ import type { AppEnv } from './types'
 const allowedHosts = ['medium.com', 'vtaiwantw.substack.com']
 
 // RSS feed 快取 TTL（秒）— 10 分鐘足以吸收突發流量，不至於內容落後太多。
-// 與 discourse-server.ts 的快取 TTL 常數命名慣例一致。
 const PROXY_CACHE_TTL_SECONDS = 600
 
 const app = new Hono<AppEnv>()
@@ -36,7 +35,6 @@ app.get('/', async c => {
     // cf.cacheEverything：強制 Cloudflare edge 快取此回應（即使上游沒有設 Cache-Control）。
     // cf.cacheTtlByStatus：成功回應快取 PROXY_CACHE_TTL_SECONDS 秒；
     //   3xx–5xx（含上游的 429）TTL=0，不快取，避免暫時性錯誤被固定下來。
-    // 此模式與 discourse-server.ts 的 cachedGet 一致。
     const upstream = await fetch(targetUrl.toString(), {
       headers: { Accept: 'application/rss+xml, application/xml, text/xml, */*' },
       redirect: 'follow',
