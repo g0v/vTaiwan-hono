@@ -1,26 +1,14 @@
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import UiIconWrapper from '../ui/UiIconWrapper.vue'
+import type { TopicTimelineLink } from '../../lib/topic-timeline-links'
 
-const props = withDefaults(
-  defineProps<{
-    urllink?: string[]
-  }>(),
-  {
-    urllink: () => [],
-  }
-)
-
-interface LinkItem {
-  icon: string
-  text: string
-  long: string
-  link: string
-}
+const props = defineProps<{
+  links: readonly TopicTimelineLink[]
+}>()
 
 const { t } = useI18n()
-const ulinkall = ref<LinkItem[]>([])
 
 const dataBase = [
   {
@@ -85,40 +73,27 @@ const dataBase = [
   },
 ]
 
-const processLinks = () => {
-  ulinkall.value = []
-  if (!props.urllink?.length) return
+const linkItems = computed(() =>
+  props.links.map(({ href, label }) => {
+    const matched = dataBase.find(data => data.key !== '' && href.toLowerCase().includes(data.key)) ?? dataBase[dataBase.length - 1]
 
-  const validLinks = props.urllink.filter(link => link?.trim())
-  if (!validLinks.length) return
-
-  ulinkall.value = validLinks.map(link => {
-    const matched = dataBase.find(data => data.key !== '' && link.toLowerCase().includes(data.key)) ?? dataBase[dataBase.length - 1]
-
-    const linkMatch = /^\[(.*?)\]\((.*)\)/.exec(link)
     return {
       icon: matched.icon,
       long: t(matched.longKey),
-      text: linkMatch ? linkMatch[1] : t(matched.textKey),
-      link: linkMatch ? linkMatch[2] : link,
+      text: label ?? t(matched.textKey),
+      href,
     }
   })
-}
-
-onMounted(() => {
-  processLinks()
-})
-
-watch(() => props.urllink, processLinks)
+)
 </script>
 
 <template>
   <div class="participation-link min-h-8">
-    <div v-if="ulinkall.length > 0" class="flex flex-wrap gap-2">
+    <div v-if="linkItems.length > 0" class="flex flex-wrap gap-2">
       <a
-        v-for="(item, index) in ulinkall"
+        v-for="(item, index) in linkItems"
         :key="index"
-        :href="item.link"
+        :href="item.href"
         target="_blank"
         rel="noopener noreferrer"
         :title="item.long"

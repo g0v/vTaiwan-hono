@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import UiIconWrapper from '../ui/UiIconWrapper.vue'
 import TopicDetailParticipationLink from './TopicDetailParticipationLink.vue'
 import type { TopicPost } from '../../lib/topic-history'
+import { getTopicTimelineLinks, type TopicTimelineLink } from '../../lib/topic-timeline-links'
 
 const props = defineProps<{
   posts: readonly TopicPost[]
@@ -16,7 +17,7 @@ interface TimelineItem {
   start: string
   end: string | null
   info: string
-  link: string[]
+  links: TopicTimelineLink[]
 }
 
 const timelineTitle = computed(() => [t('topics.timeline.columns.time'), t('topics.timeline.columns.stage'), t('topics.timeline.columns.links')])
@@ -56,41 +57,25 @@ const plinkList = computed(() => [
 
 const parseTimelinePost = (raw: string): TimelineItem | null => {
   try {
-    const regex = /(?: (?:init )?)|\n/g
+    const [header, ...body] = raw.split(/\r?\n/)
+    const [title, start, third, ...rest] = header.split(/ (?:init )?/)
     const dateRegex = /^\d{4}-(0?[1-9]|1[012])-(0?[1-9]|[12][0-9]|3[01])$/
     const timeRegex = /^(2[0-3]|1[0-9]|0[0-9]|[^0-9][0-9]):([0-5][0-9]|[0-9]):([0-5][0-9]|[0-9])$/
 
-    const comment = raw.split(regex)
-    const links: string[] = []
+    if (!title || !start) return null
 
-    if (comment.length < 2) return null
+    const end = third && dateRegex.test(third) ? third : null
+    const time = third && timeRegex.test(third) ? third : null
+    const inlineInfo = (end || time ? rest : [third, ...rest]).join(' ')
+    const info = [inlineInfo, ...body].map(line => line.trim()).find(line => line && !/https?:\/\//i.test(line))
 
-    const timelineContent: TimelineItem = {
-      title: comment[0],
-      start: comment[1],
-      end: null,
-      info: '',
-      link: [],
+    return {
+      title,
+      start: time ? `${start} ${time}` : start,
+      end,
+      info: info ?? '',
+      links: getTopicTimelineLinks(raw),
     }
-
-    if (comment[2] && dateRegex.test(comment[2])) {
-      timelineContent.end = comment[2]
-    } else if (comment[2] && timeRegex.test(comment[2])) {
-      timelineContent.start += ' ' + comment[2]
-    }
-
-    comment.slice(1).forEach(item => {
-      if (item && item.indexOf('http') > -1) {
-        links.push(item)
-      } else if (item && !dateRegex.test(item) && !timeRegex.test(item) && item.trim() !== '') {
-        if (!timelineContent.info) {
-          timelineContent.info = item
-        }
-      }
-    })
-
-    timelineContent.link = links
-    return timelineContent.title ? timelineContent : null
   } catch (error) {
     console.error('Error parsing timeline post:', error)
     return null
@@ -147,7 +132,7 @@ const timeline = computed(() =>
             </td>
 
             <td class="px-vt-4 py-vt-6 align-top">
-              <TopicDetailParticipationLink :urllink="item.link" />
+              <TopicDetailParticipationLink :links="item.links" />
             </td>
           </tr>
         </tbody>
