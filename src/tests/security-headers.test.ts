@@ -68,6 +68,13 @@ describe('安全標頭', () => {
     expect(secondHtml).toContain(`<meta property="csp-nonce" nonce="${secondNonce}" />`)
   })
 
+  it('議題頁 CSP 僅放行 SlideShare 的簡報嵌入路徑（#174）', async () => {
+    const response = await app.request('/topic/2026_AI_C_Protection')
+    const policy = response.headers.get('Content-Security-Policy') ?? ''
+
+    expect(directiveSources(policy, 'frame-src').filter(source => source.includes('slideshare.net'))).toEqual(['https://www.slideshare.net/slideshow/embed_code/key/'])
+  })
+
   it('ASSETS 回傳 immutable headers 時仍可附加安全標頭', async () => {
     const location = 'https://cdn.example/styles.css'
     const bindings = {
