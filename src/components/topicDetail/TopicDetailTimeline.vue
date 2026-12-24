@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { ref, onMounted, computed } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import UiIconWrapper from '../ui/UiIconWrapper.vue'
 import TopicDetailParticipationLink from './TopicDetailParticipationLink.vue'
-import discourseApi from '../../lib/discourse'
+import type { TopicPost } from '../../lib/topic-history'
 
 const props = defineProps<{
-  topicId: string | number
+  posts: readonly TopicPost[]
 }>()
 
 const { t } = useI18n()
@@ -18,9 +18,6 @@ interface TimelineItem {
   info: string
   link: string[]
 }
-
-const timeline = ref<TimelineItem[]>([])
-const loading = ref(true)
 
 const timelineTitle = computed(() => [t('topics.timeline.columns.time'), t('topics.timeline.columns.stage'), t('topics.timeline.columns.links')])
 
@@ -100,40 +97,18 @@ const parseTimelinePost = (raw: string): TimelineItem | null => {
   }
 }
 
-const loadTimeline = async () => {
-  try {
-    loading.value = true
-    const topicData = await discourseApi.getTopic(props.topicId)
-    const posts = topicData.post_stream.posts.slice(1)
-    const timelineItems: TimelineItem[] = []
-
-    posts.forEach(post => {
-      const item = parseTimelinePost(post.raw)
-      if (item) timelineItems.push(item)
-    })
-
-    timeline.value = timelineItems.sort((a, b) => new Date(b.start).getTime() - new Date(a.start).getTime())
-  } catch (error) {
-    console.error('Error loading timeline:', error)
-    timeline.value = []
-  } finally {
-    loading.value = false
-  }
-}
-
-onMounted(() => {
-  loadTimeline()
-})
+const timeline = computed(() =>
+  props.posts
+    .slice(1)
+    .map(post => parseTimelinePost(post.raw))
+    .filter(item => item !== null)
+    .sort((a, b) => new Date(b.start).getTime() - new Date(a.start).getTime())
+)
 </script>
 
 <template>
   <div class="topic-timeline overflow-x-auto">
-    <div v-if="loading" class="py-8 text-center">
-      <div class="mx-auto h-8 w-8 animate-spin rounded-full border-b-2 border-jade-green" />
-      <p class="mt-2 text-gray-600">{{ t('topics.timeline.loading') }}</p>
-    </div>
-
-    <div v-else-if="timeline.length > 0">
+    <div v-if="timeline.length > 0">
       <table class="w-full border-collapse bg-vt-bg-1">
         <thead>
           <tr class="bg-vt-bg-2 text-left">

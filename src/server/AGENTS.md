@@ -62,7 +62,7 @@ Worker 專屬 Hono API、認證授權與審計；本目錄不得進入 client bu
 - 不要在管理操作成功後因審計寫入失敗而回報操作失敗；不得漏記狀態變更。
 - 調整 Auth/Admin 授權流程時同步更新流程圖、`.dev.vars.example`（若新增設定）及設定/契約測試。
 - 新增審計 action 時同步 `ACTION_LABEL_KEYS`、各語系 `admin.logs.action.*`、`ALL_ACTIONS`；改狀態的端點須呼叫 `recordAudit`。
-- 保持設計範圍：權限矩陣唯讀、`topic.*` 由外部 Discourse 管理；一般 `admin` 進 `/admin` 的伺服器端守衛僅按角色，頁面 HTML 不變。
+- 保持設計範圍：權限矩陣唯讀、歷史議題是站內唯讀快照，不定義 `topic.*`；一般 `admin` 進 `/admin` 的伺服器端守衛僅按角色，頁面 HTML 不變。
 
 ## 驗證
 

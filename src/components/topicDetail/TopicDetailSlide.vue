@@ -2,12 +2,11 @@
 import { computed, ref, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import UiIconWrapper from '../ui/UiIconWrapper.vue'
-import discourseApi from '../../lib/discourse'
+import type { TopicPost } from '../../lib/topic-history'
 import { sanitizeEmbedHtml, sanitizeUntrustedHtml } from '../../lib/html-sanitizer'
 
 const props = defineProps<{
-  topicId: string | number
-  showDiscussionButton?: boolean
+  post: TopicPost
 }>()
 
 const { t } = useI18n()
@@ -47,39 +46,27 @@ function buildGoogleSlidesIframe(content: string): string {
   return iframeElement.outerHTML
 }
 
-const loadSlide = async () => {
+const loadSlide = () => {
   if (typeof window === 'undefined') return
 
   try {
-    if (!props.topicId) return
-
     slide.value = { iframe: '', info: '' }
 
-    const response = await discourseApi.getTopic(props.topicId)
+    const { raw, cooked } = props.post
+    const parser = new DOMParser()
+    const doc = parser.parseFromString(cooked, 'text/html')
+    const iframeElement = doc.querySelector('iframe')
 
-    if (response?.post_stream?.posts.length > 0) {
-      const firstPost = response.post_stream.posts[0]
-      const raw = firstPost.raw || ''
-      const cooked = firstPost.cooked || ''
+    if (iframeElement) {
+      iframeElement.setAttribute('allowfullscreen', 'true')
+      slide.value.iframe = iframeElement.outerHTML
+    } else {
+      slide.value.iframe = buildGoogleSlidesIframe(`${raw}\n${cooked}`)
+    }
 
-      const parser = new DOMParser()
-      const doc = parser.parseFromString(cooked, 'text/html')
-      const iframeElement = doc.querySelector('iframe')
-
-      if (iframeElement) {
-        iframeElement.setAttribute('allowfullscreen', 'true')
-        slide.value.iframe = iframeElement.outerHTML
-      } else {
-        slide.value.iframe = buildGoogleSlidesIframe(`${raw}\n${cooked}`)
-      }
-
-      const parts = cooked.split('<hr>')
-      if (parts.length > 1) {
-        let info = parts[1]
-        info = info.replace(/<iframe.*?slideshare.*?<\/iframe>/gi, '')
-        info = info.replace(/<p>\s*<a[^>]+href="https:\/\/docs\.google\.com\/presentation\/d\/[^"]+"[^>]*>.*?<\/a>\s*<\/p>/gi, '')
-        slide.value.info = info
-      }
+    const [, info] = cooked.split('<hr>')
+    if (info !== undefined) {
+      slide.value.info = info.replace(/<iframe.*?slideshare.*?<\/iframe>/gi, '').replace(/<p>\s*<a[^>]+href="https:\/\/docs\.google\.com\/presentation\/d\/[^"]+"[^>]*>.*?<\/a>\s*<\/p>/gi, '')
     }
   } catch (error) {
     console.error('Error loading slide:', error)
@@ -91,7 +78,7 @@ onMounted(() => {
 })
 
 watch(
-  () => props.topicId,
+  () => props.post,
   () => {
     loadSlide()
   }

@@ -13,7 +13,7 @@
 - [AdminCivicTalkManagerTypes.ts](./admin/civicTalk/AdminCivicTalkManagerTypes.ts)、[AdminCivicTalkManagerDates.ts](./admin/civicTalk/AdminCivicTalkManagerDates.ts)：資料型別及日期處理。
 - `admin/AdminStepUpAuth.vue`：管理介面刻意重新登入以取得 step-up 狀態；共用登入 UI 為 `ui/UiSocialLogin.vue`。
 - `jitsi/Jitsi*.vue`：會議設定、工具列、離開確認與逐字稿介面。
-- `topicDetail/TopicDetail*.vue`：議題簡報、進度、時程與討論串。
+- `topicDetail/TopicDetail*.vue`：歷史議題的簡報、進度、時程與外部連結。
 
 ## CONVENTIONS
 

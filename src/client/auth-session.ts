@@ -1,7 +1,7 @@
 // 定義前端 session 資料、權限顯示與二次驗證判斷。
 export type AppRole = 'user' | 'admin' | 'super-admin'
 // 與 server/lib/authorization.ts 的 Permission 對齊（client 端不 import server 模組）。
-// 議題內容由 talk.vtaiwan.tw 的管理員維護，本站不定義 topic.* 權限。
+// 歷史議題來自站內唯讀快照，本站不定義 topic.* 權限。
 export type Permission = 'meeting.join' | 'meeting.moderate' | 'transcription.update'
 
 export const SESSION_NOT_FRESH_CODE = 'SESSION_NOT_FRESH' as const

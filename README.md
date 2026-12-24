@@ -12,7 +12,7 @@
 
 - **平行搬移**：把 `vue.vTaiwan-neo`（現行官網）的頁面與功能逐頁移植到本 SSR 專案。尚未實作的頁面先以 placeholder（回 404）佔位，逐步替換。
 - **套用新視覺**：以 `vtaiwan-design-system` 為視覺唯一來源，**只收斂 design token** 進 `src/styles/app.css`，用 token / Tailwind 工具類別，不硬寫顏色數值。
-- **動態功能策略**：SSR 出靜態骨架，動態資料在瀏覽器端 hydration 後才抓；跨網域來源（Discourse 議題、Mastodon 貼文、Medium／Substack RSS）走 Worker 上的 `/api/*` proxy 避免 CORS，登入則以 Firebase Google 登入在瀏覽器端進行。
+- **動態功能策略**：SSR 出靜態骨架，資料在瀏覽器端 hydration 後才抓；歷史議題讀取站內 JSON，跨網域來源（Mastodon 貼文、Medium／Substack RSS）走 Worker 上的 `/api/*` proxy 避免 CORS，登入則以 Firebase Google 登入在瀏覽器端進行。
 - **多 repo 工作區**：本專案與 `../vtaiwan-design-system`（視覺參考）、`../vue.vTaiwan-neo`（功能／內容來源，`2026-new-UI` 分支）並列於同一 workspace（見 `vTaiwan-hono.code-workspace`）。`./pull-all.sh` 會依序 `git pull` 這三個 repo。
 
 > 本專案之後**可能**把成果回貢獻到 `vue.vTaiwan-neo` 的 `2026-new-UI` 分支，但現階段為單向取材，尚未定義回饋流程。
@@ -27,8 +27,8 @@
 | -------------------- | ------ | -------------------------------------------------------------------- | ------------------------------------------------------ |
 | `/`                  | 200    | Home — dark hero, three civic colors                                 | 首頁 — 黑底 Hero、三種公民色                           |
 | `/about`, `/intro`   | 200    | About page                                                           | 關於頁                                                 |
-| `/topics`            | 200    | Topic list — fetched from Discourse after hydration                  | 議題列表；hydration 後向 Discourse 取資料              |
-| `/topic/:id`         | 200    | Topic detail — progress, timeline, slides, discussion                | 議題詳情：進度、時間軸、簡報、討論串                   |
+| `/topics`            | 200    | Archived topic list — loaded from static JSON after hydration        | 歷史議題列表；hydration 後讀取站內 JSON                |
+| `/topic/:id`         | 200    | Archived topic detail — progress, timeline, slides                   | 歷史議題詳情：進度、時間軸、簡報                       |
 | `/polis`             | 200    | Polis embed                                                          | Polis 頁                                               |
 | `/blogs`             | 200    | Blog list — Medium / Substack RSS via `/api/proxy`                   | 部落格列表，經 `/api/proxy` 取 RSS                     |
 | `/newsletters`       | 200    | Newsletter list                                                      | 電子報列表                                             |
@@ -46,15 +46,17 @@
 
 ### API（純 Hono，不走 SSR）/ API endpoints
 
-| Route                      | EN                                                             | 中文                                    |
-| -------------------------- | -------------------------------------------------------------- | --------------------------------------- |
-| `/api/hello`               | Returns `Hello World!`                                         | 回傳 `Hello World!`                     |
-| `/api/proxy?url=`          | RSS proxy — allow-list: `medium.com`, `vtaiwantw.substack.com` | RSS 代理，白名單：Medium、Substack      |
-| `/api/mastodon`            | `g0v.social` `#vtaiwan` timeline (needs `MASTODON_TOKEN`)      | Mastodon 貼文（需 `MASTODON_TOKEN`）    |
-| `/api/discourse/topics`    | Discourse topic list (optional `?category=`)                   | Discourse 議題列表（可帶 `?category=`） |
-| `/api/discourse/topic/:id` | Discourse topic detail                                         | Discourse 單一議題                      |
+| Route             | EN                                                             | 中文                                 |
+| ----------------- | -------------------------------------------------------------- | ------------------------------------ |
+| `/api/hello`      | Returns `Hello World!`                                         | 回傳 `Hello World!`                  |
+| `/api/proxy?url=` | RSS proxy — allow-list: `medium.com`, `vtaiwantw.substack.com` | RSS 代理，白名單：Medium、Substack   |
+| `/api/mastodon`   | `g0v.social` `#vtaiwan` timeline (needs `MASTODON_TOKEN`)      | Mastodon 貼文（需 `MASTODON_TOKEN`） |
 
 靜態檔（路徑含副檔名）交給 `ASSETS` 綁定 / Static files are served via the `ASSETS` binding.
+
+### 歷史議題快照 / Topic archive
+
+`public/history/topics.json` 是清單與路由索引，`public/history/topics/<id>.json` 保存各議題的公開貼文內容。資料取自 `talk.vtaiwan.tw` 的 `meta-data` 分類，快照日期為 2026-12-24，共 35 筆可瀏覽議題與 1 筆不顯示的「網站基本設定」。索引一律標為「歷史案件」，原始貼文保留當時的時程。站內不再呼叫 Discourse API；時程中的外部參考連結仍可選擇開啟。
 
 ### Civic Talk 濫用回報裁判
 
@@ -104,7 +106,7 @@ src/
 │   ├── transcription/      # 逐字稿 / transcripts
 │   └── ui/                 # UiSearchInput 等共用元件 / shared UI
 ├── lib/
-│   ├── discourse.ts、discourse-server.ts、discourse-types.ts # Discourse 抓取 / fetch layer
+│   ├── topic-history.ts # 站內歷史議題快照讀取 / static topic archive loader
 │   ├── firebase.ts      # Firebase app + Google auth（僅瀏覽器端）/ client-side only
 │   └── newsletters.ts   # 電子報資料 / newsletter data
 ├── data/
@@ -230,7 +232,6 @@ Key pure functions are annotated with [LemmaScript](https://viteplus.dev/) `//@ 
 | `src/ssr/heads.ts`     | `buildOg` → 恆輸出 10 個 MetaEntry；`headFor*` → title 非空、`meta.length === 10`；`renderHeadTags` → output 含 charset、title、viewport |
 | `src/i18n/index.ts`    | `isSupportedLocaleCode` ↔ value ∈ `{"zh-TW","en","ja","de"}`（1 VC）；瀏覽器偏好偵測不作形式標注                                         |
 | `src/router/routes.ts` | `statusForRoute` → 回傳 meta.status 或 200；`headForRoute` → 恆回傳合法 HeadConfig                                                       |
-| `src/lib/discourse.ts` | `getJson` → path 非空、in-flight 去重；`getAllCategoryTopics` → categoryUri 非空                                                         |
 
 ### 執行 / Commands
 

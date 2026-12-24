@@ -354,7 +354,7 @@
   <text class="cj" x="76" y="2156">帳號被停權（banned）⇒ permissions 為空，上列全數失效</text>
 
   <text class="note green" x="56" y="2198">・ 不變量：每個 Permission 都必須有實際強制它的 Worker 端點，不留孤兒權限（authorization.test.ts 逐字釘住權限集合）。</text>
-  <text class="note" x="56" y="2220">・ 議題（Topic）的上架與內容修改由 talk.vtaiwan.tw（Discourse）管理員負責，不屬本站授權範圍，故 Permission 型別刻意不定義 topic.* 權限。</text>
+  <text class="note" x="56" y="2220">・ 歷史議題（Topic）是站內唯讀快照，不屬後台管理範圍，故 Permission 型別不定義 topic.* 權限。</text>
   <text class="note" x="56" y="2242">・ admin 與 super-admin 的「業務權限」相同；AdminView 的「權限管理」欄依 adminRoleAccess 與 isSuperAdminRole()，僅 super-admin 打勾。</text>
 
   <text class="stitle" x="830" y="1940">D-2　端點 → 授權需求（Worker 端實際檢查的內容）</text>

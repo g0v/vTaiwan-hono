@@ -1,9 +1,9 @@
 // 驗證首頁進行中議題的篩選與數量上限。
 import { describe, expect, it } from 'vite-plus/test'
 import { selectActiveTopics } from '../lib/active-topics'
-import type { FormattedTopicData } from '../lib/discourse-types'
+import type { TopicSummary } from '../lib/topic-history'
 
-function makeTopic(id: number, status: string, date: string): FormattedTopicData {
+function makeTopic(id: number, status: string, date: string): TopicSummary {
   return {
     id,
     title: `議題 ${id}`,

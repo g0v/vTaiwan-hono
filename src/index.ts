@@ -3,8 +3,6 @@ import { Hono } from 'hono'
 import { csrf } from 'hono/csrf'
 import { NONCE, secureHeaders } from 'hono/secure-headers'
 import admin from './server/api/admin'
-import discourseTopicId from './server/api/discourse_topic_id'
-import discourseTopics from './server/api/discourse_topics'
 import hello from './server/api/hello'
 import jitsiToken from './server/api/jitsi_token'
 import mastodon from './server/api/mastodon'
@@ -105,8 +103,6 @@ app.route('/api/auth', auth)
 app.route('/api/hello', hello)
 app.route('/api/proxy', proxy)
 app.route('/api/mastodon', mastodon)
-app.route('/api/discourse/topics', discourseTopics)
-app.route('/api/discourse/topic', discourseTopicId)
 app.route('/api/jitsi-token', jitsiToken)
 app.route('/api/transcription', transcription)
 app.route('/api/admin', admin)
