@@ -295,8 +295,9 @@
       "civicTalk": {
         "descriptionLine1": "Donnez la parole à toute votre communauté",
         "descriptionLine2": "Construisez un consensus et approfondissez le dialogue",
-        "reference": "Voir",
-        "linkText": "Civic Talk – Plateforme de délibération publique"
+        "reference": "À consulter :",
+        "linkText": "Civic Talk – Plateforme de délibération publique",
+        "pocketPolisLinkText": "Pocket Polis – Plateforme d’écoute à grande échelle"
       }
     }
   },

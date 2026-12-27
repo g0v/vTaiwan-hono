@@ -295,8 +295,9 @@
       "civicTalk": {
         "descriptionLine1": "Bring broad listening to your community",
         "descriptionLine2": "Build consensus and deepen communication",
-        "reference": "See",
-        "linkText": "Civic Talk — Public Deliberation Platform"
+        "reference": "See also:",
+        "linkText": "Civic Talk — Public Deliberation Platform",
+        "pocketPolisLinkText": "Pocket Polis — Broad Listening Platform"
       }
     }
   },

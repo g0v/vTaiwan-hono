@@ -193,12 +193,19 @@ onMounted(() => void loadActiveTopics())
           <span class="block">{{ t('home.cta.civicTalk.descriptionLine1') }}</span>
           <span class="block">{{ t('home.cta.civicTalk.descriptionLine2') }}</span>
         </p>
-        <p class="text-xl">
-          {{ t('home.cta.civicTalk.reference') }}
-          <a href="https://civic.vtaiwan.tw" target="_blank" rel="noopener noreferrer" class="underline hover:text-white/60">
-            {{ t('home.cta.civicTalk.linkText') }}
-          </a>
-        </p>
+        <p class="mb-2 text-xl">{{ t('home.cta.civicTalk.reference') }}</p>
+        <ol class="list-inside list-decimal space-y-2 text-xl" role="list">
+          <li>
+            <a href="https://civic.vtaiwan.tw/" target="_blank" rel="noopener noreferrer" class="underline hover:text-white/60">
+              {{ t('home.cta.civicTalk.linkText') }}
+            </a>
+          </li>
+          <li>
+            <a href="https://polis.tw/" target="_blank" rel="noopener noreferrer" class="underline hover:text-white/60">
+              {{ t('home.cta.civicTalk.pocketPolisLinkText') }}
+            </a>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
