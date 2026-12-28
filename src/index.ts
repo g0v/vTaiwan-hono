@@ -113,6 +113,11 @@ app.route('/api/meeting', meeting)
 // 其他 GET 請求：靜態檔交給 ASSETS，其餘交給 Vue SSR + vue-router。
 app.get('*', async c => {
   const url = new URL(c.req.url)
+  // 舊會議網址先回 HTTP 重導；站內導覽則由共用 Vue 路由表處理。
+  if (/^\/jitsi\/?$/i.test(url.pathname)) {
+    return new Response(null, { status: 308, headers: { Location: `/online-meeting${url.search}` } })
+  }
+
   // 如果是靜態檔案請求（有副檔名，如 .css, .js, .svg, .png, .ico），則交給 ASSETS 處理
   const hasExtension = /\.[a-zA-Z0-9]+$/.test(url.pathname)
   if (hasExtension) {
