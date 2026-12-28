@@ -149,7 +149,7 @@ export default {
     authReady: { type: Boolean, required: false, default: false },
   },
 
-  // show-login：請 App.vue 打開登入 modal（不跳轉頁面，OAuth 回跳後仍留在 /jitsi）
+  // show-login：請 App.vue 打開登入 modal（不跳轉頁面，OAuth 回跳後仍留在 /online-meeting）
   emits: ['show-login'],
 
   setup() {
@@ -645,7 +645,7 @@ export default {
     },
 
     // 確認離開＝掛斷並回到加入畫面。Jitsi iframe 的離會事件可能未回傳，
-    // 因此保留短暫的本頁備援清理；不自行 history.go(-2)，避免直接開 /jitsi 時退不回去。
+    // 因此保留短暫的本頁備援清理；不自行 history.go(-2)，避免直接開會議頁時退不回去。
     confirmLeaveMeeting() {
       this.showLeaveConfirm = false
       if (this.jitsiApi) {

@@ -10,7 +10,7 @@ import {
   headForFaq,
   headForHome,
   headForHundredChart,
-  headForJitsi,
+  headForOnlineMeeting,
   headForMastodon,
   headForMeetups,
   headForNewsletterDetail,
@@ -86,8 +86,8 @@ export function headForRoute(route: RouteLocationNormalizedLoaded, origin: strin
       return headForTranscriptions(origin, t)
     case 'transcription-detail':
       return headForTranscriptionDetail(origin, t)
-    case 'jitsi':
-      return headForJitsi(origin, t)
+    case 'online-meeting':
+      return headForOnlineMeeting(origin, t)
     case 'contact':
       return headForContact(origin, t)
     case 'propose':

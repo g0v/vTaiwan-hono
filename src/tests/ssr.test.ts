@@ -2,6 +2,7 @@
 import { describe, it, expect } from 'vite-plus/test'
 import type { RouteRecordRaw } from 'vue-router'
 import { routes } from '#routes-runtime'
+import app from '../index'
 import { renderPage } from '../ssr/render'
 import { titleForTopicDetail } from '../ssr/heads'
 
@@ -48,6 +49,22 @@ describe('SSR 煙霧測試', () => {
       expect(html).not.toContain('<div id="app"></div>')
     })
   }
+
+  it('舊會議網址直接請求時永久重導，並保留查詢參數', async () => {
+    const response = await app.request(`${origin}/jitsi/?source=bookmark`)
+
+    expect(response.status).toBe(308)
+    expect(response.headers.get('location')).toBe('/online-meeting?source=bookmark')
+  })
+
+  it('正式會議網址回傳沉浸式會議首屏與新分享網址', async () => {
+    const response = await app.request(`${origin}/online-meeting`)
+    const html = await response.text()
+
+    expect(response.status).toBe(200)
+    expect(html).not.toContain('<footer')
+    expect(html).toContain(`<meta property="og:url" content="${origin}/online-meeting" />`)
+  })
 
   it('單一議題在動態資料載入前以 routeName 產生 title 與 og:title', async () => {
     const { html } = await renderPage('/topic/2026_AI_C_Protection', origin, cspNonce)

@@ -16,6 +16,15 @@ function isLive(path: string): boolean {
   return router.resolve(path).name !== 'not-found'
 }
 
+it('站內導覽會把舊會議網址重導並保留查詢參數與片段', async () => {
+  const navigationRouter = createRouter({ history: createMemoryHistory(), routes })
+  await navigationRouter.push('/meetups')
+
+  await navigationRouter.push('/jitsi?source=old-link#join')
+
+  expect(navigationRouter.currentRoute.value.fullPath).toBe('/online-meeting?source=old-link#join')
+})
+
 describe('NavBar 連結', () => {
   for (const link of navLinks) {
     it(`${link.key}: "${link.href}" 解析到已定義的 route`, () => {
