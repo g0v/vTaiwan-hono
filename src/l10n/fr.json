@@ -1050,6 +1050,8 @@
     "ready": "Vous allez rejoindre la salle : {room}",
     "namePlaceholder": "Saisissez votre nom",
     "join": "Rejoindre la réunion",
+    "joining": "Connexion en cours…",
+    "joinFailed": "Impossible de se connecter au service vidéo. Réessayez de rejoindre la réunion dans un instant.",
     "tokenError": "Impossible d’obtenir un jeton d’accès à la réunion. Réessayez plus tard.",
     "startRecording": "Lancer l’enregistrement pour la transcription (appuyez de nouveau pour l’arrêter)",
     "stopRecording": "Arrêter l’enregistrement ({seconds} s restantes)",

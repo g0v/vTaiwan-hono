@@ -1050,6 +1050,8 @@
     "ready": "Bereit, dem Raum {room} beizutreten",
     "namePlaceholder": "Geben Sie Ihren Namen ein",
     "join": "An der Sitzung teilnehmen",
+    "joining": "Verbindung wird hergestellt…",
+    "joinFailed": "Die Verbindung zum Videodienst ist fehlgeschlagen. Versuchen Sie in Kürze erneut, der Sitzung beizutreten.",
     "tokenError": "Das Sitzungstoken konnte nicht abgerufen werden. Bitte versuchen Sie es später erneut.",
     "startRecording": "Aufnahme zur Transkription starten (zum Starten drücken, zum Stoppen erneut drücken)",
     "stopRecording": "Aufnahme zur Transkription stoppen (noch {seconds} Sekunden)",

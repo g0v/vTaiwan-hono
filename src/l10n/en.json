@@ -1050,6 +1050,8 @@
     "ready": "Ready to join room: {room}",
     "namePlaceholder": "Enter your name",
     "join": "Join meeting",
+    "joining": "Connecting…",
+    "joinFailed": "Could not connect to the video service. Try joining again in a moment.",
     "tokenError": "Could not obtain a meeting token. Please try again later.",
     "startRecording": "Start transcription recording (press to start, press again to stop)",
     "stopRecording": "Stop transcription recording ({seconds}s remaining)",

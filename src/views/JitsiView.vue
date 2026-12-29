@@ -15,7 +15,15 @@
             class="mb-4 w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-jade-green focus:outline-hidden"
             :placeholder="t('jitsi.namePlaceholder')"
           />
-          <button @click="joinMeeting" class="rounded-lg bg-jade-green px-6 py-3 text-white transition-colors hover:bg-jade-green/90">{{ t('jitsi.join') }}</button>
+          <button
+            type="button"
+            :disabled="Boolean(joinController)"
+            class="rounded-lg bg-jade-green px-6 py-3 text-white transition-colors hover:bg-jade-green/90 disabled:opacity-60"
+            @click="joinMeeting"
+          >
+            {{ t(joinController ? 'jitsi.joining' : 'jitsi.join') }}
+          </button>
+          <p v-if="joinError" class="mt-3 text-sm text-red-700" role="alert">{{ t(joinError) }}</p>
           <br />
           <template v-if="!authSession">
             <p class="text-sm text-gray-600">{{ t('jitsi.loginHint') }}</p>
@@ -23,10 +31,10 @@
               {{ t('common.registerLogin') }}
             </button>
           </template>
-          <p v-else-if="!canUseMeetingFeatures" class="text-sm text-gray-600">{{ t('jitsi.noPermission') }}</p>
+          <p v-else-if="!canUseMeetingFeatures && !joinError" class="text-sm text-gray-600">{{ t('jitsi.noPermission') }}</p>
         </div>
       </div>
-      <div v-show="hasJoined" ref="jitsiContainer" class="h-full w-full" :key="jitsiKey"></div>
+      <div v-show="hasJoined" ref="jitsiContainer" class="h-full w-full"></div>
     </div>
 
     <!-- 寬螢幕逐字稿面板 -->
@@ -132,6 +140,7 @@ import UiIconWrapper from '../components/ui/UiIconWrapper.vue'
 import JitsiAudioSettings from '../components/jitsi/JitsiAudioSettings.vue'
 import JitsiMeetingControls from '../components/jitsi/JitsiMeetingControls.vue'
 import JitsiLeaveConfirmation from '../components/jitsi/JitsiLeaveConfirmation.vue'
+import { markRaw } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { supportedLocales } from '../i18n'
 import { hasPermission } from '../client/auth-session'
@@ -189,8 +198,9 @@ export default {
 
       appId: 'vpaas-magic-cookie-7c142b7a730e4478878703f86c03d5a1',
       room: 'vtaiwan',
-      jwt: '',
-      jitsiKey: 0,
+      joinController: null,
+      joinError: '',
+      jitsiStartupTimer: null,
       jitsiApi: null,
       hasJoined: false,
       jitsiDomain: '8x8.vc',
@@ -348,6 +358,9 @@ export default {
   },
 
   beforeUnmount() {
+    this.joinController?.abort()
+    this.joinController = null
+    this.clearJitsiStartupTimer()
     if (this.leaveFallbackTimer) clearTimeout(this.leaveFallbackTimer)
     if (this.jitsiApi) {
       this.jitsiApi.dispose()
@@ -397,11 +410,6 @@ export default {
         }
       },
     },
-    jwt(newJwt, oldJwt) {
-      if (newJwt && newJwt !== oldJwt && this.hasJoined) {
-        this.initializeJitsiMeet()
-      }
-    },
   },
 
   methods: {
@@ -425,39 +433,23 @@ export default {
       }
     },
 
-    async getJwt() {
-      if (!this.canUseMeetingFeatures) {
-        if (!this.authSession) this.requestLogin()
-        else window.alert(this.t('jitsi.noPermission'))
-        return
-      }
-      const user_id = this.authUserData.uid || 'Guest'
-      if (user_id === 'Guest') {
-        this.requestLogin()
-        return
-      }
-      // 身分與 moderator 權限由後端 Better Auth session 決定。
-      const res = await fetch('/api/jitsi-token', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ room: this.room }),
-      })
-      if (!res.ok) {
-        window.alert(this.t('jitsi.tokenError'))
-        return
-      }
-      const json = await res.json()
-      this.jwt = json.token
-    },
-
-    loadJitsiExternalAPI() {
+    loadJitsiExternalAPI(signal) {
+      signal.throwIfAborted()
       if (window.JitsiMeetExternalAPI) return Promise.resolve()
       return new Promise((resolve, reject) => {
         const script = document.createElement('script')
+        const finish = () => {
+          signal.removeEventListener('abort', finish)
+          script.onload = script.onerror = null
+          script.remove()
+          if (!signal.aborted && window.JitsiMeetExternalAPI) resolve()
+          else reject(new Error('Jitsi External API unavailable'))
+        }
         script.src = `https://${this.jitsiDomain}/${this.appId}/external_api.js`
         script.async = true
-        script.onload = resolve
-        script.onerror = reject
+        script.onload = finish
+        script.onerror = finish
+        signal.addEventListener('abort', finish, { once: true })
         document.head.appendChild(script)
       })
     },
@@ -467,35 +459,66 @@ export default {
     },
 
     async joinMeeting() {
+      if (this.joinController || this.hasJoined) return
+      this.joinError = ''
       if (!this.canUseMeetingFeatures) {
-        // 未登入：直接開登入 modal；已登入但無會議權限（例如停權）：提示而非要求再登入
+        // 未登入直接開登入 modal；已登入但無會議權限則保留在加入畫面。
         if (!this.authSession) this.requestLogin()
-        else window.alert(this.t('jitsi.noPermission'))
+        else this.joinError = 'jitsi.noPermission'
         return
       }
-      if (!this.jwt) await this.getJwt()
-      if (!this.jwt) return
+
+      const controller = new AbortController()
+      this.joinController = controller
+      const { signal } = controller
+      const timeout = setTimeout(() => controller.abort(), 15000)
+      let errorKey = 'jitsi.tokenError'
       try {
-        await this.loadJitsiExternalAPI()
+        // 每次加入皆重新簽發；不沿用上次的身分或已過期的權杖。
+        const res = await fetch('/api/jitsi-token', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ room: this.room }),
+          signal,
+        })
+        signal.throwIfAborted()
+        if (res.status === 401) {
+          this.requestLogin()
+          return
+        }
+        if (!res.ok) {
+          this.joinError = res.status === 403 ? 'jitsi.noPermission' : errorKey
+          return
+        }
+        const { token } = await res.json()
+        if (typeof token !== 'string' || !token) throw new Error('Missing meeting token')
+        errorKey = 'jitsi.joinFailed'
+        await this.loadJitsiExternalAPI(signal)
+        signal.throwIfAborted()
+        this.initializeJitsiMeet(token)
         this.hasJoined = true
         this.armBackGuard()
-        this.$nextTick(() => this.initializeJitsiMeet())
-      } catch (error) {
-        console.error('Failed to join meeting:', error)
-        this.hasJoined = false
+      } catch {
+        if (this.joinController === controller) {
+          this.handleMeetingLeft()
+          this.joinError = errorKey
+        }
+      } finally {
+        clearTimeout(timeout)
+        if (this.joinController === controller) this.joinController = null
       }
     },
 
-    initializeJitsiMeet() {
-      if (!window.JitsiMeetExternalAPI || !this.jwt || !this.$refs.jitsiContainer) return
-      if (this.jitsiApi) {
-        this.jitsiApi.dispose()
-        this.jitsiApi = null
-      }
+    clearJitsiStartupTimer() {
+      clearTimeout(this.jitsiStartupTimer)
+      this.jitsiStartupTimer = null
+    },
+
+    initializeJitsiMeet(token) {
       const options = {
         roomName: this.fullRoomName,
         parentNode: this.$refs.jitsiContainer,
-        jwt: this.jwt,
+        jwt: token,
         lang: 'en',
         width: '100%',
         height: '100%',
@@ -560,42 +583,46 @@ export default {
           DEFAULT_LANGUAGE: 'en-US',
         },
       }
-      try {
-        this.jitsiApi = new window.JitsiMeetExternalAPI(this.jitsiDomain, options)
-        this.jitsiApi.addEventListener('transcriptionChunkReceived', event => {
-          if (event.data) {
-            const { language, participant, stable, messageID } = event.data
-            void language
-            if (stable && this.isRecorder) {
-              this.handleTranscriptChunk({
-                messageId: messageID,
-                speakerId: participant.id,
-                speakerName: participant.name,
-                text: stable,
-                language,
-              })
-            }
-          }
-        })
-        this.jitsiApi.addEventListener('videoConferenceJoined', () => {
-          console.log('✅ 已加入會議')
-        })
-        this.jitsiApi.addEventListener('videoConferenceLeft', this.handleMeetingLeft)
-        this.jitsiApi.addEventListener('readyToClose', this.handleMeetingLeft)
-      } catch (error) {
-        console.error('Failed to initialize Jitsi Meet:', error)
-        this.hasJoined = false
+      const api = markRaw(new window.JitsiMeetExternalAPI(this.jitsiDomain, options))
+      this.jitsiApi = api
+      // iframe 的 load 也可能代表 502 錯誤頁；等 Jitsi 回應，但不限制候會室等待時間。
+      const startupFailed = () => {
+        this.handleMeetingLeft()
+        this.joinError = 'jitsi.joinFailed'
       }
+      this.jitsiStartupTimer = setTimeout(startupFailed, 30000)
+      api.addListener('browserSupport', this.clearJitsiStartupTimer)
+      api.addListener('videoConferenceJoined', this.clearJitsiStartupTimer)
+      api.addListener('errorOccurred', ({ error, isFatal }) => {
+        if ((error?.isFatal ?? isFatal) && this.jitsiStartupTimer !== null) startupFailed()
+      })
+      api.addListener('transcriptionChunkReceived', event => {
+        if (event.data) {
+          const { language, participant, stable, messageID } = event.data
+          if (stable && this.isRecorder) {
+            this.handleTranscriptChunk({
+              messageId: messageID,
+              speakerId: participant.id,
+              speakerName: participant.name,
+              text: stable,
+              language,
+            })
+          }
+        }
+      })
+      api.addListener('videoConferenceLeft', this.handleMeetingLeft)
+      api.addListener('readyToClose', this.handleMeetingLeft)
     },
 
     handleMeetingLeft() {
+      this.clearJitsiStartupTimer()
       if (this.leaveFallbackTimer) {
         clearTimeout(this.leaveFallbackTimer)
         this.leaveFallbackTimer = null
       }
       if (this.jitsiApi) {
-        this.jitsiApi.removeEventListener('videoConferenceLeft', this.handleMeetingLeft)
-        this.jitsiApi.removeEventListener('readyToClose', this.handleMeetingLeft)
+        this.jitsiApi.removeListener('videoConferenceLeft', this.handleMeetingLeft)
+        this.jitsiApi.removeListener('readyToClose', this.handleMeetingLeft)
         this.jitsiApi.dispose()
         this.jitsiApi = null
       }

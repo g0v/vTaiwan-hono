@@ -1045,6 +1045,8 @@
     "ready": "準備加入會議室：{room}",
     "namePlaceholder": "請輸入您的名字",
     "join": "加入會議",
+    "joining": "正在連線…",
+    "joinFailed": "無法連線到視訊服務，請稍後再按「加入會議」重試。",
     "tokenError": "無法取得會議權杖，請稍後再試",
     "startRecording": "開始錄音轉錄（按下開始，再按一次停止）",
     "stopRecording": "停止錄音轉錄（剩餘 {seconds} 秒）",
