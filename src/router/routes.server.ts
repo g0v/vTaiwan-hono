@@ -18,6 +18,7 @@ import NewsletterDetailView from '../views/NewsletterDetail.vue'
 import ContributorsView from '../views/ContributorsView.vue'
 import FaqView from '../views/FaqView.vue'
 import JitsiView from '../views/JitsiView.vue'
+import cfRealtimeMeetingView from '../views/cfRealtimeMeetingView.vue'
 import MeetupsView from '../views/MeetupsView.vue'
 import TranscriptionDetailView from '../views/TranscriptionDetailView.vue'
 import TranscriptionsView from '../views/TranscriptionsView.vue'
@@ -89,6 +90,7 @@ export const routes: RouteRecordRaw[] = [
   // fitViewport：App 外框鎖成剛好一個可視畫面（100svh）並隱藏 Footer，頁面本身不捲動——
   // Jitsi 工具列貼齊螢幕底部，iframe 頂端也不會捲到 sticky NavBar 底下。
   { path: '/online-meeting', name: 'online-meeting', component: JitsiView, meta: { status: 200, fitViewport: true } },
+  { path: '/temp-meeting', name: 'cfRealtimeMeetingView', component: cfRealtimeMeetingView, meta: { status: 200, fitViewport: true } },
   { path: '/jitsi', redirect: '/online-meeting' },
   { path: '/auth/error', name: 'auth-error', component: AuthErrorView, meta: { status: 200 } },
   // 管理員後台樣稿（偽資料 + localStorage）。robots.txt 已 disallow /admin。

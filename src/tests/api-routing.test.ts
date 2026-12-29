@@ -71,6 +71,7 @@ describe('寫入端點不對外宣告 CORS', () => {
   const WRITE_ENDPOINTS = [
     { routePath: '/api/auth/*', method: 'POST', path: '/api/auth/admin/set-role' },
     { routePath: '/api/jitsi-token', method: 'POST', path: '/api/jitsi-token' },
+    { routePath: '/api/realtimekit-token', method: 'POST', path: '/api/realtimekit-token' },
     { routePath: '/api/transcription/upload', method: 'POST', path: '/api/transcription/upload' },
     { routePath: '/api/transcription/outline', method: 'POST', path: '/api/transcription/outline' },
     { routePath: '/api/transcription/restore', method: 'POST', path: '/api/transcription/restore' },

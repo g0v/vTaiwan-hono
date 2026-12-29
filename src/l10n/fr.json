@@ -557,7 +557,7 @@
       "description": "Contactez-nous pour organiser une discussion sur un projet ou un enjeu de politique publique.",
       "contactUs": "Nous contacter"
     },
-    "jitsi": "Jitsi Meet",
+    "meeting": "Rejoindre la réunion",
     "transcriptions": "Consulter les transcriptions"
   },
   "meetupDetail": {

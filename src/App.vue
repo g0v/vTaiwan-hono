@@ -103,7 +103,7 @@ function handleProfileUpdated(displayName: string, nameChangeCooldownDays: numbe
   }
 }
 
-// 沉浸式頁面（目前只有 /online-meeting）：外框高度鎖 100svh、不出 Footer。用 svh 而非 vh——Android Chrome／
+// 沉浸式頁面：外框高度鎖 100svh、不出 Footer。用 svh 而非 vh——Android Chrome／
 // Custom Tab 的 100vh 以「網址列收起」計算，網址列顯示時會比可視區高出一條工具列。
 // route 在 SSR 與 client 首次渲染前都已解析完成，class 兩邊一致，不會造成 hydration mismatch。
 const fitViewport = computed(() => route.meta.fitViewport === true)

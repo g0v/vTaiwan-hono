@@ -57,13 +57,18 @@ describe('SSR 煙霧測試', () => {
     expect(response.headers.get('location')).toBe('/online-meeting?source=bookmark')
   })
 
-  it('正式會議網址回傳沉浸式會議首屏與新分享網址', async () => {
-    const response = await app.request(`${origin}/online-meeting`)
+  it('聚會頁面連到 RealtimeKit 會議', async () => {
+    const response = await app.request(`${origin}/meetups`)
+    expect(await response.text()).toContain('href="/temp-meeting"')
+  })
+
+  it.each(['online-meeting', 'temp-meeting'])('%s 回傳沉浸式會議首屏與對應分享網址', async path => {
+    const response = await app.request(`${origin}/${path}`)
     const html = await response.text()
 
     expect(response.status).toBe(200)
     expect(html).not.toContain('<footer')
-    expect(html).toContain(`<meta property="og:url" content="${origin}/online-meeting" />`)
+    expect(html).toContain(`<meta property="og:url" content="${origin}/${path}" />`)
   })
 
   it('單一議題在動態資料載入前以 routeName 產生 title 與 og:title', async () => {

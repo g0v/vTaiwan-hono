@@ -11,6 +11,7 @@
           <h2 class="mb-4 text-2xl font-bold text-gray-800">{{ t('jitsi.title') }}</h2>
           <p class="mb-6 text-gray-600">{{ t('jitsi.ready', { room }) }}</p>
           <input
+            v-if="!videoProvider"
             v-model="joinMeetingName"
             class="mb-4 w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-jade-green focus:outline-hidden"
             :placeholder="t('jitsi.namePlaceholder')"
@@ -119,7 +120,7 @@
     />
 
     <!-- 加入後提示橫幅 -->
-    <div v-if="hasJoined && showJitsiTipBanner" class="fixed top-4 left-1/2 z-[9999] max-w-[92vw] -translate-x-1/2 md:max-w-2xl" role="status" aria-live="polite">
+    <div v-if="hasJoined && !videoProvider && showJitsiTipBanner" class="fixed top-4 left-1/2 z-[9999] max-w-[92vw] -translate-x-1/2 md:max-w-2xl" role="status" aria-live="polite">
       <div class="flex items-start space-x-3 rounded-lg border border-yellow-300 bg-yellow-50 px-4 py-3 text-yellow-900 shadow-sm">
         <div class="flex-1 text-sm leading-relaxed">
           {{ $t('jitsi.tipBanner.message') }}
@@ -153,6 +154,7 @@ export default {
   components: { JitsiTranscriptPanel, UiIconWrapper, JitsiAudioSettings, JitsiMeetingControls, JitsiLeaveConfirmation },
 
   props: {
+    videoProvider: { type: Object, default: null },
     authSession: { type: Object, required: false, default: null },
     // session 是否已於瀏覽器端載入完成（App.vue 提供）；SSR 與首次 hydration 一律 false。
     authReady: { type: Boolean, required: false, default: false },
@@ -201,6 +203,7 @@ export default {
       joinController: null,
       joinError: '',
       jitsiStartupTimer: null,
+      closeVideo: null,
       jitsiApi: null,
       hasJoined: false,
       jitsiDomain: '8x8.vc',
@@ -330,7 +333,7 @@ export default {
     // 瀏覽器端初始化：設定 drawerWidth、連接會議資料流、設定計時器
     this.drawerWidth = Math.min(window.innerWidth * 0.9, 400)
     this.updateViewportState()
-    this.loadJitsiTipBanner()
+    if (!this.videoProvider) this.loadJitsiTipBanner()
     this.joinMeetingName = this.authUserData.name || 'Guest'
 
     window.addEventListener('resize', this.handleResize)
@@ -358,6 +361,7 @@ export default {
   },
 
   beforeUnmount() {
+    this.closeVideo?.()
     this.joinController?.abort()
     this.joinController = null
     this.clearJitsiStartupTimer()
@@ -396,7 +400,11 @@ export default {
       },
     },
     authSession: {
-      handler() {
+      handler(session, previous) {
+        if (this.videoProvider && (!this.canUseMeetingFeatures || session?.user?.id !== previous?.user?.id)) {
+          this.joinController?.abort()
+          if (this.hasJoined) this.handleMeetingLeft()
+        }
         this.isRecorder = this.meetingData.recorder == this.authUserData.uid
         this.joinMeetingName = this.authUserData.name || 'Guest'
         if (this.canUseMeetingFeatures) {
@@ -475,7 +483,7 @@ export default {
       let errorKey = 'jitsi.tokenError'
       try {
         // 每次加入皆重新簽發；不沿用上次的身分或已過期的權杖。
-        const res = await fetch('/api/jitsi-token', {
+        const res = await fetch(this.videoProvider?.tokenEndpoint ?? '/api/jitsi-token', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ room: this.room }),
@@ -493,9 +501,13 @@ export default {
         const { token } = await res.json()
         if (typeof token !== 'string' || !token) throw new Error('Missing meeting token')
         errorKey = 'jitsi.joinFailed'
-        await this.loadJitsiExternalAPI(signal)
-        signal.throwIfAborted()
-        this.initializeJitsiMeet(token)
+        if (this.videoProvider) {
+          this.closeVideo = await this.videoProvider.connect(this.$refs.jitsiContainer, token, signal, this.handleMeetingLeft)
+        } else {
+          await this.loadJitsiExternalAPI(signal)
+          signal.throwIfAborted()
+          this.initializeJitsiMeet(token)
+        }
         this.hasJoined = true
         this.armBackGuard()
       } catch {
@@ -615,6 +627,11 @@ export default {
     },
 
     handleMeetingLeft() {
+      if (this.closeVideo) {
+        this.closeVideo()
+        this.closeVideo = null
+        if (this.audioRecordingActive) void this.stopAudioRecording()
+      }
       this.clearJitsiStartupTimer()
       if (this.leaveFallbackTimer) {
         clearTimeout(this.leaveFallbackTimer)

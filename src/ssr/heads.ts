@@ -236,13 +236,13 @@ export function headForTranscriptionDetail(origin: string, t: Translate): HeadCo
   }
 }
 
-export function headForOnlineMeeting(origin: string, t: Translate): HeadConfig {
+export function headForOnlineMeeting(origin: string, t: Translate, path = '/online-meeting'): HeadConfig {
   const title = t('head.jitsi.title') + ' - ' + SITE_NAME
   const description = t('head.jitsi.description')
   return {
     title,
     description,
-    meta: buildOg(title, description, DEFAULT_OG_IMAGE, `${origin}/online-meeting`),
+    meta: buildOg(title, description, DEFAULT_OG_IMAGE, `${origin}${path}`),
   }
 }
 export function headForContact(origin: string, t: Translate): HeadConfig {

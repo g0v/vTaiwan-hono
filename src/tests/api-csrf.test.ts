@@ -22,6 +22,7 @@ const SAME_ORIGIN = { ...FORM_HEADERS, origin: 'https://www.vtaiwan.tw', 'sec-fe
 const MOUNTED_WRITE_ENDPOINTS = [
   { mount: '/api/auth', method: 'POST', path: '/api/auth/admin/set-role' },
   { mount: '/api/jitsi-token', method: 'POST', path: '/api/jitsi-token' },
+  { mount: '/api/realtimekit-token', method: 'POST', path: '/api/realtimekit-token' },
   { mount: '/api/transcription', method: 'POST', path: '/api/transcription/upload' },
   { mount: '/api/admin/civic-talks', method: 'PUT', path: '/api/admin/civic-talks/issues/1' },
   { mount: '/api/meeting', method: 'POST', path: '/api/meeting/20260803/transcript' },

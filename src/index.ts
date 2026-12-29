@@ -5,6 +5,7 @@ import { NONCE, secureHeaders } from 'hono/secure-headers'
 import admin from './server/api/admin'
 import hello from './server/api/hello'
 import jitsiToken from './server/api/jitsi_token'
+import realtimekitToken from './server/api/realtimekit'
 import mastodon from './server/api/mastodon'
 import proxy from './server/api/proxy'
 import transcription from './server/api/transcription'
@@ -42,7 +43,20 @@ const securityHeaders = secureHeaders({
     styleSrc: ["'self'", NONCE, 'https://fonts.googleapis.com'],
     fontSrc: ["'self'", 'https://fonts.gstatic.com'],
     imgSrc: ["'self'", 'https:'],
-    connectSrc: ["'self'", 'https://www.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://8x8.vc', 'wss://8x8.vc'],
+    connectSrc: [
+      "'self'",
+      'https://www.googletagmanager.com',
+      'https://*.google-analytics.com',
+      'https://*.analytics.google.com',
+      'https://8x8.vc',
+      'wss://8x8.vc',
+      'https://api.realtime.cloudflare.com',
+      'wss://api.realtime.cloudflare.com',
+      'https://rtk-assets.realtime.cloudflare.com',
+      'https://r2.cloudflarestorage.com',
+    ],
+    mediaSrc: ["'self'", 'blob:', 'https://rtk-assets.realtime.cloudflare.com'],
+    workerSrc: ["'self'", 'blob:'],
     frameSrc: [
       'https://accounts.google.com',
       'https://pol.is',
@@ -106,6 +120,7 @@ app.route('/api/hello', hello)
 app.route('/api/proxy', proxy)
 app.route('/api/mastodon', mastodon)
 app.route('/api/jitsi-token', jitsiToken)
+app.route('/api/realtimekit-token', realtimekitToken)
 app.route('/api/transcription', transcription)
 app.route('/api/admin', admin)
 app.route('/api/meeting', meeting)

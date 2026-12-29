@@ -9,8 +9,8 @@
       <br />
 
       <div class="flex justify-center gap-4">
-        <RouterLink to="/online-meeting" class="vt-btn vt-btn-primary inline-block rounded-md">
-          {{ t('meetups.jitsi') }}
+        <RouterLink to="/temp-meeting" class="vt-btn vt-btn-primary inline-block rounded-md">
+          {{ t('meetups.meeting') }}
           <br />
           <span class="text-sm text-black">(Wednesdays 19:00)</span>
         </RouterLink>

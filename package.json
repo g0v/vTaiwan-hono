@@ -21,6 +21,8 @@
     "cf-typegen": "vp exec wrangler types"
   },
   "dependencies": {
+    "@cloudflare/realtimekit": "^2.2.0",
+    "@cloudflare/realtimekit-ui": "^2.2.0",
     "@vue/server-renderer": "^3.5.46",
     "better-auth": "^1.7.16",
     "chinese-conv": "^3.2.2",
