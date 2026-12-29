@@ -1,6 +1,6 @@
-// 驗證逐字稿識別碼、搜尋與大綱顯示。
+// 驗證逐字稿識別碼、發言解析、搜尋與大綱顯示。
 import { describe, expect, it } from 'vite-plus/test'
-import { extractMeetingIdFromFilename, formatMeetingId, matchesTranscriptionQuery, renderOutlinePreview, type Transcription } from '../lib/transcription-format'
+import { extractMeetingIdFromFilename, formatMeetingId, matchesTranscriptionQuery, parseTranscriptionMessage, renderOutlinePreview, type Transcription } from '../lib/transcription-format'
 
 function makeItem(overrides: Partial<Transcription> = {}): Transcription {
   return { meeting_id: '20250621', transcription: '逐字稿內容', outline: '## 會議大綱\n\n討論開放資料授權', ...overrides }
@@ -26,6 +26,23 @@ describe('逐字稿共用格式化', () => {
     expect(preview).toContain('...')
     expect(preview).not.toContain('あ'.repeat(501))
     expect(renderOutlinePreview('')).toBe('')
+  })
+})
+
+describe('逐字稿發言解析', () => {
+  it('正文重複提到講者姓名時保留完整發言', () => {
+    const text = '(note: 因為 Arisa EMA 端的聲音有反饋，故 Bestian 沒有按紫色麥克風轉錄。 Bestian 的發言轉錄，包含於上面 Arisa EMA 端的自動轉錄中)'
+    expect(parseTranscriptionMessage('[下午03:38:31] Bestian: ' + text)).toEqual({ dateTime: '[下午03:38:31]', speaker: 'Bestian', text })
+  })
+
+  it('保留講者姓名中的空格及正文的冒號與換行', () => {
+    const text = '連結: https://vtaiwan.tw\nArisa EMA: 補充說明'
+    expect(parseTranscriptionMessage('[15:38:31] Arisa EMA: ' + text)).toEqual({ dateTime: '[15:38:31]', speaker: 'Arisa EMA', text })
+  })
+
+  it('沒有講者或時間標頭時保留原文', () => {
+    expect(parseTranscriptionMessage('[15:38:31] https://vtaiwan.tw')).toEqual({ dateTime: '[15:38:31]', speaker: '', text: 'https://vtaiwan.tw' })
+    expect(parseTranscriptionMessage('備註: 補充說明')).toEqual({ dateTime: '', speaker: '', text: '備註: 補充說明' })
   })
 })
 

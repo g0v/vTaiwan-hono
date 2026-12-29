@@ -49,7 +49,7 @@
             <!-- 頭像 -->
             <div class="shrink-0">
               <div class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-500">
-                <img v-if="getPhotoURL(getSpeaker(message))" :src="getPhotoURL(getSpeaker(message))" :alt="t('transcriptionDetail.photoAlt')" class="h-10 w-10 rounded-full" />
+                <img v-if="getPhotoURL(message.speaker)" :src="getPhotoURL(message.speaker)" :alt="t('transcriptionDetail.photoAlt')" class="h-10 w-10 rounded-full" />
                 <svg v-else class="h-6 w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
                 </svg>
@@ -58,9 +58,9 @@
 
             <!-- 訊息內容 -->
             <div class="min-w-0 flex-1">
-              <div class="mb-2 text-sm text-gray-500">{{ getSpeaker(message) }} {{ getDateTime(message) }}</div>
+              <div class="mb-2 text-sm text-gray-500">{{ message.speaker }} {{ message.dateTime }}</div>
               <div class="leading-relaxed break-all whitespace-pre-wrap text-gray-900">
-                {{ dropSpeakerAndDateTime(message) }}
+                {{ message.text }}
               </div>
             </div>
           </div>
@@ -79,7 +79,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { formatMeetingId } from '../lib/transcription-format'
+import { formatMeetingId, parseTranscriptionMessage } from '../lib/transcription-format'
 import type { AuthSession } from '../client/auth-session'
 
 const { t } = useI18n()
@@ -94,23 +94,7 @@ const meetingId = computed(() => route.params.meeting_id as string)
 
 const loading = ref(true)
 const error = ref('')
-const transcriptionContent = ref<string[]>([])
-
-function getSpeaker(message: string): string {
-  return message
-    .split('\n')[0]
-    .replace(/^\[.+?\]/, '')
-    .replace(/:.+$/, '')
-}
-
-function getDateTime(message: string): string {
-  return message.split('\n')[0].replace(/\].+?$/, ']')
-}
-
-function dropSpeakerAndDateTime(message: string): string {
-  const speaker = getSpeaker(message)
-  return message.split(speaker)[1].replace(': ', '')
-}
+const transcriptionContent = ref<ReturnType<typeof parseTranscriptionMessage>[]>([])
 
 function getPhotoURL(speaker: string): string {
   if (props.authSession?.user.name === speaker.replace(/\s+/g, '')) {
@@ -128,7 +112,10 @@ onMounted(async () => {
     const response = await fetch(`/api/transcription/${meetingId.value}/text`)
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`)
     const text = await response.text()
-    transcriptionContent.value = text.split(/\n{2,4}/).filter(block => block.trim().length > 0)
+    transcriptionContent.value = text
+      .split(/\n{2,4}/)
+      .filter(block => block.trim().length > 0)
+      .map(parseTranscriptionMessage)
   } catch (err) {
     console.error('載入逐字稿失敗:', err)
     error.value = t('transcriptionDetail.loadError')

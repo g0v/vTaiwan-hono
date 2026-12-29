@@ -1,4 +1,4 @@
-// 處理逐字稿搜尋、會議識別碼與大綱顯示格式。
+// 處理逐字稿發言解析、搜尋、會議識別碼與大綱顯示格式。
 import { marked } from 'marked'
 import { sanitizeUntrustedHtml } from './html-sanitizer'
 
@@ -22,6 +22,13 @@ export function formatMeetingId(id: string): string {
     return `${id.substring(0, 4)}-${id.substring(4, 6)}-${id.substring(6, 8)}`
   }
   return id
+}
+
+/** 只移除開頭的「[時間] 講者: 」，避免正文再次提到講者時遭截斷。 */
+export function parseTranscriptionMessage(message: string) {
+  const header = message.match(/^(\[[^\]\r\n]+\])[ \t]*(?:([^:\r\n]+): )?/)
+  if (!header) return { dateTime: '', speaker: '', text: message }
+  return { dateTime: header[1], speaker: header[2] ?? '', text: message.slice(header[0].length) }
 }
 
 /** 由檔名取出會議 ID：transcript-2025-06-21.txt → 20250621（不符格式回傳空字串） */
