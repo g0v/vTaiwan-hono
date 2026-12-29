@@ -8,11 +8,14 @@ vi.mock('@cloudflare/realtimekit', () => ({ default: { init } }))
 vi.mock('@cloudflare/realtimekit-ui/dist/esm/realtimekit-ui.js', () => ({ setNonce: vi.fn() }))
 
 function setup() {
-  const meeting = { self: new EventEmitter(), leave: vi.fn().mockResolvedValue(undefined) }
+  const meeting = { self: new EventEmitter(), leave: vi.fn().mockResolvedValue(undefined), stores: { create: vi.fn().mockResolvedValue(undefined) } }
   const config = {
     root: {
       'rtk-screenshare-view': { children: ['rtk-name-tag'] },
       'rtk-controlbar': { children: ['rtk-screen-share-toggle'] },
+      'div#controlbar-left': ['rtk-mic-toggle'],
+      'div#controlbar-mobile': ['rtk-mic-toggle'],
+      'rtk-participant-tile': { children: ['rtk-name-tag'] },
     },
   }
   const element = {
@@ -24,7 +27,9 @@ function setup() {
   }
   const container = Object.assign(new EventTarget(), { replaceChildren: vi.fn() })
   vi.stubGlobal('document', { querySelector: () => null, createElement: () => element })
-  vi.stubGlobal('customElements', { whenDefined: () => Promise.resolve() })
+  const registry = new Map()
+  vi.stubGlobal('HTMLElement', class {})
+  vi.stubGlobal('customElements', { whenDefined: () => Promise.resolve(), get: registry.get.bind(registry), define: registry.set.bind(registry) })
   const controller = new AbortController()
   const onLeft = vi.fn()
   init.mockResolvedValue(meeting)
@@ -41,10 +46,30 @@ it('保留 preset 的分享控制項，讓窄版型也呈現原生分享預覽',
   const { connect, element } = setup()
   await connect()
 
-  expect(element.config.root).toEqual({
-    'rtk-screenshare-view': { children: ['rtk-name-tag'], props: { size: 'lg' } },
-    'rtk-controlbar': { children: ['rtk-screen-share-toggle'] },
-  })
+  expect(element.config.root['rtk-screenshare-view']).toEqual({ children: ['rtk-name-tag'], props: { size: 'lg' } })
+  expect(element.config.root['rtk-controlbar']).toEqual({ children: ['rtk-screen-share-toggle'] })
+})
+
+it('原生舉手出現在兩種控制列與參與者畫面，不取代 preset 既有項目', async () => {
+  const { connect, element, meeting } = setup()
+  await connect()
+
+  const toggle = ['rtk-hand-raise-toggle', { meeting }]
+  expect(element.config.root['div#controlbar-left']).toEqual(['rtk-mic-toggle', toggle])
+  expect(element.config.root['div#controlbar-mobile']).toEqual(['rtk-mic-toggle', toggle])
+  expect(element.config.root['rtk-participant-tile'].children).toEqual(['rtk-name-tag', ['rtk-raised-hand', { meeting, raised: false }]])
+})
+
+it('無法初始化舉手同步儲存時仍保留會議和分享預覽', async () => {
+  const { connect, element, meeting, onLeft } = setup()
+  meeting.stores.create.mockRejectedValueOnce(new Error('Store timed out'))
+
+  await connect()
+
+  expect(element.config.root['div#controlbar-left']).toEqual(['rtk-mic-toggle'])
+  expect(element.config.root['rtk-screenshare-view']).toEqual({ children: ['rtk-name-tag'], props: { size: 'lg' } })
+  expect(element.remove).not.toHaveBeenCalled()
+  expect(onLeft).not.toHaveBeenCalled()
 })
 
 it('本機分享才收到一次帶 CSP nonce 的預覽樣式', async () => {

@@ -70,6 +70,13 @@ describe('安全標頭', () => {
     expect(secondHtml).toContain(`<meta property="csp-nonce" nonce="${secondNonce}" />`)
   })
 
+  it('會議頁僅對官方舉手徽章的固定定位樣式放行 style 屬性', async () => {
+    const response = await app.request('/online-meeting')
+    const policy = response.headers.get('Content-Security-Policy') ?? ''
+
+    expect(directiveSources(policy, 'style-src-attr')).toEqual(["'unsafe-hashes'", "'sha256-iediXahgqjSunDAyx/O6o8kZutpGagQsRQeWU89hwiM='"])
+  })
+
   it('議題頁 CSP 僅放行 SlideShare 的簡報嵌入路徑（#174）', async () => {
     const response = await app.request('/topic/2026_AI_C_Protection')
     const policy = response.headers.get('Content-Security-Policy') ?? ''

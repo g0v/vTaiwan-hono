@@ -40,7 +40,10 @@ const securityHeaders = secureHeaders({
     baseUri: ["'self'"],
     objectSrc: ["'none'"],
     scriptSrc: ["'self'", "'sha256-3bzWVxQE32IZQKH9eh8KzyHuhXOlMrboDVVBRd0fWTU='", 'https://www.googletagmanager.com', 'https://static.cloudflareinsights.com', 'https://8x8.vc', 'https://pol.is'],
-    styleSrc: ["'self'", NONCE, 'https://fonts.googleapis.com'],
+    // 官方 HandRaise addon 0.2.0 以兩段固定樣式顯示／隱藏徽章，並以行內樣式定位。
+    // 站內路由切換不會重新請求文件，因此保留全站 CSP，只精確放行這三段 CSS。
+    styleSrc: ["'self'", NONCE, 'https://fonts.googleapis.com', "'sha256-D2xEAB1IlT+lMZCe8rmBzf77bu1UqtZUnwMvHm7hwnI='", "'sha256-Z0cTzpgj7kZxb4ymAgAPkyCYCZQRjSsJxu7EUKODHeg='"],
+    styleSrcAttr: ["'unsafe-hashes'", "'sha256-iediXahgqjSunDAyx/O6o8kZutpGagQsRQeWU89hwiM='"],
     fontSrc: ["'self'", 'https://fonts.gstatic.com'],
     imgSrc: ["'self'", 'https:'],
     connectSrc: [
