@@ -22,7 +22,7 @@ function setup() {
     }),
     remove: vi.fn(),
   }
-  const container = { replaceChildren: vi.fn() }
+  const container = Object.assign(new EventTarget(), { replaceChildren: vi.fn() })
   vi.stubGlobal('document', { querySelector: () => null, createElement: () => element })
   vi.stubGlobal('customElements', { whenDefined: () => Promise.resolve() })
   const controller = new AbortController()
@@ -45,6 +45,39 @@ it('保留 preset 的分享控制項，讓窄版型也呈現原生分享預覽',
     'rtk-screenshare-view': { children: ['rtk-name-tag'], props: { size: 'lg' } },
     'rtk-controlbar': { children: ['rtk-screen-share-toggle'] },
   })
+})
+
+it('本機分享才收到一次帶 CSP nonce 的預覽樣式', async () => {
+  const { connect, container, element } = setup()
+  class ShareTile extends EventTarget {
+    localName = 'rtk-screenshare-view'
+    dataset = {}
+    classList = { contains: (name: string) => name === 'isSelf' && this.local }
+    styles: { nonce?: string; dataset: object; textContent?: string }[] = []
+    shadowRoot = {
+      querySelector: () => this.styles[0] ?? null,
+      append: (style: (typeof this.styles)[number]) => this.styles.push(style),
+    }
+    constructor(private readonly local: boolean) {
+      super()
+    }
+  }
+  vi.stubGlobal('HTMLElement', ShareTile)
+  vi.stubGlobal('document', {
+    querySelector: () => ({ nonce: 'preview-csp-nonce' }),
+    createElement: (tag: string) => (tag === 'style' ? { dataset: {} } : element),
+  })
+  const local = new ShareTile(true)
+  const remote = new ShareTile(false)
+  const close = await connect()
+  for (const tile of [remote, local, local]) {
+    const event = new Event('screensharePlay')
+    vi.spyOn(event, 'composedPath').mockReturnValue([tile, container])
+    container.dispatchEvent(event)
+  }
+  close()
+  expect(remote.styles).toEqual([])
+  expect(local.styles).toEqual([expect.objectContaining({ nonce: 'preview-csp-nonce', textContent: expect.stringContaining('#video-container.expand') })])
 })
 
 it('使用靜音及關閉攝影機的預設值，短暫斷線保留畫面，掛斷時僅清理一次', async () => {
