@@ -47,6 +47,20 @@ async function connectRealtimeKit(container: HTMLElement, token: string, signal:
     element.showSetupScreen = false
     element.meeting = meeting
     container.replaceChildren(element)
+    // UI Kit 會先從 preset 產生版面；只覆寫分享格，避免 sm/md 把分享者的原生預覽藏起來。
+    await element.componentOnReady()
+    signal.throwIfAborted()
+    if (closed) throw new DOMException('Meeting closed during setup', 'AbortError')
+    const config = element.config
+    const view = config.root?.['rtk-screenshare-view']
+    const viewConfig = Array.isArray(view) ? { children: view } : view
+    element.config = {
+      ...config,
+      root: {
+        ...config.root,
+        'rtk-screenshare-view': { ...viewConfig, props: { ...viewConfig?.props, size: 'lg' } },
+      },
+    }
     return close
   } catch (error) {
     close()
