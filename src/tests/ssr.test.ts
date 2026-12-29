@@ -5,6 +5,7 @@ import { routes } from '#routes-runtime'
 import app from '../index'
 import { renderPage } from '../ssr/render'
 import { titleForTopicDetail } from '../ssr/heads'
+import zhTW from '../l10n/zh-TW.json'
 
 // SSR 煙霧測試：對路由表每條 route 實際跑 renderPage()，取代「vp run dev 目視」的 SSR 首屏那一半。
 // 涵蓋：renderToString 不丟例外（含誤觸瀏覽器 API 的 SSR 安全違規）、HTTP status 符合
@@ -62,13 +63,15 @@ describe('SSR 煙霧測試', () => {
     expect(await response.text()).toContain('href="/temp-meeting"')
   })
 
-  it.each(['online-meeting', 'temp-meeting'])('%s 回傳沉浸式會議首屏與對應分享網址', async path => {
+  it.each(['online-meeting', 'temp-meeting'])('%s 回傳 RealtimeKit 沉浸式會議首屏與對應分享網址', async path => {
     const response = await app.request(`${origin}/${path}`)
     const html = await response.text()
 
     expect(response.status).toBe(200)
     expect(html).not.toContain('<footer')
     expect(html).toContain(`<meta property="og:url" content="${origin}/${path}" />`)
+    expect(html).toContain(zhTW.jitsi.loginHint)
+    expect(html).not.toContain(`placeholder="${zhTW.jitsi.namePlaceholder}"`)
   })
 
   it('單一議題在動態資料載入前以 routeName 產生 title 與 og:title', async () => {
