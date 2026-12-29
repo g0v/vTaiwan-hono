@@ -79,7 +79,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { formatMeetingId, parseTranscriptionMessage } from '../lib/transcription-format'
+import { formatMeetingId, parseTranscription } from '../lib/transcription-format'
 import type { AuthSession } from '../client/auth-session'
 
 const { t } = useI18n()
@@ -94,7 +94,7 @@ const meetingId = computed(() => route.params.meeting_id as string)
 
 const loading = ref(true)
 const error = ref('')
-const transcriptionContent = ref<ReturnType<typeof parseTranscriptionMessage>[]>([])
+const transcriptionContent = ref<ReturnType<typeof parseTranscription>>([])
 
 function getPhotoURL(speaker: string): string {
   if (props.authSession?.user.name === speaker.replace(/\s+/g, '')) {
@@ -111,11 +111,7 @@ onMounted(async () => {
     // 讀取 D1 逐字稿（取代原本直打公開 R2 網域）
     const response = await fetch(`/api/transcription/${meetingId.value}/text`)
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`)
-    const text = await response.text()
-    transcriptionContent.value = text
-      .split(/\n{2,4}/)
-      .filter(block => block.trim().length > 0)
-      .map(parseTranscriptionMessage)
+    transcriptionContent.value = parseTranscription(await response.text())
   } catch (err) {
     console.error('載入逐字稿失敗:', err)
     error.value = t('transcriptionDetail.loadError')
