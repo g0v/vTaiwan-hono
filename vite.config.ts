@@ -40,6 +40,7 @@ export default defineConfig(({ mode }) => ({
     // 連結完整性測試：routes.server.ts 靜態 import .vue，vue plugin 仍需載入
     include: ['src/tests/**/*.test.ts'],
     environment: 'node',
+    css: { include: [/\/realtimekit-local-preview\.css\?inline$/] },
   },
   publicDir: 'public',
   resolve: {

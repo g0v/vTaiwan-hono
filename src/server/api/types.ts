@@ -15,6 +15,13 @@ export type AppBindings = {
   AI?: Ai
   MEETING_ROOM?: DurableObjectNamespace<MeetingRoom>
 
+  RTK_ACCOUNT_ID?: string
+  RTK_APP_ID?: string
+  RTK_MEETING_ID?: string
+  RTK_API_TOKEN?: string
+  RTK_HOST_PRESET?: string
+  RTK_PARTICIPANT_PRESET?: string
+
   JAAS_APP_ID?: string
   JAAS_KEY_ID?: string
   JAAS_PRIVATE_KEY?: string

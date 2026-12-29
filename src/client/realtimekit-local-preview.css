@@ -1,0 +1,59 @@
+/* 沿用 RealtimeKit 紅框的內距與色彩，保留原生分享操作和接收狀態。 */
+:host(.isSelf[data-vtaiwan-screenshare-preview]) {
+  justify-content: flex-end;
+  gap: var(--rtk-space-2, 8px);
+}
+
+:host(.isSelf[data-vtaiwan-screenshare-preview]) #video-container {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  width: calc(100% - 2 * var(--rtk-space-3, 12px));
+  max-width: none;
+  overflow: hidden;
+  transition: none;
+}
+
+:host(.isSelf[data-vtaiwan-screenshare-preview]) #video-container.expand {
+  position: absolute;
+  inset: var(--rtk-space-3, 12px);
+  width: auto;
+  max-width: none;
+}
+
+:host(.isSelf[data-vtaiwan-screenshare-preview]) #video-container video {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  animation: none;
+}
+
+:host(.isSelf[data-vtaiwan-screenshare-preview]) #self-message,
+:host(.isSelf[data-vtaiwan-screenshare-preview]) .validation-status {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--rtk-space-3, 12px));
+  border-radius: var(--rtk-border-radius-md, 8px);
+  background-color: rgb(var(--rtk-colors-background-1000, 8 8 8) / 0.85);
+  padding: var(--rtk-space-2, 8px);
+  color: rgb(var(--rtk-colors-text-1000, 255 255 255));
+}
+
+:host(.isSelf[data-vtaiwan-screenshare-preview]) #self-message {
+  margin-bottom: var(--rtk-space-3, 12px);
+}
+
+:host(.isSelf[data-vtaiwan-screenshare-preview]) #self-message h3 {
+  margin: 0 0 var(--rtk-space-2, 8px);
+}
+
+:host(.isSelf[data-vtaiwan-screenshare-preview]) .validation-status {
+  order: -1;
+  margin: var(--rtk-space-3, 12px) auto auto;
+}
+
+:host(.isSelf[data-vtaiwan-screenshare-preview]) ::slotted(rtk-name-tag) {
+  display: none;
+}

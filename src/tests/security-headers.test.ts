@@ -43,6 +43,8 @@ describe('安全標頭', () => {
     expect(connectSources).not.toContain('wss://*.firebaseio.com')
     expect(connectSources).toContain('https://8x8.vc')
     expect(connectSources).toContain('wss://8x8.vc')
+    expect(connectSources).toContain('https://api.realtime.cloudflare.com')
+    expect(connectSources).toContain('wss://api.realtime.cloudflare.com')
     expect(frameSources).not.toContain('https://*.firebaseapp.com')
     expect(frameSources).toContain('https://8x8.vc')
   })
