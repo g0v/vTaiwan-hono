@@ -1,4 +1,4 @@
-// 處理逐字稿搜尋、會議識別碼與大綱顯示格式。
+// 處理逐字稿發言解析、搜尋、會議識別碼與大綱顯示格式。
 import { marked } from 'marked'
 import { sanitizeUntrustedHtml } from './html-sanitizer'
 
@@ -22,6 +22,26 @@ export function formatMeetingId(id: string): string {
     return `${id.substring(0, 4)}-${id.substring(4, 6)}-${id.substring(6, 8)}`
   }
   return id
+}
+
+const transcriptTime = String.raw`\[(?:(?:上午|下午)[ \t]*)?\d{1,2}:\d{2}:\d{2}\](?=[ \t]|\r?\n|$)`
+// 省略講者時只略過匯出格式附加的一格空白，保留正文縮排。
+const transcriptHeader = new RegExp(String.raw`^(${transcriptTime})(?:[ \t]+([^:\s][^:\r\n]*): |[ \t])?`)
+// 從整串換行的開頭找分隔，避免長串空行反覆回溯。
+const transcriptSeparator = new RegExp(String.raw`(?<![\r\n])(?:\r?\n){2,}(?=${transcriptTime})`)
+const paragraphSeparator = /(?:\r?\n){2,}/
+
+function parseTranscriptionMessage(message: string) {
+  const header = message.match(transcriptHeader)
+  if (!header) return { dateTime: '', speaker: '', text: message }
+  return { dateTime: header[1], speaker: header[2] ?? '', text: message.slice(header[0].length) }
+}
+
+/** 有時間標頭時按發言分段，保留正文內的空行；無標頭的檔案仍按段落顯示。 */
+export function parseTranscription(text: string) {
+  const messages = text.split(transcriptSeparator)
+  const blocks = messages.length > 1 || transcriptHeader.test(text) ? messages : text.split(paragraphSeparator)
+  return blocks.filter(block => block.trim()).map(parseTranscriptionMessage)
 }
 
 /** 由檔名取出會議 ID：transcript-2025-06-21.txt → 20250621（不符格式回傳空字串） */
