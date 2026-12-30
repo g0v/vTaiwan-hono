@@ -26,6 +26,8 @@ function setup() {
     remove: vi.fn(),
   }
   const container = Object.assign(new EventTarget(), { replaceChildren: vi.fn() })
+  const page = new EventTarget()
+  vi.stubGlobal('window', page)
   vi.stubGlobal('document', { querySelector: () => null, createElement: () => element })
   const registry = new Map()
   vi.stubGlobal('HTMLElement', class {})
@@ -34,7 +36,7 @@ function setup() {
   const onLeft = vi.fn()
   init.mockResolvedValue(meeting)
   const connect = () => realtimeKitProvider.connect(container as unknown as HTMLElement, 'token', controller.signal, onLeft)
-  return { meeting, element, container, controller, onLeft, connect }
+  return { meeting, element, container, page, controller, onLeft, connect }
 }
 
 afterEach(() => {
@@ -118,6 +120,31 @@ it('使用靜音及關閉攝影機的預設值，短暫斷線保留畫面，掛�
   expect(onLeft).toHaveBeenCalledOnce()
   expect(meeting.leave).not.toHaveBeenCalled()
   expect(meeting.self.listenerCount('roomLeft')).toBe(0)
+})
+
+it('直接關閉會議頁會觸發 SDK 離會，與手動清理重疊時只觸發一次', async () => {
+  const { connect, page, element, meeting } = setup()
+  const close = await connect()
+
+  page.dispatchEvent(new Event('pagehide'))
+  expect(meeting.leave).toHaveBeenCalledOnce()
+  close()
+
+  expect(meeting.leave).toHaveBeenCalledOnce()
+  expect(element.remove).toHaveBeenCalledOnce()
+  expect(meeting.self.listenerCount('roomLeft')).toBe(0)
+})
+
+it('會議頁從上一頁快取返回時重設成可重新加入的狀態', async () => {
+  const { connect, page, onLeft, meeting } = setup()
+  await connect()
+
+  page.dispatchEvent(Object.assign(new Event('pagehide'), { persisted: true }))
+
+  expect(meeting.leave).toHaveBeenCalledOnce()
+  expect(onLeft).not.toHaveBeenCalled()
+  page.dispatchEvent(Object.assign(new Event('pageshow'), { persisted: true }))
+  expect(onLeft).toHaveBeenCalledOnce()
 })
 
 it('初始化中取消會立即結束等待，遲到的會議會被釋放', async () => {

@@ -40,6 +40,7 @@ async function connectRealtimeKit(container: HTMLElement, token: string, signal:
     if (closed) return
     closed = true
     signal.removeEventListener('abort', close)
+    window.removeEventListener('pagehide', handlePageHide)
     meeting.self.removeListener('roomLeft', handleLeft)
     container.removeEventListener('screensharePlay', styleLocalPreview)
     element.remove()
@@ -49,6 +50,12 @@ async function connectRealtimeKit(container: HTMLElement, token: string, signal:
     if (closed) return
     detach()
     void meeting.leave().catch(() => {})
+  }
+
+  function handlePageHide({ persisted }: PageTransitionEvent) {
+    close()
+    // 返回上一頁快取時，回到加入畫面，而不是留在已拆除的會議。
+    if (persisted) window.addEventListener('pageshow', onLeft, { once: true })
   }
 
   function handleLeft({ state }: { state: string }) {
@@ -62,6 +69,8 @@ async function connectRealtimeKit(container: HTMLElement, token: string, signal:
   try {
     signal.throwIfAborted()
     signal.addEventListener('abort', close, { once: true })
+    // 關閉分頁不會卸載 Vue 元件；切換分頁則不應離會。
+    window.addEventListener('pagehide', handlePageHide)
     meeting.self.addListener('roomLeft', handleLeft)
     container.addEventListener('screensharePlay', styleLocalPreview)
     // 交給 UI Kit 加入並處理候會室，避免手動 join 後被重複加入。
