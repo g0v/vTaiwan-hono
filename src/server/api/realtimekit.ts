@@ -32,6 +32,7 @@ app.post('/', async c => {
 })
 
 app.get('/status', async c => {
+  const checkedAt = Date.now()
   c.header('Cache-Control', 'no-store')
   const context = await getAuthContext(c.env, c.req.raw.headers)
   if (!context) return c.json({ error: 'Unauthorized' }, 401)
@@ -39,7 +40,7 @@ app.get('/status', async c => {
   const meeting = realtimeKitMeeting(c.env)
   if (!meeting) return c.json({ error: 'Meeting unavailable' }, 503)
   try {
-    return c.json({ lastEndedAt: await meeting.lastEndedAt() })
+    return c.json({ checkedAt, lastEndedAt: await meeting.lastEndedAt() })
   } catch (error) {
     logRealtimeKitError(error)
     return c.json({ error: 'Meeting unavailable' }, 502)

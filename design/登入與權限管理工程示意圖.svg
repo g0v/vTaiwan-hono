@@ -371,7 +371,7 @@
   <text class="cj mono" x="830" y="2040">/api/realtimekit-token（POST）</text>
   <text class="cj" x="1180" y="2040">meeting.join；非 meeting.moderate 需管理員在場</text>
   <text class="cj mono" x="830" y="2056">/api/realtimekit-token/status（GET）</text>
-  <text class="cj" x="1180" y="2056">meeting.join；只回傳最近一次散會時間</text>
+  <text class="cj" x="1180" y="2056">meeting.join；只回傳查詢與最近一次散會時間</text>
 
   <text class="cj mono" x="830" y="2072">/api/meeting/* ・ /api/meeting/ws/:date</text>
   <text class="cj" x="1180" y="2072">meeting.join（WS 驗 Origin；未授權唯讀）</text>

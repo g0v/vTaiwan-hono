@@ -391,7 +391,7 @@ export default {
       flush: 'sync',
       handler(active, _previous, onCleanup) {
         if (!active || !this.videoProvider?.watchEnd) return
-        onCleanup(this.videoProvider.watchEnd(Date.now(), () => void this.stopAudioRecording()))
+        onCleanup(this.videoProvider.watchEnd(performance.now(), () => void this.stopAudioRecording()))
       },
     },
     // 未登入者一進視訊頁就自動彈出登入 modal，不必自己點右上角登入鍵。

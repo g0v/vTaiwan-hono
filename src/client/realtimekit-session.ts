@@ -2,23 +2,33 @@
 export function watchRealtimeKitEnd(statusEndpoint: string, startedAt: number, onEnded: () => void) {
   const controller = new AbortController()
   let timer: ReturnType<typeof setTimeout> | undefined
+  let serverStartedAt: number | undefined
 
   async function check() {
+    const elapsedAtRequest = performance.now() - startedAt
+    let checkedAt: unknown
     let lastEndedAt: unknown
     try {
       const response = await fetch(statusEndpoint, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10_000)]) })
       if (response.ok) {
         const body: unknown = await response.json()
-        if (body && typeof body === 'object' && 'lastEndedAt' in body) lastEndedAt = body.lastEndedAt
+        if (body && typeof body === 'object' && 'checkedAt' in body && 'lastEndedAt' in body) {
+          checkedAt = body.checkedAt
+          lastEndedAt = body.lastEndedAt
+        }
       }
     } catch (error) {
       // 網路失敗或逾時不是散會；錄音不中斷，下一輪再查。
       if (!(error instanceof TypeError || error instanceof SyntaxError || error instanceof DOMException)) throw error
     }
     if (controller.signal.aborted) return
-    if (typeof lastEndedAt === 'number' && Number.isFinite(lastEndedAt) && lastEndedAt > startedAt) {
-      onEnded()
-      return
+    if (typeof checkedAt === 'number' && Number.isFinite(checkedAt)) {
+      // 用 Worker 接收查詢的時間對齊單調計時；不要拿裝置時鐘跟散會時間比較。
+      serverStartedAt ??= checkedAt - elapsedAtRequest
+      if (typeof lastEndedAt === 'number' && Number.isFinite(lastEndedAt) && lastEndedAt > serverStartedAt) {
+        onEnded()
+        return
+      }
     }
     timer = setTimeout(() => void check(), 15_000)
   }

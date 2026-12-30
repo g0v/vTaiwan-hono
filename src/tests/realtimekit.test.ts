@@ -126,7 +126,7 @@ it('散會狀態只公開指定房間最近一次散會時間', async () => {
   vi.stubGlobal('fetch', upstream)
   const response = await status()
   expect(response.headers.get('cache-control')).toBe('no-store')
-  expect(await response.json()).toEqual({ lastEndedAt: Date.parse(endedAt) })
+  expect(await response.json()).toEqual({ checkedAt: expect.any(Number), lastEndedAt: Date.parse(endedAt) })
 })
 
 it('缺少設定或上游失敗時不回傳內部錯誤', async () => {
