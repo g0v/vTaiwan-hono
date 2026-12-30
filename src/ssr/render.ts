@@ -11,7 +11,7 @@ export interface RenderPageResult {
 }
 
 const buildId = import.meta.env.VITE_BUILD_ID
-const clientEntry = import.meta.env.PROD ? `/js/app.js?v=${buildId}` : '/src/client/app-entry.ts'
+const clientEntry = import.meta.env.PROD ? `/js/app-${buildId}.js` : '/src/client/app-entry.ts'
 const appStyle = import.meta.env.PROD ? `/styles.css?v=${buildId}` : '/styles.css'
 const clientStyle = import.meta.env.PROD ? `    <link rel="stylesheet" href="/js/app.css?v=${buildId}" />\n` : ''
 

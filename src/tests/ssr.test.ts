@@ -77,6 +77,13 @@ describe('SSR 煙霧測試', () => {
     expect(html).not.toContain(`placeholder="${zhTW.jitsi.namePlaceholder}"`)
   })
 
+  it('/online-meeting 首屏不依賴 CSP 會封鎖的 style 屬性隱藏會議容器', async () => {
+    const { html } = await renderPage('/online-meeting', origin, cspNonce)
+
+    expect(html).toMatch(/<div\b[^>]*class="(?=[^"]*\bhidden\b)(?=[^"]*\bh-full\b)(?=[^"]*\bw-full\b)[^"]*"[^>]*><\/div>/)
+    expect(html).not.toContain('style="display:none;"')
+  })
+
   it('單一議題在動態資料載入前以 routeName 產生 title 與 og:title', async () => {
     const { html } = await renderPage('/topic/2026_AI_C_Protection', origin, cspNonce)
 

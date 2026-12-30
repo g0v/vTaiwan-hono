@@ -35,7 +35,7 @@
           <p v-else-if="!canUseMeetingFeatures && !joinError" class="text-sm text-gray-600">{{ t('jitsi.noPermission') }}</p>
         </div>
       </div>
-      <div v-show="hasJoined" ref="jitsiContainer" class="h-full w-full"></div>
+      <div ref="jitsiContainer" class="h-full w-full" :class="{ hidden: !hasJoined }"></div>
     </div>
 
     <!-- 寬螢幕逐字稿面板 -->

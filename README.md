@@ -128,7 +128,7 @@ wrangler.jsonc           # Cloudflare Workers config / Cloudflare 設定
 pull-all.sh              # git pull this repo + sibling repos / 同步本專案與 sibling repo
 public/                  # static assets, served via ASSETS binding / 靜態資源
 ├── styles.css           # generated — gitignored / 自動產生，不納入版控
-├── js/app.js            # generated — gitignored / 自動產生，不納入版控
+├── js/app-<build-id>.js  # generated — gitignored / 自動產生，不納入版控
 ├── js/app.css           # generated — gitignored / 自動產生，不納入版控
 ├── img/, assets/        # icons, logo / 圖示與 logo
 └── favicon.ico
@@ -146,23 +146,21 @@ public/                  # static assets, served via ASSETS binding / 靜態資�
 
 下列檔案**不納入 Git**（見 `.gitignore`），clone 後需自行建置：
 
-| File                | Command / 產生方式                                                                      |
-| ------------------- | --------------------------------------------------------------------------------------- |
-| `public/styles.css` | `npm run build:css` — Tailwind CLI，來源 `src/styles/app.css`                           |
-| `public/js/app.js`  | `vite build -c vite.client.config.mts`（含在 `npm run build`）— 瀏覽器 hydration bundle |
-| `public/js/app.css` | 同上 client build 一併輸出                                                              |
+| File                          | Command / 產生方式                                                           |
+| ----------------------------- | ---------------------------------------------------------------------------- |
+| `public/styles.css`           | `vp run build:css` — Tailwind CLI，來源 `src/styles/app.css`                 |
+| `public/js/app-<build-id>.js` | `vp run build` — 瀏覽器 hydration bundle；SSR 與分包匯入共用同一個帶版本檔名 |
+| `public/js/app.css`           | 同上 client build 一併輸出                                                   |
 
-**EN:** After `git clone`, run `npm install` then `npm run build` (all three) or `npm run dev` (runs `predev` → `build:css` only; production hydration still needs a full `npm run build` before deploy). `npm run deploy` runs the full build then `wrangler deploy`.
+**EN:** After `git clone`, run `vp install` then `vp run build` (all three) or `vp run dev` (builds `styles.css` and starts the dev server). Use the full production build to give both the Worker and the client bundle the same build ID. `vp run deploy` runs that build before deployment.
 
-**中文：**`git clone` 後先 `npm install`，再 `npm run build`（一次產生上述三個檔），或 `npm run dev`（僅透過 `predev` 編譯 `styles.css`；正式環境 hydration 仍須在部署前跑完整 `npm run build`）。`npm run deploy` 會先完整 build 再部署。
+**中文：**`git clone` 後先 `vp install`，再 `vp run build`（一次產生上述三個檔），或 `vp run dev`（編譯 `styles.css` 並啟動開發伺服器）。正式建置須讓 Worker 和瀏覽器 bundle 共用同一個 build ID。`vp run deploy` 會先完整建置再部署。
 
 ```bash
-npm install
-npm run build          # styles.css + Worker bundle + public/js/app.js + app.css
+vp install
+vp run build           # styles.css + Worker bundle + public/js/app-<build-id>.js + app.css
 # 或只編譯樣式：
-npm run build:css
-# 或只編譯 client hydration：
-vite build -c vite.client.config.mts
+vp run build:css
 ```
 
 ## Develop / 開發
@@ -324,9 +322,9 @@ vp run deploy       # 完整 build（含 hydration bundle）+ wrangler deploy
 
 ## Hydration + vue-router / 全站 hydration
 
-**EN:** Hono keeps `/api/*` endpoints and static asset handling. All page-like GET requests are rendered through `src/ssr/render.ts`: the server creates a memory-history router, pushes the incoming URL, renders the matched view, injects `/src/client/app-entry.ts` in dev or `/js/app.js` in production, and returns the route status. After hydration, Vue Router uses `createWebHistory()` so internal navigation does not reload the document.
+**EN:** Hono keeps `/api/*` endpoints and static asset handling. All page-like GET requests are rendered through `src/ssr/render.ts`: the server creates a memory-history router, pushes the incoming URL, renders the matched view, injects `/src/client/app-entry.ts` in dev or `/js/app-<build-id>.js` in production, and returns the route status. After hydration, Vue Router uses `createWebHistory()` so internal navigation does not reload the document.
 
-**中文：**Hono 保留 `/api/*` 與靜態檔處理。所有像頁面的 GET 請求都走 `src/ssr/render.ts`：伺服器建立 memory-history router、push 目前 URL、渲染符合的 view，開發時注入 `/src/client/app-entry.ts`，正式環境注入 `/js/app.js`，並回傳該 route 狀態碼。Hydration 後 Vue Router 使用 `createWebHistory()`，站內導覽不會重新載入整份文件。
+**中文：**Hono 保留 `/api/*` 與靜態檔處理。所有像頁面的 GET 請求都走 `src/ssr/render.ts`：伺服器建立 memory-history router、push 目前 URL、渲染符合的 view，開發時注入 `/src/client/app-entry.ts`，正式環境注入 `/js/app-<build-id>.js`，並回傳該 route 狀態碼。Hydration 後 Vue Router 使用 `createWebHistory()`，站內導覽不會重新載入整份文件。
 
 > **SSR 安全**：任何在 SSR 期間執行的程式碼都不得碰 `window` / `document` / `localStorage` / `navigator`，且每請求要用獨立實例。詳見 [`AGENTS.md`](./AGENTS.md)。
 

@@ -70,11 +70,15 @@ describe('安全標頭', () => {
     expect(secondHtml).toContain(`<meta property="csp-nonce" nonce="${secondNonce}" />`)
   })
 
-  it('會議頁僅對官方舉手徽章的固定定位樣式放行 style 屬性', async () => {
+  it('會議頁放行 UI Kit 固定啟動樣式、舉手定位與 blob 圖片，不放行任意行內樣式或 blob 腳本', async () => {
     const response = await app.request('/online-meeting')
     const policy = response.headers.get('Content-Security-Policy') ?? ''
 
+    expect(directiveSources(policy, 'style-src')).toContain("'sha256-5dj5qCRirgT8h5iama8A2uTEz/uMJJ+Buxg3CYYNQAw='")
+    expect(directiveSources(policy, 'style-src')).not.toContain("'unsafe-inline'")
     expect(directiveSources(policy, 'style-src-attr')).toEqual(["'unsafe-hashes'", "'sha256-iediXahgqjSunDAyx/O6o8kZutpGagQsRQeWU89hwiM='"])
+    expect(directiveSources(policy, 'img-src')).toContain('blob:')
+    expect(directiveSources(policy, 'script-src')).not.toContain('blob:')
   })
 
   it('議題頁 CSP 僅放行 SlideShare 的簡報嵌入路徑（#174）', async () => {

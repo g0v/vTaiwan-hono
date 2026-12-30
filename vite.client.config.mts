@@ -33,7 +33,8 @@ export default defineConfig({
       input: path.resolve(root, 'src/client/app-entry.ts'),
       output: {
         format: 'es',
-        entryFileNames: 'js/app.js',
+        // SSR 和分包必須使用同一個 URL；版本放在檔名，不加在入口的查詢字串。
+        entryFileNames: `js/app-${process.env['VITE_BUILD_ID']}.js`,
         assetFileNames: assetInfo => (assetInfo.names?.some(name => name.endsWith('.css')) ? 'js/app.css' : 'assets/[name][extname]'),
       },
     },

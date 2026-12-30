@@ -40,12 +40,20 @@ const securityHeaders = secureHeaders({
     baseUri: ["'self'"],
     objectSrc: ["'none'"],
     scriptSrc: ["'self'", "'sha256-3bzWVxQE32IZQKH9eh8KzyHuhXOlMrboDVVBRd0fWTU='", 'https://www.googletagmanager.com', 'https://static.cloudflareinsights.com', 'https://8x8.vc', 'https://pol.is'],
-    // 官方 HandRaise addon 0.2.0 以兩段固定樣式顯示／隱藏徽章，並以行內樣式定位。
-    // 站內路由切換不會重新請求文件，因此保留全站 CSP，只精確放行這三段 CSS。
-    styleSrc: ["'self'", NONCE, 'https://fonts.googleapis.com', "'sha256-D2xEAB1IlT+lMZCe8rmBzf77bu1UqtZUnwMvHm7hwnI='", "'sha256-Z0cTzpgj7kZxb4ymAgAPkyCYCZQRjSsJxu7EUKODHeg='"],
+    // 官方 HandRaise addon 使用兩段固定樣式與行內定位；UI Kit 啟動 CSS 則在 setNonce 前注入。
+    // 站內路由切換不會重新請求文件，因此在共用 CSP 精確放行這些固定樣式。
+    styleSrc: [
+      "'self'",
+      NONCE,
+      'https://fonts.googleapis.com',
+      "'sha256-D2xEAB1IlT+lMZCe8rmBzf77bu1UqtZUnwMvHm7hwnI='",
+      "'sha256-Z0cTzpgj7kZxb4ymAgAPkyCYCZQRjSsJxu7EUKODHeg='",
+      "'sha256-5dj5qCRirgT8h5iama8A2uTEz/uMJJ+Buxg3CYYNQAw='",
+    ],
     styleSrcAttr: ["'unsafe-hashes'", "'sha256-iediXahgqjSunDAyx/O6o8kZutpGagQsRQeWU89hwiM='"],
     fontSrc: ["'self'", 'https://fonts.gstatic.com'],
-    imgSrc: ["'self'", 'https:'],
+    // RealtimeKit 會以 blob URL 載入本機生成的 SVG 圖片。
+    imgSrc: ["'self'", 'https:', 'blob:'],
     connectSrc: [
       "'self'",
       'https://www.googletagmanager.com',
