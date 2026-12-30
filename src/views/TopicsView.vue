@@ -5,6 +5,8 @@ import { useI18n } from 'vue-i18n'
 import UiIconWrapper from '../components/ui/UiIconWrapper.vue'
 import { copyTextToClipboard } from '../lib/clipboard'
 import { getTopicSummaries, type TopicSummary } from '../lib/topic-history'
+import { getCurrentTopics, type CurrentTopic } from '../lib/current-topics'
+import CurrentTopicCard from '../components/topicDetail/CurrentTopicCard.vue'
 import { parseBookmarkedTopicIds, toggleBookmarkedTopicId, TOPIC_BOOKMARKS_STORAGE_KEY } from '../lib/topic-bookmarks'
 
 const router = useRouter()
@@ -14,6 +16,21 @@ const STEP_KEYS = ['即將開始', '意見徵集', '研擬草案', '送交院會
 
 const topics = ref<TopicSummary[]>([])
 const loading = ref(true)
+const currentTopics = ref<CurrentTopic[]>([])
+const currentLoading = ref(true)
+const currentLoadError = ref(false)
+
+const loadCurrentTopics = async () => {
+  currentLoading.value = true
+  currentLoadError.value = false
+  try {
+    currentTopics.value = await getCurrentTopics()
+  } catch {
+    currentLoadError.value = true
+  } finally {
+    currentLoading.value = false
+  }
+}
 const searchQuery = ref('')
 const sortBy = ref<'latest' | 'views'>('latest')
 const lastUpdated = ref('')
@@ -201,6 +218,7 @@ watch(topics, () => {
 
 onMounted(() => {
   loadTopics()
+  void loadCurrentTopics()
   loadBookmarks()
 })
 
@@ -220,6 +238,20 @@ onUnmounted(() => {
             {{ t('topics.tryPolisLink') }}
           </RouterLink>
         </p>
+      </div>
+    </div>
+  </section>
+
+  <section v-if="currentLoading || currentLoadError || currentTopics.length" class="bg-gray-50 py-12" aria-labelledby="current-topics-title">
+    <div class="mx-auto max-w-7xl px-6">
+      <h2 id="current-topics-title" class="mb-6 text-2xl font-bold md:text-3xl">{{ t('home.activeTopics.title') }}</h2>
+      <p v-if="currentLoading" aria-busy="true">{{ t('common.loading') }}</p>
+      <div v-else-if="currentTopics.length" class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <CurrentTopicCard v-for="topic in currentTopics" :key="topic.routeName" :topic="topic" />
+      </div>
+      <div v-if="currentLoadError" class="mt-4 text-sm text-vt-gray-700" role="status">
+        {{ t('home.activeTopics.loadError') }}
+        <button type="button" class="ml-2 font-medium text-democratic-red underline" @click="loadCurrentTopics">{{ t('common.retry') }}</button>
       </div>
     </div>
   </section>

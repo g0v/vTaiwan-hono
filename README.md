@@ -58,6 +58,24 @@
 
 `public/history/topics.json` 是清單與路由索引，`public/history/topics/<id>.json` 保存各議題的公開貼文內容。資料取自 `talk.vtaiwan.tw` 的 `meta-data` 分類，快照日期為 2026-12-24，共 35 筆可瀏覽議題與 1 筆不顯示的「網站基本設定」。索引一律標為「歷史案件」，原始貼文保留當時的時程。站內不再呼叫 Discourse API；時程中的外部參考連結仍可選擇開啟。
 
+### 當前議題索引（#175）
+
+`public/current-topics.json` 是與歷史快照分離的靜態索引。以下為建議格式（範例僅示意，不代表已發布的當前議題）。空陣列不顯示任何當前議題；實際議題由維護者確認後填入，歷史索引與收藏不變。
+
+```json
+[
+  {
+    "title": "當前議題名稱",
+    "description": "議題簡介",
+    "status": "意見徵集",
+    "cover": "",
+    "embedUrl": "https://civic.vtaiwan.tw/embed/issues/1?view=briefing&theme=light"
+  }
+]
+```
+
+狀態使用既有的「即將開始」、「意見徵集」、「研擬草案」、「送交院會」。依 JSON 順序顯示，首頁最多三筆，完整清單於 `/topics` 獨立區塊；`/topic/civic-<id>` 只讀當前索引（保留此命名空間），與歷史議題 ID 不共用。重複或無效列不加入；封面接受 HTTPS 或本站絕對路徑，其他值不顯示。Civic Talk 嵌入只接受官方 HTTPS `/embed/issues/<id>` 及官方參數，依當前介面語言顯示，並提供框外主站連結。使用官方[唯讀嵌入規格](https://github.com/g0v/civic-talk-hono/blob/main/docs/embed-mode.md)，不開啟腳本、表單或寫入權限。
+
 ### Civic Talk 濫用回報裁判
 
 管理後台的 Civic Talk 濫用回報保留「誤報・停權回報者」與「確認濫用・停權張貼者」，另提供兩種不停權裁判，供輕微情節與測試項目使用。所有裁判仍需 super-admin 與有效二次驗證。

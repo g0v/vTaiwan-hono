@@ -640,6 +640,7 @@
       "myBookmarks": "Bookmarks"
     },
     "detail": {
+      "openCivicTalk": "Open the full issue in Civic Talk",
       "title": "Topic Details",
       "discussion": "Comments & Discussion",
       "discussionShort": "Comments",

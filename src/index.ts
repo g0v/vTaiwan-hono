@@ -16,6 +16,7 @@ export { MeetingRoom } from './durable-objects/meeting-room'
 import { isActiveAdminRole, tryGetAuthContext } from './server/lib/authorization'
 import { renderPage } from './ssr/render'
 import { SLIDESHARE_EMBED_SOURCE } from './lib/topic-introduction'
+import { CIVIC_TALK_EMBED_SOURCE } from './lib/current-topics'
 
 // /admin（含子路徑）需管理員以上；此為真正的授權邊界（robots.txt 只是 crawler 提示）。
 // 前端 NavBar/AdminView 的顯示守衛只是 UX，直接打 /admin 一律在 Worker 端把關。
@@ -69,6 +70,7 @@ const securityHeaders = secureHeaders({
       'https://form.typeform.com',
       'https://docs.google.com',
       SLIDESHARE_EMBED_SOURCE,
+      CIVIC_TALK_EMBED_SOURCE,
       'https://calendar.google.com',
       'https://8x8.vc',
     ],
