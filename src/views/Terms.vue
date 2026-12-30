@@ -82,9 +82,7 @@
           <h2 class="mb-4 text-2xl font-semibold">{{ $t('terms.contact.title') }}</h2>
           <p class="mb-4">{{ $t('terms.contact.content') }}</p>
           <div class="rounded-lg bg-gray-50 p-4">
-            <p>
-              <strong>{{ $t('terms.contact.email') }}：</strong> info@vtaiwan.tw
-            </p>
+            <p><strong>{{ $t('terms.contact.email') }}：</strong> info@vtaiwan.tw</p>
             <p>
               <strong>{{ $t('terms.contact.github') }}：</strong>
               <a href="https://github.com/g0v/vTaiwan-hono" class="text-blue-600 underline hover:text-blue-800" target="_blank" rel="noopener noreferrer">https://github.com/g0v/vTaiwan-hono</a>

@@ -19,9 +19,7 @@
       <img v-if="newsletter.coverImage" :src="newsletter.coverImage" :alt="newsletter.title" class="mb-8 h-auto w-full rounded-2xl object-cover" />
 
       <header class="mb-8 border-b border-gray-200 pb-6">
-        <p class="mb-3 text-sm text-gray-500">
-          <span v-if="newsletter.author">{{ newsletter.author }} · </span>{{ formatDate(newsletter.pubDate) }}
-        </p>
+        <p class="mb-3 text-sm text-gray-500"><span v-if="newsletter.author">{{ newsletter.author }} · </span>{{ formatDate(newsletter.pubDate) }}</p>
         <h1 class="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">{{ newsletter.title }}</h1>
         <a :href="newsletter.link" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-democratic-red hover:underline">
           {{ t('newsletter.viewOriginal') }}
