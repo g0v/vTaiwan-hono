@@ -104,6 +104,37 @@ it('房內其他人新舉手才播放，初始快照、自己、重複更新和�
   expect(audio.close).toHaveBeenCalledOnce()
 })
 
+it('只攔截聊天室的組字 Enter，保留輸入法預設動作且離會後不再攔截', async () => {
+  const { container, connect } = setup()
+  class ChatInput extends EventTarget {}
+  class Host extends EventTarget {
+    constructor(readonly localName: string) {
+      super()
+    }
+  }
+  vi.stubGlobal('HTMLTextAreaElement', ChatInput)
+  vi.stubGlobal('HTMLElement', Host)
+  const close = await connect()
+
+  function press({ key = 'Enter', isComposing = false, keyCode = 13, shiftKey = false, host = 'rtk-chat-composer-view' } = {}) {
+    const event = Object.assign(new Event('keydown', { cancelable: true }), { key, isComposing, keyCode, shiftKey })
+    vi.spyOn(event, 'composedPath').mockReturnValue([new ChatInput(), new Host(host), container])
+    const stop = vi.spyOn(event, 'stopPropagation')
+    container.dispatchEvent(event)
+    expect(event.defaultPrevented).toBe(false)
+    return stop.mock.calls.length > 0
+  }
+
+  expect(press({ isComposing: true })).toBe(true)
+  expect(press({ keyCode: 229 })).toBe(true)
+  expect(press()).toBe(false)
+  expect(press({ shiftKey: true })).toBe(false)
+  expect(press({ key: 'Escape', isComposing: true })).toBe(false)
+  expect(press({ isComposing: true, host: 'rtk-poll-form' })).toBe(false)
+  close()
+  expect(press({ isComposing: true })).toBe(false)
+})
+
 it('無法初始化舉手同步儲存時仍保留會議和分享預覽', async () => {
   const { connect, element, meeting, onLeft } = setup()
   meeting.stores.create.mockRejectedValueOnce(new Error('Store timed out'))

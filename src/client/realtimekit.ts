@@ -1,5 +1,6 @@
 // 僅在入會時載入視訊套件，並將媒體與事件的生命週期限制於該次連線。
 import type {} from '@cloudflare/realtimekit-ui/loader'
+import { protectChatComposition } from './realtimekit-chat-ime'
 import { listenForRemoteHandRaises, prepareHandRaiseSound } from './realtimekit-hand-raise-sound'
 import localPreviewStyles from './realtimekit-local-preview.css?inline'
 
@@ -47,6 +48,7 @@ async function connectRealtimeKit(container: HTMLElement, token: string, signal:
     window.removeEventListener('pagehide', handlePageHide)
     meeting.self.removeListener('roomLeft', handleLeft)
     container.removeEventListener('screensharePlay', styleLocalPreview)
+    container.removeEventListener('keydown', protectChatComposition, { capture: true })
     stopHandRaiseSound?.()
     handRaiseSound?.close()
     element.remove()
@@ -79,6 +81,7 @@ async function connectRealtimeKit(container: HTMLElement, token: string, signal:
     window.addEventListener('pagehide', handlePageHide)
     meeting.self.addListener('roomLeft', handleLeft)
     container.addEventListener('screensharePlay', styleLocalPreview)
+    container.addEventListener('keydown', protectChatComposition, { capture: true })
     // 交給 UI Kit 加入並處理候會室，避免手動 join 後被重複加入。
     element.mode = 'fill'
     element.showSetupScreen = false
