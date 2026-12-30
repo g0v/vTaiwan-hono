@@ -10,6 +10,35 @@ vi.mock('../server/lib/authorization', async importOriginal => ({
 
 const env = { RTK_ACCOUNT_ID: 'account', RTK_APP_ID: 'app', RTK_MEETING_ID: 'room', RTK_API_TOKEN: 'private' }
 const join = () => app.request('/', { method: 'POST', body: JSON.stringify({ preset_name: 'group_call_host', name: 'spoofed', room: 'other' }) }, env)
+const status = () => app.request('/status', {}, env)
+const joinedAt = '2026-12-30T09:00:00Z'
+const host = { preset_name: 'group_call_host', joined_at: joinedAt, left_at: null }
+const attendee = { preset_name: 'group_call_participant', joined_at: joinedAt }
+const liveSession = { id: 'session', associated_id: 'room', status: 'LIVE' }
+
+type UpstreamMeeting = {
+  readonly sessions?: readonly (typeof liveSession)[]
+  readonly participants?: readonly { readonly preset_name: string; readonly joined_at?: string; readonly left_at?: string | null }[]
+  readonly waitingRoom?: string
+}
+
+function upstreamMeeting({ sessions = [liveSession], participants = [host, attendee], waitingRoom = 'ON_PRIVILEGED_USER_ENTRY' }: UpstreamMeeting = {}) {
+  const upstream = vi.fn(async (input: string, options: RequestInit) => {
+    const url = new URL(input)
+    if (url.pathname.endsWith('/sessions')) return Response.json({ success: true, data: { sessions } })
+    if (url.pathname.endsWith('/sessions/session/participants')) return Response.json({ success: true, data: { participants } })
+    if (url.pathname.endsWith('/presets')) return Response.json({ success: true, data: [{ id: 'preset', name: 'group_call_participant' }] })
+    if (url.pathname.endsWith('/presets/preset')) {
+      return Response.json({ success: true, data: { name: 'group_call_participant', permissions: { waiting_room_type: waitingRoom, accept_waiting_requests: false } } })
+    }
+    if (url.pathname.endsWith('/meetings/room/participants') && options.method === 'POST') {
+      return Response.json({ success: true, data: { token: 'participant', id: 'hidden' } })
+    }
+    throw new Error(`Unexpected RealtimeKit request: ${url.pathname}`)
+  })
+  vi.stubGlobal('fetch', upstream)
+  return upstream
+}
 
 function login(permissions: AuthContext['permissions']) {
   vi.mocked(getAuthContext).mockResolvedValue({
@@ -33,23 +62,74 @@ it('未登入或沒有入會權限時不呼叫 Cloudflare', async () => {
   vi.stubGlobal('fetch', upstream)
   vi.mocked(getAuthContext).mockResolvedValue(null)
   expect((await join()).status).toBe(401)
+  expect((await status()).status).toBe(401)
   login([])
   expect((await join()).status).toBe(403)
+  expect((await status()).status).toBe(403)
   expect(upstream).not.toHaveBeenCalled()
 })
 
 it.each(['group_call_host', 'group_call_participant'])('由伺服器決定身分與 %s 預設權限', async preset => {
   login(preset === 'group_call_host' ? ['meeting.join', 'meeting.moderate'] : ['meeting.join'])
-  const upstream = vi.fn().mockResolvedValue(Response.json({ success: true, data: { token: 'participant', id: 'hidden' } }))
-  vi.stubGlobal('fetch', upstream)
+  const upstream = upstreamMeeting({ sessions: preset === 'group_call_host' ? [] : [liveSession] })
   const response = await join()
   expect(response.headers.get('cache-control')).toBe('no-store')
   expect(await response.json()).toEqual({ token: 'participant' })
-  const [url, options] = upstream.mock.calls[0]
+  const [url, options] = upstream.mock.calls.find(([, options]) => options.method === 'POST') ?? []
   expect(url).toBe('https://api.cloudflare.com/client/v4/accounts/account/realtime/kit/app/meetings/room/participants')
+  if (!options) throw new Error('Missing participant request')
   expect(options.redirect).toBe('manual')
-  expect(options.headers.Authorization).toBe('Bearer private')
-  expect(JSON.parse(options.body)).toEqual({ custom_participant_id: 'id', name: 'Terry', preset_name: preset })
+  expect(new Headers(options.headers).get('Authorization')).toBe('Bearer private')
+  if (typeof options.body !== 'string') throw new Error('Missing JSON participant body')
+  const body = JSON.parse(options.body)
+  expect(body).toMatchObject({ custom_participant_id: 'id', name: 'Terry', preset_name: preset })
+  if (preset === 'group_call_participant') {
+    expect(Date.parse(body.token.expires_on) - Date.now()).toBeGreaterThan(0)
+    expect(Date.parse(body.token.expires_on) - Date.now()).toBeLessThanOrEqual(5 * 60_000)
+  } else {
+    expect(upstream).toHaveBeenCalledOnce()
+  }
+})
+
+it.each([
+  { label: '還沒開場', sessions: [], participants: [] },
+  { label: '管理員已離開但其他人仍在場', sessions: [liveSession], participants: [{ ...host, left_at: '2026-12-30T09:05:00Z' }, attendee] },
+  { label: '管理員尚未入房', sessions: [liveSession], participants: [{ preset_name: 'group_call_host' }, attendee] },
+])('$label 時拒絕一般成員，不產生權杖', async ({ sessions, participants }) => {
+  login(['meeting.join'])
+  const upstream = upstreamMeeting({ sessions, participants })
+  const response = await join()
+  expect(response.status).toBe(409)
+  expect(await response.json()).toEqual({ error: 'Host required' })
+  expect(upstream.mock.calls.some(([, options]) => options.method === 'POST')).toBe(false)
+})
+
+it('找到已離場的管理員後，仍接受同一場會議中重新入房的管理員', async () => {
+  login(['meeting.join'])
+  upstreamMeeting({ participants: [{ ...host, left_at: joinedAt }, attendee, host] })
+  expect((await join()).status).toBe(200)
+})
+
+it('候會設定允許直接進房時，即使管理員在線也不簽發一般成員權杖', async () => {
+  login(['meeting.join'])
+  vi.spyOn(console, 'error').mockImplementation(() => {})
+  const upstream = upstreamMeeting({ waitingRoom: 'SKIP' })
+  expect((await join()).status).toBe(503)
+  expect(upstream.mock.calls.some(([, options]) => options.method === 'POST')).toBe(false)
+})
+
+it('散會狀態只公開指定房間最近一次散會時間', async () => {
+  login(['meeting.join'])
+  const endedAt = '2026-12-30T09:05:00Z'
+  const upstream = vi.fn(async (input: string) => {
+    const url = new URL(input)
+    if (url.searchParams.get('status') !== 'ENDED' || url.searchParams.get('associated_id') !== 'room') return new Response(null, { status: 400 })
+    return Response.json({ data: { sessions: [{ ...liveSession, status: 'ENDED', ended_at: endedAt }] } })
+  })
+  vi.stubGlobal('fetch', upstream)
+  const response = await status()
+  expect(response.headers.get('cache-control')).toBe('no-store')
+  expect(await response.json()).toEqual({ lastEndedAt: Date.parse(endedAt) })
 })
 
 it('缺少設定或上游失敗時不回傳內部錯誤', async () => {

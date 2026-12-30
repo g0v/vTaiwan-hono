@@ -387,6 +387,13 @@ export default {
   },
 
   watch: {
+    audioRecordingActive: {
+      flush: 'sync',
+      handler(active, _previous, onCleanup) {
+        if (!active || !this.videoProvider?.watchEnd) return
+        onCleanup(this.videoProvider.watchEnd(Date.now(), () => void this.stopAudioRecording()))
+      },
+    },
     // 未登入者一進視訊頁就自動彈出登入 modal，不必自己點右上角登入鍵。
     // 只看 authReady：SSR 與首次 hydration 時 authReady 為 false，不會在伺服器端觸發 emit，
     // 避免 modal 進入 SSR HTML 造成 hydration mismatch。immediate 讓 client 端路由切換進來
@@ -495,7 +502,8 @@ export default {
           return
         }
         if (!res.ok) {
-          this.joinError = res.status === 403 ? 'jitsi.noPermission' : errorKey
+          if (this.videoProvider && res.status === 409) this.joinError = 'jitsi.hostRequired'
+          else this.joinError = res.status === 403 ? 'jitsi.noPermission' : errorKey
           return
         }
         const { token } = await res.json()
@@ -630,7 +638,6 @@ export default {
       if (this.closeVideo) {
         this.closeVideo()
         this.closeVideo = null
-        if (this.audioRecordingActive) void this.stopAudioRecording()
       }
       this.clearJitsiStartupTimer()
       if (this.leaveFallbackTimer) {

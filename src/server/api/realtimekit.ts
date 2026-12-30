@@ -1,6 +1,7 @@
 // 依登入身分及會議權限，為固定的 RealtimeKit 會議取得個人入會權杖。
 import { Hono } from 'hono'
 import { getAuthContext, hasPermission } from '../lib/authorization'
+import { logRealtimeKitError, realtimeKitMeeting } from '../lib/realtimekit-meeting'
 import type { AppEnv } from './types'
 
 const app = new Hono<AppEnv>()
@@ -11,31 +12,38 @@ app.post('/', async c => {
   if (!context) return c.json({ error: 'Unauthorized' }, 401)
   if (!hasPermission(context, 'meeting.join')) return c.json({ error: 'Forbidden' }, 403)
 
-  const { RTK_ACCOUNT_ID: account, RTK_APP_ID: appId, RTK_MEETING_ID: meeting, RTK_API_TOKEN: secret } = c.env
-  if (!account || !appId || !meeting || !secret) return c.json({ error: 'Meeting unavailable' }, 503)
-
-  const preset = hasPermission(context, 'meeting.moderate') ? c.env.RTK_HOST_PRESET || 'group_call_host' : c.env.RTK_PARTICIPANT_PRESET || 'group_call_participant'
-  const endpoint = `https://api.cloudflare.com/client/v4/accounts/${account}/realtime/kit/${appId}/meetings/${meeting}/participants`
+  const meeting = realtimeKitMeeting(c.env)
+  if (!meeting) return c.json({ error: 'Meeting unavailable' }, 503)
+  const moderator = hasPermission(context, 'meeting.moderate')
   try {
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${secret}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ custom_participant_id: context.user.id, name: context.user.name, preset_name: preset }),
-      signal: AbortSignal.timeout(10000),
-      // workerd 只接受 manual 或 follow。手動拒絕重導，避免轉送 API 憑證。
-      redirect: 'manual',
-    })
-    if (response.ok) {
-      const body = (await response.json()) as { success?: boolean; data?: { token?: unknown } }
-      const token = body.data?.token
-      if (body.success !== false && typeof token === 'string' && token) return c.json({ token })
+    if (!moderator) {
+      if (!(await meeting.hasHost())) return c.json({ error: 'Host required' }, 409)
+      // 平台在實際進房時再次把關，也涵蓋簽發後才離房及舊權杖重用。
+      if (!(await meeting.participantPresetIsSafe())) {
+        console.error('[RealtimeKit] 參與者 preset 未要求主持人在場')
+        return c.json({ error: 'Meeting unavailable' }, 503)
+      }
     }
-    console.error('[RealtimeKit] 無法取得入會權杖', { status: response.status })
+    return c.json({ token: await meeting.issueToken({ id: context.user.id, name: context.user.name, moderator }) })
   } catch (error) {
-    // 不記錄可能含憑證或參與者資料的原始訊息與回應。
-    console.error('[RealtimeKit] 入會請求或回應解析失敗', { name: error instanceof Error ? error.name : 'Unknown' })
+    logRealtimeKitError(error)
+    return c.json({ error: 'Meeting unavailable' }, 502)
   }
-  return c.json({ error: 'Meeting unavailable' }, 502)
+})
+
+app.get('/status', async c => {
+  c.header('Cache-Control', 'no-store')
+  const context = await getAuthContext(c.env, c.req.raw.headers)
+  if (!context) return c.json({ error: 'Unauthorized' }, 401)
+  if (!hasPermission(context, 'meeting.join')) return c.json({ error: 'Forbidden' }, 403)
+  const meeting = realtimeKitMeeting(c.env)
+  if (!meeting) return c.json({ error: 'Meeting unavailable' }, 503)
+  try {
+    return c.json({ lastEndedAt: await meeting.lastEndedAt() })
+  } catch (error) {
+    logRealtimeKitError(error)
+    return c.json({ error: 'Meeting unavailable' }, 502)
+  }
 })
 
 export default app

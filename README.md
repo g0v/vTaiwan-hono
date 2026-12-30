@@ -288,6 +288,12 @@ while (condition) {
 vp run deploy       # 完整 build（含 hydration bundle）+ wrangler deploy
 ```
 
+### RealtimeKit 視訊設定
+
+部署前確認 `RTK_HOST_PRESET` 和 `RTK_PARTICIPANT_PRESET` 是不同的 preset。管理員 preset 應能直接入場並接受候會請求；一般成員 preset 必須設 `waiting_room_type: ON_PRIVILEGED_USER_ENTRY`（管理員入場時加入）和 `accept_waiting_requests: false`。請更新**原有**一般成員 preset，而非只建立另一個，避免既有權杖仍指向可直接入房的設定。設定不符時 Worker 不會再為一般成員簽發權杖。
+
+部署驗收請用管理員與一般成員帳號：先確認空房不能由一般成員開啟；管理員入場後可加入；最後一位管理員離開時，既有成員仍在房內、其他人不能新加入，管理員回來才恢復。另請在未加入本站視訊時開啟紫麥，確認可搭配備援 Google Meet 使用；本站全體散會後，仍開著的頁面會停止當輪錄音並送完剩餘音段，之後可手動重新啟動。
+
 ## Adding a page / 新增頁面
 
 **EN**

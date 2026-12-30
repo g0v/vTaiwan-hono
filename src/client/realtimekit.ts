@@ -1,6 +1,9 @@
 // 僅在入會時載入視訊套件，並將媒體與事件的生命週期限制於該次連線。
 import type {} from '@cloudflare/realtimekit-ui/loader'
 import localPreviewStyles from './realtimekit-local-preview.css?inline'
+import { watchRealtimeKitEnd } from './realtimekit-session'
+
+const tokenEndpoint = '/api/realtimekit-token'
 
 async function loadMeetingUI(nonce: string | undefined) {
   // 預設 loader 使用 @vite-ignore，這個入口會明列每個元件的分包。
@@ -107,7 +110,10 @@ async function connectRealtimeKit(container: HTMLElement, token: string, signal:
 }
 
 export const realtimeKitProvider = {
-  tokenEndpoint: '/api/realtimekit-token',
+  tokenEndpoint,
+  watchEnd(startedAt: number, onEnded: () => void) {
+    return watchRealtimeKitEnd(`${tokenEndpoint}/status`, startedAt, onEnded)
+  },
   async connect(container: HTMLElement, token: string, signal: AbortSignal, onLeft: () => void) {
     signal.throwIfAborted()
     const aborted = new Promise<never>((_, reject) => signal.addEventListener('abort', () => reject(signal.reason), { once: true }))
