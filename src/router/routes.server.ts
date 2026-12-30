@@ -88,7 +88,6 @@ export const routes: RouteRecordRaw[] = [
   },
   // fitViewport：App 外框鎖在可視高度（100svh）並隱藏 Footer，會議頁本身不捲動。
   { path: '/online-meeting', name: 'online-meeting', component: cfRealtimeMeetingView, meta: { status: 200, fitViewport: true } },
-  { path: '/temp-meeting', name: 'cfRealtimeMeetingView', component: cfRealtimeMeetingView, meta: { status: 200, fitViewport: true } },
   { path: '/jitsi', redirect: '/online-meeting' },
   { path: '/auth/error', name: 'auth-error', component: AuthErrorView, meta: { status: 200 } },
   // 管理員後台樣稿（偽資料 + localStorage）。robots.txt 已 disallow /admin。

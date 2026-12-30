@@ -66,13 +66,13 @@ describe('SSR 煙霧測試', () => {
     expect(html).not.toContain('href="/temp-meeting"')
   })
 
-  it.each(['online-meeting', 'temp-meeting'])('%s 回傳 RealtimeKit 沉浸式會議首屏與對應分享網址', async path => {
-    const response = await app.request(`${origin}/${path}`)
+  it('/online-meeting 回傳 RealtimeKit 沉浸式會議首屏與對應分享網址', async () => {
+    const response = await app.request(`${origin}/online-meeting`)
     const html = await response.text()
 
     expect(response.status).toBe(200)
     expect(html).not.toContain('<footer')
-    expect(html).toContain(`<meta property="og:url" content="${origin}/${path}" />`)
+    expect(html).toContain(`<meta property="og:url" content="${origin}/online-meeting" />`)
     expect(html).toContain(zhTW.jitsi.loginHint)
     expect(html).not.toContain(`placeholder="${zhTW.jitsi.namePlaceholder}"`)
   })

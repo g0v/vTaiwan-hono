@@ -86,8 +86,6 @@ export function headForRoute(route: RouteLocationNormalizedLoaded, origin: strin
       return headForTranscriptions(origin, t)
     case 'transcription-detail':
       return headForTranscriptionDetail(origin, t)
-    case 'cfRealtimeMeetingView':
-      return headForOnlineMeeting(origin, t, '/temp-meeting')
     case 'online-meeting':
       return headForOnlineMeeting(origin, t)
     case 'contact':
