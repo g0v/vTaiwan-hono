@@ -103,7 +103,7 @@ export function realtimeKitMeeting(env: AppEnv['Bindings']) {
         custom_participant_id: id,
         name,
         preset_name: moderator ? hostPreset : participantPreset,
-        ...(!moderator ? { token: { expires_on: new Date(Date.now() + 5 * 60_000).toISOString() } } : {}),
+        token: { expires_on: new Date(Date.now() + 5 * 60_000).toISOString() },
       })
       if (!record(data) || typeof data.token !== 'string' || !data.token) throw new RealtimeKitResponseError(200)
       return data.token

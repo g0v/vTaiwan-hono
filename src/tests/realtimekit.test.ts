@@ -83,12 +83,9 @@ it.each(['group_call_host', 'group_call_participant'])('由伺服器決定身分
   if (typeof options.body !== 'string') throw new Error('Missing JSON participant body')
   const body = JSON.parse(options.body)
   expect(body).toMatchObject({ custom_participant_id: 'id', name: 'Terry', preset_name: preset })
-  if (preset === 'group_call_participant') {
-    expect(Date.parse(body.token.expires_on) - Date.now()).toBeGreaterThan(0)
-    expect(Date.parse(body.token.expires_on) - Date.now()).toBeLessThanOrEqual(5 * 60_000)
-  } else {
-    expect(upstream).toHaveBeenCalledOnce()
-  }
+  expect(Date.parse(body.token.expires_on) - Date.now()).toBeGreaterThan(0)
+  expect(Date.parse(body.token.expires_on) - Date.now()).toBeLessThanOrEqual(5 * 60_000)
+  if (preset === 'group_call_host') expect(upstream).toHaveBeenCalledOnce()
 })
 
 it.each([
