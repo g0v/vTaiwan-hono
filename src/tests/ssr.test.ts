@@ -58,10 +58,10 @@ describe('SSR 煙霧測試', () => {
     expect(response.headers.get('location')).toBe('/online-meeting?source=bookmark')
   })
 
-  it('導覽列與聚會頁入口都連到正式 RealtimeKit 會議', async () => {
+  it('導覽列保留聚會頁連結，聚會頁入口連到正式 RealtimeKit 會議', async () => {
     const response = await app.request(`${origin}/meetups`)
     const html = await response.text()
-    expect(html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0]).toContain('href="/online-meeting"')
+    expect(html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0]).toContain('href="/meetups"')
     expect(html.split('</nav>')[1]).toMatch(/<a\b[^>]*href="\/online-meeting"[^>]*>[^<]*<br/)
     expect(html).not.toContain('href="/temp-meeting"')
   })
