@@ -58,9 +58,12 @@ describe('SSR 煙霧測試', () => {
     expect(response.headers.get('location')).toBe('/online-meeting?source=bookmark')
   })
 
-  it('聚會頁面連到 RealtimeKit 會議', async () => {
+  it('導覽列保留聚會頁連結，聚會頁入口連到正式 RealtimeKit 會議', async () => {
     const response = await app.request(`${origin}/meetups`)
-    expect(await response.text()).toContain('href="/temp-meeting"')
+    const html = await response.text()
+    expect(html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0]).toContain('href="/meetups"')
+    expect(html.split('</nav>')[1]).toMatch(/<a\b[^>]*href="\/online-meeting"[^>]*>[^<]*<br/)
+    expect(html).not.toContain('href="/temp-meeting"')
   })
 
   it.each(['online-meeting', 'temp-meeting'])('%s 回傳 RealtimeKit 沉浸式會議首屏與對應分享網址', async path => {

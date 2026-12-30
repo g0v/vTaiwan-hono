@@ -11,7 +11,12 @@ async function loadMeetingUI(nonce: string | undefined) {
 
 async function connectRealtimeKit(container: HTMLElement, token: string, signal: AbortSignal, onLeft: () => void) {
   const nonce = document.querySelector<HTMLMetaElement>('meta[property="csp-nonce"]')?.nonce
-  const [{ default: RealtimeKit }] = await Promise.all([import('@cloudflare/realtimekit'), loadMeetingUI(nonce)])
+  const [{ default: RealtimeKit }, { registerAddons }, { default: HandRaise }] = await Promise.all([
+    import('@cloudflare/realtimekit'),
+    import('@cloudflare/realtimekit-ui'),
+    import('@cloudflare/realtimekit-ui-addons/hand-raise'),
+    loadMeetingUI(nonce),
+  ])
   signal.throwIfAborted()
   const meeting = await RealtimeKit.init({ authToken: token, defaults: { audio: false, video: false } })
   const element = document.createElement('rtk-meeting')
@@ -35,6 +40,7 @@ async function connectRealtimeKit(container: HTMLElement, token: string, signal:
     if (closed) return
     closed = true
     signal.removeEventListener('abort', close)
+    window.removeEventListener('pagehide', handlePageHide)
     meeting.self.removeListener('roomLeft', handleLeft)
     container.removeEventListener('screensharePlay', styleLocalPreview)
     element.remove()
@@ -44,6 +50,12 @@ async function connectRealtimeKit(container: HTMLElement, token: string, signal:
     if (closed) return
     detach()
     void meeting.leave().catch(() => {})
+  }
+
+  function handlePageHide({ persisted }: PageTransitionEvent) {
+    close()
+    // 返回上一頁快取時，回到加入畫面，而不是留在已拆除的會議。
+    if (persisted) window.addEventListener('pageshow', onLeft, { once: true })
   }
 
   function handleLeft({ state }: { state: string }) {
@@ -57,6 +69,8 @@ async function connectRealtimeKit(container: HTMLElement, token: string, signal:
   try {
     signal.throwIfAborted()
     signal.addEventListener('abort', close, { once: true })
+    // 關閉分頁不會卸載 Vue 元件；切換分頁則不應離會。
+    window.addEventListener('pagehide', handlePageHide)
     meeting.self.addListener('roomLeft', handleLeft)
     container.addEventListener('screensharePlay', styleLocalPreview)
     // 交給 UI Kit 加入並處理候會室，避免手動 join 後被重複加入。
@@ -64,11 +78,18 @@ async function connectRealtimeKit(container: HTMLElement, token: string, signal:
     element.showSetupScreen = false
     element.meeting = meeting
     container.replaceChildren(element)
-    // UI Kit 會先從 preset 產生版面；只覆寫分享格，避免 sm/md 把分享者的原生預覽藏起來。
-    await element.componentOnReady()
+    const [, handRaise] = await Promise.all([
+      element.componentOnReady(),
+      HandRaise.init({ meeting, canRaiseHand: true }).catch((error: unknown) => {
+        // 舉手的同步儲存若逾時，仍保留視訊會議。
+        if (!closed) console.warn('[RealtimeKit] 無法啟用舉手', { name: error instanceof Error ? error.name : 'Unknown' })
+        return undefined
+      }),
+    ])
     signal.throwIfAborted()
     if (closed) throw new DOMException('Meeting closed during setup', 'AbortError')
-    const config = element.config
+    // 用 preset 產生的版面註冊 addon，保留既有控制與本機分享預覽。
+    const config = handRaise ? registerAddons([handRaise], meeting, element.config) : element.config
     const view = config.root?.['rtk-screenshare-view']
     const viewConfig = Array.isArray(view) ? { children: view } : view
     element.config = {
