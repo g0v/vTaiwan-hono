@@ -480,6 +480,8 @@ export default {
       this.joinController = controller
       const { signal } = controller
       const timeout = setTimeout(() => controller.abort(), 15000)
+      // 必須在第一個 await 前使用加入按鈕的手勢啟用音效。
+      const meetingAudio = this.videoProvider?.prepareAudio?.()
       let errorKey = 'jitsi.tokenError'
       try {
         // 每次加入皆重新簽發；不沿用上次的身分或已過期的權杖。
@@ -502,7 +504,7 @@ export default {
         if (typeof token !== 'string' || !token) throw new Error('Missing meeting token')
         errorKey = 'jitsi.joinFailed'
         if (this.videoProvider) {
-          this.closeVideo = await this.videoProvider.connect(this.$refs.jitsiContainer, token, signal, this.handleMeetingLeft)
+          this.closeVideo = await this.videoProvider.connect(this.$refs.jitsiContainer, token, signal, this.handleMeetingLeft, meetingAudio)
         } else {
           await this.loadJitsiExternalAPI(signal)
           signal.throwIfAborted()
@@ -516,6 +518,7 @@ export default {
           this.joinError = errorKey
         }
       } finally {
+        if (!this.hasJoined) meetingAudio?.close()
         clearTimeout(timeout)
         if (this.joinController === controller) this.joinController = null
       }
