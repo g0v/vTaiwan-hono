@@ -2,7 +2,7 @@
 export const navLinks = [
   { key: 'home', labelKey: 'header.home', href: '/' },
   { key: 'topics', labelKey: 'header.topics', href: '/topics' },
-  { key: 'meetups', labelKey: 'header.meetups', href: '/meetups' },
+  { key: 'meetups', labelKey: 'header.meetups', href: '/online-meeting' },
   { key: 'blogs', labelKey: 'header.blogs', href: '/blogs' },
   { key: 'newsletters', labelKey: 'header.newsletters', href: '/newsletters' },
   { key: 'mastodon', labelKey: 'header.mastodon', href: '/mastodon' },

@@ -117,6 +117,7 @@ const activeNavKey = computed(() => {
     { prefix: '/topic', key: 'topics' },
     { prefix: '/topics', key: 'topics' },
     { prefix: '/meetups', key: 'meetups' },
+    { prefix: '/online-meeting', key: 'meetups' },
     { prefix: '/blogs', key: 'blogs' },
     { prefix: '/newsletters', key: 'newsletters' },
     { prefix: '/mastodon', key: 'mastodon' },
