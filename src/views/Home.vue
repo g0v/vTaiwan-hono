@@ -3,6 +3,8 @@ import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import UiIconWrapper from '../components/ui/UiIconWrapper.vue'
 import { selectActiveTopics } from '../lib/active-topics'
+import { getCurrentTopics, type CurrentTopic } from '../lib/current-topics'
+import CurrentTopicCard from '../components/topicDetail/CurrentTopicCard.vue'
 import { getTopicSummaries, type TopicSummary } from '../lib/topic-history'
 
 const { t, locale } = useI18n()
@@ -22,17 +24,19 @@ const topics = ref<TopicSummary[]>([])
 const topicsLoading = ref(true)
 const topicsLoadError = ref(false)
 
-const activeTopics = computed(() => selectActiveTopics(topics.value))
+const currentTopics = ref<CurrentTopic[]>([])
+const visibleCurrentTopics = computed(() => currentTopics.value.slice(0, 3))
+const activeTopics = computed(() => selectActiveTopics(topics.value, 3 - visibleCurrentTopics.value.length))
 
 const loadActiveTopics = async () => {
   topicsLoading.value = true
   topicsLoadError.value = false
 
   try {
-    topics.value = await getTopicSummaries()
-  } catch (error) {
-    console.error('Error loading active topics:', error)
-    topicsLoadError.value = true
+    const [history, current] = await Promise.allSettled([getTopicSummaries(), getCurrentTopics()])
+    if (history.status === 'fulfilled') topics.value = history.value
+    if (current.status === 'fulfilled') currentTopics.value = current.value
+    topicsLoadError.value = history.status === 'rejected' || current.status === 'rejected'
   } finally {
     topicsLoading.value = false
   }
@@ -133,7 +137,8 @@ onMounted(() => void loadActiveTopics())
         </div>
       </div>
 
-      <div v-else-if="activeTopics.length" class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <div v-else-if="visibleCurrentTopics.length || activeTopics.length" class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <CurrentTopicCard v-for="topic in visibleCurrentTopics" :key="topic.routeName" :topic="topic" />
         <RouterLink v-for="topic in activeTopics" :key="topic.id" :to="`/topic/${topic.routeName || topic.id}`" class="vt-topic-card min-h-60 p-6" :aria-label="topic.title">
           <span class="vt-topic-card-arrow" aria-hidden="true">
             <UiIconWrapper name="arrow-up-right" :size="14" type="primary" />
@@ -171,6 +176,10 @@ onMounted(() => void loadActiveTopics())
         <button v-if="topicsLoadError" type="button" class="mt-4 font-sans font-medium text-democratic-red underline underline-offset-4" @click="loadActiveTopics">
           {{ t('common.retry') }}
         </button>
+      </div>
+      <div v-if="!topicsLoading && topicsLoadError && (visibleCurrentTopics.length || activeTopics.length)" class="mt-4 text-sm text-vt-gray-700" role="status">
+        {{ t('home.activeTopics.loadError') }}
+        <button type="button" class="ml-2 font-medium text-democratic-red underline" @click="loadActiveTopics">{{ t('common.retry') }}</button>
       </div>
     </div>
   </section>

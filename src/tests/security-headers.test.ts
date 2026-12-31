@@ -88,6 +88,14 @@ describe('安全標頭', () => {
     expect(directiveSources(policy, 'frame-src').filter(source => source.includes('slideshare.net'))).toEqual(['https://www.slideshare.net/slideshow/embed_code/key/'])
   })
 
+  it('只放行 Civic Talk 公開嵌入路徑，包含從首頁經 SPA 導覽進入', async () => {
+    for (const path of ['/', '/topic/civic-1']) {
+      const response = await app.request(path)
+      const sources = directiveSources(response.headers.get('Content-Security-Policy') ?? '', 'frame-src')
+      expect(sources.filter(source => source.includes('civic.vtaiwan.tw'))).toEqual(['https://civic.vtaiwan.tw/embed/issues/'])
+    }
+  })
+
   it('ASSETS 回傳 immutable headers 時仍可附加安全標頭', async () => {
     const location = 'https://cdn.example/styles.css'
     const bindings = {

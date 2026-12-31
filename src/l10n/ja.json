@@ -640,6 +640,7 @@
       "myBookmarks": "ブックマーク"
     },
     "detail": {
+      "openCivicTalk": "Civic Talk で議題全体を開く",
       "title": "トピック詳細",
       "discussion": "コメント・議論",
       "discussionShort": "コメント",

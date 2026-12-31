@@ -7,12 +7,21 @@ import TopicDetailProgress from '../components/topicDetail/TopicDetailProgress.v
 import TopicDetailSlide from '../components/topicDetail/TopicDetailSlide.vue'
 import TopicDetailTimeline from '../components/topicDetail/TopicDetailTimeline.vue'
 import { getTopicDetail, getTopicSummaries, type TopicPost, type TopicSummary } from '../lib/topic-history'
+import { getCurrentTopics, isCurrentTopicRoute, type CurrentTopic } from '../lib/current-topics'
 import { titleForTopicDetail } from '../ssr/heads'
 
 const route = useRoute()
 const { t, locale } = useI18n()
 
 const topic = ref<TopicSummary | null>(null)
+const currentTopic = ref<CurrentTopic | null>(null)
+const currentLoadError = ref(false)
+const embedUrl = computed(() => {
+  if (!currentTopic.value) return undefined
+  const url = new URL(currentTopic.value.embedUrl)
+  url.searchParams.set('language', locale.value)
+  return url.href
+})
 const posts = ref<readonly TopicPost[]>([])
 const loading = ref(true)
 let topicLoadRequestId = 0
@@ -20,8 +29,9 @@ let topicLoadRequestId = 0
 const topicId = computed(() => String(route.params.id ?? ''))
 
 const syncTopicTitle = () => {
-  if (typeof window === 'undefined' || typeof document === 'undefined' || !topic.value) return
-  document.title = titleForTopicDetail(topicId.value, t, topic.value.title)
+  const title = currentTopic.value?.title ?? topic.value?.title
+  if (typeof window === 'undefined' || typeof document === 'undefined' || !title) return
+  document.title = titleForTopicDetail(topicId.value, t, title)
 }
 
 const loadTopic = async () => {
@@ -32,6 +42,16 @@ const loadTopic = async () => {
   try {
     loading.value = true
     topic.value = null
+    currentTopic.value = null
+    currentLoadError.value = false
+    posts.value = []
+    if (isCurrentTopicRoute(requestedTopicId)) {
+      const topics = await getCurrentTopics()
+      if (!isCurrentRequest()) return
+      currentTopic.value = topics.find(item => item.routeName === requestedTopicId) ?? null
+      syncTopicTitle()
+      return
+    }
     const allTopics = await getTopicSummaries()
 
     if (!isCurrentRequest()) return
@@ -50,6 +70,7 @@ const loadTopic = async () => {
     if (!isCurrentRequest()) return
 
     console.error('Error loading topic:', error)
+    currentLoadError.value = isCurrentTopicRoute(requestedTopicId)
     topic.value = null
   } finally {
     if (isCurrentRequest()) loading.value = false
@@ -71,7 +92,28 @@ watch(locale, syncTopicTitle)
 
 <template>
   <div class="topic-detail-page vt-under-navbar">
-    <main v-if="topic" class="pb-vt-16">
+    <main v-if="currentTopic" class="mx-auto max-w-5xl px-vt-4 pb-vt-16">
+      <RouterLink to="/topics" class="mb-vt-4 inline-flex items-center gap-vt-2 text-vt-sm text-vt-fg-3 transition-colors hover:text-vt-democratic-red">
+        {{ t('topics.detail.backToList') }}
+      </RouterLink>
+      <TopicDetailProgress :status="currentTopic.status" />
+      <section class="py-vt-8 text-center">
+        <h1 class="font-vt-serif text-vt-4xl font-bold text-vt-fg-1 md:text-vt-5xl">{{ currentTopic.title }}</h1>
+        <p v-if="currentTopic.description" class="mx-auto mt-vt-4 max-w-2xl text-vt-base text-vt-fg-2">{{ currentTopic.description }}</p>
+      </section>
+      <iframe
+        v-if="embedUrl"
+        :src="embedUrl"
+        :title="currentTopic.title"
+        class="w-full rounded-vt-2xl border border-vt-border bg-vt-bg-1"
+        width="640"
+        height="640"
+        referrerpolicy="no-referrer"
+        sandbox="allow-same-origin allow-top-navigation-by-user-activation"
+      />
+      <a :href="currentTopic.fullUrl" class="vt-btn vt-btn-primary mt-vt-4" target="_blank" rel="noopener noreferrer">{{ t('topics.detail.openCivicTalk') }}</a>
+    </main>
+    <main v-else-if="topic" class="pb-vt-16">
       <div class="mx-auto max-w-5xl px-vt-4">
         <RouterLink to="/topics" class="mb-vt-4 inline-flex items-center gap-vt-2 text-vt-sm text-vt-fg-3 transition-colors hover:text-vt-democratic-red">
           {{ t('topics.detail.backToList') }}
@@ -105,6 +147,10 @@ watch(locale, syncTopicTitle)
       </section>
     </main>
 
+    <div v-else-if="!loading && currentLoadError" class="pb-vt-16 text-center" role="status">
+      <p class="mb-4">{{ t('home.activeTopics.loadError') }}</p>
+      <button type="button" class="vt-btn vt-btn-primary" @click="loadTopic">{{ t('common.retry') }}</button>
+    </div>
     <div v-else-if="!loading" class="pb-vt-16">
       <div class="mx-auto px-4 text-center">
         <h1 class="mb-4 text-4xl font-bold">{{ t('topics.detail.notFound') }}</h1>

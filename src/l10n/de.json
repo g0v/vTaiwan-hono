@@ -640,6 +640,7 @@
       "myBookmarks": "Lesezeichen"
     },
     "detail": {
+      "openCivicTalk": "Vollständiges Thema in Civic Talk öffnen",
       "title": "Themendetails",
       "discussion": "Kommentare und Diskussion",
       "discussionShort": "Kommentare",
