@@ -19,7 +19,11 @@ async function loadMeetingUI(nonce: string | undefined) {
   await customElements.whenDefined('rtk-meeting')
 }
 
-const raisedHandIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--color-vt-wheat-yellow, #db7700)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6a8 8 0 0 1-14 5l-3-4a1.5 1.5 0 0 1 2.3-1.9Z"/></svg>`
+function raisedHandIcon(container: HTMLElement) {
+  // 子母畫面會將 SVG 轉為獨立圖片，須先解析頁面的色彩變數。
+  const stroke = window.getComputedStyle?.(container).getPropertyValue('--color-vt-wheat-yellow').trim() || 'currentColor'
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6a8 8 0 0 1-14 5l-3-4a1.5 1.5 0 0 1 2.3-1.9Z"/></svg>`
+}
 
 async function connectRealtimeKit(container: HTMLElement, token: string, signal: AbortSignal, onLeft: OnLeft, handRaiseSound?: HandRaiseSound, recovery?: RecoveryAttempt) {
   const nonce = document.querySelector<HTMLMetaElement>('meta[property="csp-nonce"]')?.nonce
@@ -139,7 +143,7 @@ async function connectRealtimeKit(container: HTMLElement, token: string, signal:
     container.replaceChildren(element)
     const [, handRaise] = await Promise.all([
       element.componentOnReady(),
-      HandRaise.init({ meeting, canRaiseHand: true, handRaiseIcon: raisedHandIcon }).catch((error: unknown) => {
+      HandRaise.init({ meeting, canRaiseHand: true, handRaiseIcon: raisedHandIcon(container) }).catch((error: unknown) => {
         // 舉手的同步儲存若逾時，仍保留視訊會議。
         if (!closed) console.warn('[RealtimeKit] 無法啟用舉手', { name: error instanceof Error ? error.name : 'Unknown' })
         return undefined
