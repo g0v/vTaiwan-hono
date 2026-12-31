@@ -204,6 +204,7 @@ export default {
       joinError: '',
       jitsiStartupTimer: null,
       closeVideo: null,
+      handRaiseSound: null,
       jitsiApi: null,
       hasJoined: false,
       jitsiDomain: '8x8.vc',
@@ -338,6 +339,7 @@ export default {
 
     window.addEventListener('resize', this.handleResize)
     window.addEventListener('popstate', this.handlePopState)
+    if (this.videoProvider) window.addEventListener('pagehide', this.closeHandRaiseSound)
 
     // 連線到會議資料流（今日 → WebSocket；歷史 → REST）
     this.connectToMeeting()
@@ -364,6 +366,7 @@ export default {
     this.closeVideo?.()
     this.joinController?.abort()
     this.joinController = null
+    this.closeHandRaiseSound()
     this.clearJitsiStartupTimer()
     if (this.leaveFallbackTimer) clearTimeout(this.leaveFallbackTimer)
     if (this.jitsiApi) {
@@ -382,6 +385,7 @@ export default {
     document.removeEventListener('touchend', this.stopDragging)
     window.removeEventListener('resize', this.handleResize)
     window.removeEventListener('popstate', this.handlePopState)
+    window.removeEventListener('pagehide', this.closeHandRaiseSound)
     navigator.mediaDevices.removeEventListener('devicechange', this.handleDeviceChange)
     document.removeEventListener('visibilitychange', this.handleVisibilityChange)
   },
@@ -489,8 +493,8 @@ export default {
       const cancelJoin = () => controller.abort()
       const timeout = setTimeout(cancelJoin, recovery ? Math.min(15000, Math.max(0, recovery.deadline - Date.now())) : 15000)
       if (this.videoProvider) window.addEventListener('pagehide', cancelJoin)
-      // 必須在第一個 await 前使用加入按鈕的手勢啟用音效。
-      const meetingAudio = this.videoProvider?.prepareAudio?.()
+      // 只在手動加入的點擊手勢中啟用音效；自動重入沿用原本的音訊。
+      if (!recovery) this.handRaiseSound = this.videoProvider?.prepareAudio?.()
       let errorKey = 'jitsi.tokenError'
       try {
         // 每次加入皆重新簽發；不沿用上次的身分或已過期的權杖。
@@ -529,7 +533,7 @@ export default {
             this.handleMeetingLeft()
             if (state === 'failed' || state === 'rejected') this.joinError = 'jitsi.joinFailed'
           }
-          const close = await this.videoProvider.connect(this.$refs.jitsiContainer, token, signal, onLeft, meetingAudio, recovery)
+          const close = await this.videoProvider.connect(this.$refs.jitsiContainer, token, signal, onLeft, this.handRaiseSound, recovery)
           signal.throwIfAborted()
           this.closeVideo = close
         } else {
@@ -545,14 +549,21 @@ export default {
           this.joinError = errorKey
         }
       } finally {
-        if (!this.hasJoined) meetingAudio?.close()
         clearTimeout(timeout)
         window.removeEventListener('pagehide', cancelJoin)
         if (this.joinController === controller) {
           this.joinController = null
-          if (!this.hasJoined && this.backGuardArmed) this.handleMeetingLeft()
+          if (!this.hasJoined) {
+            if (this.backGuardArmed) this.handleMeetingLeft()
+            else this.closeHandRaiseSound()
+          }
         }
       }
+    },
+
+    closeHandRaiseSound() {
+      this.handRaiseSound?.close()
+      this.handRaiseSound = null
     },
 
     clearJitsiStartupTimer() {
@@ -665,6 +676,7 @@ export default {
         this.closeVideo()
         this.closeVideo = null
       }
+      this.closeHandRaiseSound()
       this.clearJitsiStartupTimer()
       if (this.leaveFallbackTimer) {
         clearTimeout(this.leaveFallbackTimer)

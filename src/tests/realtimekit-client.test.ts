@@ -2,6 +2,7 @@
 import { EventEmitter } from 'node:events'
 import { afterEach, expect, it, vi } from 'vite-plus/test'
 import { realtimeKitProvider } from '../client/realtimekit'
+import JitsiView from '../views/JitsiView.vue'
 
 const init = vi.hoisted(() => vi.fn())
 vi.mock('@cloudflare/realtimekit', () => ({ default: { init } }))
@@ -20,7 +21,8 @@ function setup() {
     changes.emit('*', { [id]: hands[id] })
   }
   const meeting = {
-    self: Object.assign(new EventEmitter(), { id: 'self', roomJoined: true }),
+    self: Object.assign(new EventEmitter(), { id: 'self', peerId: 'peer', roomJoined: true }),
+    meta: { sessionId: 'session' },
     leave: vi.fn().mockResolvedValue(undefined),
     stores: { create: vi.fn().mockResolvedValue(undefined), stores: new Map([['handRaise', store]]) },
   }
@@ -50,7 +52,7 @@ function setup() {
   const controller = new AbortController()
   const onLeft = vi.fn()
   init.mockResolvedValue(meeting)
-  const connect = (sound?: ReturnType<typeof realtimeKitProvider.prepareAudio>) => realtimeKitProvider.connect(container as unknown as HTMLElement, 'token', controller.signal, onLeft, sound)
+  const connect = (sound?: Parameters<typeof realtimeKitProvider.connect>[4]) => realtimeKitProvider.connect(container as unknown as HTMLElement, 'token', controller.signal, onLeft, sound)
   return { meeting, element, container, page, controller, onLeft, connect, setHand }
 }
 
@@ -79,7 +81,7 @@ it('原生舉手出現在兩種控制列與參與者畫面，不取代 preset �
 
 it('房內其他人新舉手才播放，初始快照、自己、重複更新和離會後皆不播放', async () => {
   const { connect, meeting, setHand } = setup()
-  const audio = { play: vi.fn(), close: vi.fn() }
+  const audio = { play: vi.fn() }
   setHand('already-raised', true)
   meeting.self.roomJoined = false
   await connect(audio)
@@ -101,6 +103,60 @@ it('房內其他人新舉手才播放，初始快照、自己、重複更新和�
   meeting.self.emit('roomLeft', { state: 'left' })
   setHand('after-leave', true)
   expect(audio.play).toHaveBeenCalledTimes(2)
+})
+
+it.each([200, 410])('自動重入回應 %i：成功保留提示音，遭拒或離會時才釋放', async status => {
+  const { meeting, container, setHand } = setup()
+  const chime = vi.fn()
+  let closed = false
+  const audio = {
+    play() {
+      if (!closed) chime()
+    },
+    close: vi.fn(() => {
+      closed = true
+    }),
+  }
+  const fetchToken = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ token: 'first' }))
+    .mockResolvedValueOnce(Response.json({ token: 'recovery' }, { status }))
+  vi.stubGlobal('fetch', fetchToken)
+  const methods = JitsiView.methods
+  if (!methods?.joinMeeting || !methods.confirmLeaveMeeting) throw new Error('Missing meeting controls')
+  const context = {
+    ...methods,
+    joinMeeting: methods.joinMeeting,
+    confirmLeaveMeeting: methods.confirmLeaveMeeting,
+    $refs: { jitsiContainer: container },
+    videoProvider: { ...realtimeKitProvider, prepareAudio: vi.fn().mockReturnValueOnce(audio) },
+    canUseMeetingFeatures: true,
+    hasJoined: false,
+    joinController: null,
+    armBackGuard: vi.fn(),
+    disarmBackGuard: vi.fn(),
+  }
+
+  await context.joinMeeting()
+  meeting.self.emit('roomJoined', { reconnected: false })
+  setHand('first-remote', true)
+  expect(chime).toHaveBeenCalledOnce()
+  meeting.self.emit('roomLeft', { state: 'failed' })
+  setHand('while-recovering', true)
+  expect(chime).toHaveBeenCalledOnce()
+
+  if (status === 200) {
+    await vi.waitFor(() => expect(context.hasJoined).toBe(true))
+    meeting.self.emit('roomJoined', { reconnected: false })
+    setHand('second-remote', true)
+    expect(chime).toHaveBeenCalledTimes(2)
+    expect(audio.close).not.toHaveBeenCalled()
+    context.confirmLeaveMeeting()
+  } else {
+    await vi.waitFor(() => expect(fetchToken).toHaveBeenCalledTimes(2))
+    await vi.waitFor(() => expect(context.joinController).toBeNull())
+    expect(context.hasJoined).toBe(false)
+  }
   expect(audio.close).toHaveBeenCalledOnce()
 })
 

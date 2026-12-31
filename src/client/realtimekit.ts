@@ -6,7 +6,7 @@ import { listenForRemoteHandRaises, prepareHandRaiseSound } from './realtimekit-
 import localPreviewStyles from './realtimekit-local-preview.css?inline'
 import { watchRealtimeKitEnd } from './realtimekit-session'
 
-type HandRaiseSound = ReturnType<typeof prepareHandRaiseSound>
+type HandRaiseSound = Pick<NonNullable<ReturnType<typeof prepareHandRaiseSound>>, 'play'>
 type RecoveryAttempt = MeetingRecovery & { readonly deadline: number }
 type OnLeft = (state?: string, recovery?: RecoveryAttempt) => void
 
@@ -94,7 +94,6 @@ async function connectRealtimeKit(container: HTMLElement, token: string, signal:
     container.removeEventListener('screensharePlay', styleLocalPreview)
     container.removeEventListener('keydown', protectChatComposition, { capture: true })
     stopHandRaiseSound?.()
-    handRaiseSound?.close()
     element.remove()
   }
 

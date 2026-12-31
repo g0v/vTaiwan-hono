@@ -17,6 +17,7 @@ type TestContext = {
   disarmBackGuard: ReturnType<typeof vi.fn>
   jitsiStartupTimer: ReturnType<typeof setTimeout> | null
   clearJitsiStartupTimer: () => void
+  closeHandRaiseSound: () => void
   handleMeetingLeft: () => void
 }
 
@@ -24,6 +25,7 @@ const methods = JitsiView.methods as unknown as {
   confirmLeaveMeeting: (this: TestContext) => void
   handleMeetingLeft: (this: TestContext) => void
   clearJitsiStartupTimer: (this: TestContext) => void
+  closeHandRaiseSound: (this: TestContext) => void
   initializeJitsiMeet: (this: TestContext, token: string) => void
 }
 
@@ -36,6 +38,7 @@ function meetingContext(): TestContext {
     leaveFallbackTimer: null,
     jitsiStartupTimer: null,
     clearJitsiStartupTimer: () => methods.clearJitsiStartupTimer.call(context),
+    closeHandRaiseSound: () => methods.closeHandRaiseSound.call(context),
     $refs: { jitsiContainer: { innerHTML: '<iframe></iframe>' } },
     disarmBackGuard: vi.fn(),
     handleMeetingLeft: () => methods.handleMeetingLeft.call(context),
