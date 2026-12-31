@@ -18,7 +18,13 @@ const liveSession = { id: 'session', associated_id: 'room', status: 'LIVE' }
 
 type UpstreamMeeting = {
   readonly sessions?: readonly (typeof liveSession)[]
-  readonly participants?: readonly { readonly preset_name: string; readonly joined_at?: string; readonly left_at?: string | null }[]
+  readonly participants?: readonly {
+    readonly preset_name: string
+    readonly joined_at?: string
+    readonly left_at?: string | null
+    readonly id?: string
+    readonly custom_participant_id?: string
+  }[]
   readonly waitingRoom?: string
 }
 
@@ -85,9 +91,33 @@ it.each(['group_call_host', 'group_call_participant'])('由伺服器決定身分
   const body = JSON.parse(options.body)
   expect(body).toMatchObject({ custom_participant_id: 'id', name: 'Terry', preset_name: preset })
   const expiresAt = Date.parse(body.token.expires_on)
-  expect(expiresAt).toBeGreaterThanOrEqual(requestedAt + 4 * 60 * 60_000)
-  expect(expiresAt).toBeLessThanOrEqual(Date.now() + 4 * 60 * 60_000)
+  expect(expiresAt).toBeGreaterThanOrEqual(requestedAt + 30 * 60_000)
+  expect(expiresAt).toBeLessThanOrEqual(Date.now() + 30 * 60_000)
   if (preset === 'group_call_host') expect(upstream).toHaveBeenCalledOnce()
+})
+
+it.each([
+  { label: '原帳號與連線在五分鐘內離場', userId: 'id', sessionId: 'session', leftAt: '2026-12-30T09:09:59Z', expected: 200 },
+  { label: '連線屬於另一帳號', userId: 'other', sessionId: 'session', leftAt: '2026-12-30T09:09:59Z', expected: 410 },
+  { label: '原場次已變更', userId: 'id', sessionId: 'old', leftAt: '2026-12-30T09:09:59Z', expected: 410 },
+  { label: '原連線已離場滿五分鐘', userId: 'id', sessionId: 'session', leftAt: '2026-12-30T09:05:00Z', expected: 410 },
+])('重新簽發：$label 時回傳 $expected', async ({ userId, sessionId, leftAt, expected }) => {
+  const now = Date.parse('2026-12-30T09:10:00Z')
+  vi.spyOn(Date, 'now').mockReturnValue(now)
+  login(['meeting.join'])
+  const upstream = upstreamMeeting({ participants: [host, { ...attendee, id: 'peer', custom_participant_id: userId, left_at: leftAt }] })
+
+  const response = await app.request('/', { method: 'POST', body: JSON.stringify({ recovery: { sessionId, peerId: 'peer' } }) }, env)
+  expect(response.status).toBe(expected)
+  const issue = upstream.mock.calls.find(([, options]) => options.method === 'POST')
+  if (expected === 200) {
+    expect(await response.json()).toEqual({ token: 'participant' })
+    const body = issue?.[1].body
+    if (typeof body !== 'string') throw new Error('Missing recovery participant body')
+    expect(JSON.parse(body).token.expires_on).toBe(new Date(now + 30 * 60_000).toISOString())
+  } else {
+    expect(issue).toBeUndefined()
+  }
 })
 
 it.each([

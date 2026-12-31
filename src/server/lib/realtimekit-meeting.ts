@@ -2,7 +2,7 @@
 import { recoveryWindowMs, type MeetingRecovery } from '../../lib/realtimekit-recovery'
 import type { AppEnv } from '../api/types'
 
-const meetingTokenTtlMs = 4 * 60 * 60_000
+const meetingTokenTtlMs = 30 * 60_000
 
 function record(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
