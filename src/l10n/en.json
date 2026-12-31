@@ -1053,6 +1053,7 @@
     "joining": "Connecting…",
     "joinFailed": "Could not connect to the video service. Try joining again in a moment.",
     "tokenError": "Could not obtain a meeting token. Please try again later.",
+    "hostRequired": "No administrator is in the video meeting. Please ask an administrator to start it or rejoin.",
     "startRecording": "Start transcription recording (press to start, press again to stop)",
     "stopRecording": "Stop transcription recording ({seconds}s remaining)",
     "transcribingQueued": "transcribing, new audio will be queued",

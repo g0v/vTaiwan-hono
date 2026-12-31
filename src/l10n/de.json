@@ -1053,6 +1053,7 @@
     "joining": "Verbindung wird hergestellt…",
     "joinFailed": "Die Verbindung zum Videodienst ist fehlgeschlagen. Versuchen Sie in Kürze erneut, der Sitzung beizutreten.",
     "tokenError": "Das Sitzungstoken konnte nicht abgerufen werden. Bitte versuchen Sie es später erneut.",
+    "hostRequired": "Es ist kein Administrator in der Videokonferenz. Bitten Sie einen Administrator, die Konferenz zu starten oder ihr erneut beizutreten.",
     "startRecording": "Aufnahme zur Transkription starten (zum Starten drücken, zum Stoppen erneut drücken)",
     "stopRecording": "Aufnahme zur Transkription stoppen (noch {seconds} Sekunden)",
     "transcribingQueued": "Transkription läuft, weitere Audiodateien werden in die Warteschlange aufgenommen",
