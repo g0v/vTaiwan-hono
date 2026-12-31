@@ -139,12 +139,21 @@ it('找到已離場的管理員後，仍接受同一場會議中重新入房的�
   expect((await join()).status).toBe(200)
 })
 
-it('候會設定允許直接進房時，即使管理員在線也不簽發一般成員權杖', async () => {
+it('一般成員重試時重新檢查主持人和候會設定，兩者符合才簽發權杖', async () => {
   login(['meeting.join'])
   vi.spyOn(console, 'error').mockImplementation(() => {})
-  const upstream = upstreamMeeting({ waitingRoom: 'SKIP' })
+  const emptyRoom = upstreamMeeting({ sessions: [] })
+  expect((await join()).status).toBe(409)
+  expect(emptyRoom.mock.calls.some(([, options]) => options.method === 'POST')).toBe(false)
+
+  const unsafeRoom = upstreamMeeting({ waitingRoom: 'SKIP' })
   expect((await join()).status).toBe(503)
-  expect(upstream.mock.calls.some(([, options]) => options.method === 'POST')).toBe(false)
+  expect(unsafeRoom.mock.calls.some(([, options]) => options.method === 'POST')).toBe(false)
+
+  upstreamMeeting()
+  const response = await join()
+  expect(response.status).toBe(200)
+  expect(await response.json()).toEqual({ token: 'participant' })
 })
 
 it('散會狀態只公開指定房間最近一次散會時間', async () => {

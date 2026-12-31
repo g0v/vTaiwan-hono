@@ -292,6 +292,8 @@ vp run deploy       # 完整 build（含 hydration bundle）+ wrangler deploy
 
 部署前確認 `RTK_HOST_PRESET` 和 `RTK_PARTICIPANT_PRESET` 是不同的 preset。管理員 preset 應能直接入場並接受候會請求；一般成員 preset 必須設 `waiting_room_type: ON_PRIVILEGED_USER_ENTRY`（管理員入場時加入）和 `accept_waiting_requests: false`。請更新**原有**一般成員 preset，而非只建立另一個，避免既有權杖仍指向可直接入房的設定。設定不符時 Worker 不會再為一般成員簽發權杖。
 
+一般成員在主持人尚未入場時收到 `/api/realtimekit-token` 的 `409` 是預期行為。如果主持人開場後改收到 `503`，且 Worker 記錄「參與者 preset 未要求主持人在場」，請在該環境對應的 Cloudflare RealtimeKit app 確認 `RTK_PARTICIPANT_PRESET` 指向的既有 preset（預設 `group_call_participant`）是否仍為 `SKIP`，並依上面的候會要求調整。先前的 `409` 不會阻止後續重試；Worker 會在每次重試時重新檢查主持人在場與候會設定。
+
 新發的入會權杖有效期限為 30 分鐘，既有權杖的到期時間不變。權杖到期不會中斷已連線的會議，但 SDK 斷線重連時會重新驗證原權杖。頁面從首次收到斷線事件起保留五分鐘恢復時間，重複斷線通知不會延長期限。每次手動加入成功後，若 SDK 回報 `failed`，頁面最多自動重新申請一次權杖，重新初始化仍沿用原恢復期限。主動離開、被踢、遭拒或散會都不會觸發重新申請。
 
 自動重新申請時，Worker 會驗證登入身分、權限、原場次仍在進行，以及原連線的 `peerId`、帳號與 preset。若 Cloudflare 已記錄離場，距離離場須未滿五分鐘。一般成員仍須有主持人在場（409）。無法確認原出席紀錄、已逾期或場次已變更時不簽發恢復權杖（410）。SDK 回報入場時頁面也會核對場次，若已換場就立即離會。自動恢復失敗時仍可依原規則手動加入；五分鐘恢復期限不會撤銷已簽發的權杖。
