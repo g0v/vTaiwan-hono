@@ -489,6 +489,8 @@ export default {
       const cancelJoin = () => controller.abort()
       const timeout = setTimeout(cancelJoin, recovery ? Math.min(15000, Math.max(0, recovery.deadline - Date.now())) : 15000)
       if (this.videoProvider) window.addEventListener('pagehide', cancelJoin)
+      // 必須在第一個 await 前使用加入按鈕的手勢啟用音效。
+      const meetingAudio = this.videoProvider?.prepareAudio?.()
       let errorKey = 'jitsi.tokenError'
       try {
         // 每次加入皆重新簽發；不沿用上次的身分或已過期的權杖。
@@ -527,7 +529,7 @@ export default {
             this.handleMeetingLeft()
             if (state === 'failed' || state === 'rejected') this.joinError = 'jitsi.joinFailed'
           }
-          const close = await this.videoProvider.connect(this.$refs.jitsiContainer, token, signal, onLeft, recovery)
+          const close = await this.videoProvider.connect(this.$refs.jitsiContainer, token, signal, onLeft, meetingAudio, recovery)
           signal.throwIfAborted()
           this.closeVideo = close
         } else {
@@ -543,6 +545,7 @@ export default {
           this.joinError = errorKey
         }
       } finally {
+        if (!this.hasJoined) meetingAudio?.close()
         clearTimeout(timeout)
         window.removeEventListener('pagehide', cancelJoin)
         if (this.joinController === controller) {

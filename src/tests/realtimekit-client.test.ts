@@ -8,7 +8,22 @@ vi.mock('@cloudflare/realtimekit', () => ({ default: { init } }))
 vi.mock('@cloudflare/realtimekit-ui/dist/esm/realtimekit-ui.js', () => ({ setNonce: vi.fn() }))
 
 function setup() {
-  const meeting = { self: new EventEmitter(), leave: vi.fn().mockResolvedValue(undefined), stores: { create: vi.fn().mockResolvedValue(undefined) } }
+  const hands: Record<string, { raised: boolean } | null> = {}
+  const changes = new EventEmitter()
+  const store = {
+    getAll: () => hands,
+    subscribe: changes.on.bind(changes),
+    unsubscribe: changes.off.bind(changes),
+  }
+  const setHand = (id: string, raised: boolean) => {
+    hands[id] = raised ? { raised } : null
+    changes.emit('*', { [id]: hands[id] })
+  }
+  const meeting = {
+    self: Object.assign(new EventEmitter(), { id: 'self', roomJoined: true }),
+    leave: vi.fn().mockResolvedValue(undefined),
+    stores: { create: vi.fn().mockResolvedValue(undefined), stores: new Map([['handRaise', store]]) },
+  }
   const config = {
     root: {
       'rtk-screenshare-view': { children: ['rtk-name-tag'] },
@@ -35,8 +50,8 @@ function setup() {
   const controller = new AbortController()
   const onLeft = vi.fn()
   init.mockResolvedValue(meeting)
-  const connect = () => realtimeKitProvider.connect(container as unknown as HTMLElement, 'token', controller.signal, onLeft)
-  return { meeting, element, container, page, controller, onLeft, connect }
+  const connect = (sound?: ReturnType<typeof realtimeKitProvider.prepareAudio>) => realtimeKitProvider.connect(container as unknown as HTMLElement, 'token', controller.signal, onLeft, sound)
+  return { meeting, element, container, page, controller, onLeft, connect, setHand }
 }
 
 afterEach(() => {
@@ -60,6 +75,64 @@ it('原生舉手出現在兩種控制列與參與者畫面，不取代 preset �
   expect(element.config.root['div#controlbar-left']).toEqual(['rtk-mic-toggle', toggle])
   expect(element.config.root['div#controlbar-mobile']).toEqual(['rtk-mic-toggle', toggle])
   expect(element.config.root['rtk-participant-tile'].children).toEqual(['rtk-name-tag', ['rtk-raised-hand', { meeting, raised: false }]])
+})
+
+it('房內其他人新舉手才播放，初始快照、自己、重複更新和離會後皆不播放', async () => {
+  const { connect, meeting, setHand } = setup()
+  const audio = { play: vi.fn(), close: vi.fn() }
+  setHand('already-raised', true)
+  meeting.self.roomJoined = false
+  await connect(audio)
+
+  setHand('while-waiting', true)
+  meeting.self.roomJoined = true
+  setHand('already-raised', true)
+  setHand('while-waiting', true)
+  setHand('self', true)
+  expect(audio.play).not.toHaveBeenCalled()
+
+  setHand('remote', true)
+  setHand('remote', true)
+  setHand('remote', false)
+  expect(audio.play).toHaveBeenCalledOnce()
+  setHand('remote', true)
+  expect(audio.play).toHaveBeenCalledTimes(2)
+
+  meeting.self.emit('roomLeft', { state: 'left' })
+  setHand('after-leave', true)
+  expect(audio.play).toHaveBeenCalledTimes(2)
+  expect(audio.close).toHaveBeenCalledOnce()
+})
+
+it('只攔截聊天室的組字 Enter，保留輸入法預設動作且離會後不再攔截', async () => {
+  const { container, connect } = setup()
+  class ChatInput extends EventTarget {}
+  class Host extends EventTarget {
+    constructor(readonly localName: string) {
+      super()
+    }
+  }
+  vi.stubGlobal('HTMLTextAreaElement', ChatInput)
+  vi.stubGlobal('HTMLElement', Host)
+  const close = await connect()
+
+  function press({ key = 'Enter', isComposing = false, keyCode = 13, shiftKey = false, host = 'rtk-chat-composer-view' } = {}) {
+    const event = Object.assign(new Event('keydown', { cancelable: true }), { key, isComposing, keyCode, shiftKey })
+    vi.spyOn(event, 'composedPath').mockReturnValue([new ChatInput(), new Host(host), container])
+    const stop = vi.spyOn(event, 'stopPropagation')
+    container.dispatchEvent(event)
+    expect(event.defaultPrevented).toBe(false)
+    return stop.mock.calls.length > 0
+  }
+
+  expect(press({ isComposing: true })).toBe(true)
+  expect(press({ keyCode: 229 })).toBe(true)
+  expect(press()).toBe(false)
+  expect(press({ shiftKey: true })).toBe(false)
+  expect(press({ key: 'Escape', isComposing: true })).toBe(false)
+  expect(press({ isComposing: true, host: 'rtk-poll-form' })).toBe(false)
+  close()
+  expect(press({ isComposing: true })).toBe(false)
 })
 
 it('無法初始化舉手同步儲存時仍保留會議和分享預覽', async () => {
