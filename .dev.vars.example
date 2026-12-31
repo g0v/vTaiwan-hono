@@ -28,4 +28,5 @@ RTK_APP_ID=
 RTK_MEETING_ID=
 RTK_API_TOKEN=
 RTK_HOST_PRESET=group_call_host
+# 此 preset 必須設定等候管理員入場，且不得接受候會請求；詳見 README 的部署章節。
 RTK_PARTICIPANT_PRESET=group_call_participant
