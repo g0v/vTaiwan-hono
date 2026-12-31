@@ -20,7 +20,7 @@
             type="button"
             :disabled="Boolean(joinController)"
             class="rounded-lg bg-jade-green px-6 py-3 text-white transition-colors hover:bg-jade-green/90 disabled:opacity-60"
-            @click="joinMeeting"
+            @click="joinMeeting()"
           >
             {{ t(joinController ? 'jitsi.joining' : 'jitsi.join') }}
           </button>
@@ -473,7 +473,7 @@ export default {
       this.$emit('show-login')
     },
 
-    async joinMeeting() {
+    async joinMeeting(allowRetry = true) {
       if (this.joinController || this.hasJoined) return
       this.joinError = ''
       if (!this.canUseMeetingFeatures) {
@@ -486,7 +486,9 @@ export default {
       const controller = new AbortController()
       this.joinController = controller
       const { signal } = controller
-      const timeout = setTimeout(() => controller.abort(), 15000)
+      const cancelJoin = () => controller.abort()
+      const timeout = setTimeout(cancelJoin, 15000)
+      if (this.videoProvider) window.addEventListener('pagehide', cancelJoin)
       let errorKey = 'jitsi.tokenError'
       try {
         // 每次加入皆重新簽發；不沿用上次的身分或已過期的權杖。
@@ -510,7 +512,23 @@ export default {
         if (typeof token !== 'string' || !token) throw new Error('Missing meeting token')
         errorKey = 'jitsi.joinFailed'
         if (this.videoProvider) {
-          this.closeVideo = await this.videoProvider.connect(this.$refs.jitsiContainer, token, signal, this.handleMeetingLeft)
+          const onLeft = state => {
+            if (signal.aborted) return
+            controller.abort()
+            if (this.joinController === controller) this.joinController = null
+            if (state === 'failed' && allowRetry && this.canUseMeetingFeatures) {
+              // 原連線已由 SDK 介面清理。保留返回鍵守衛，重新走一次完整入會授權。
+              this.closeVideo = null
+              this.hasJoined = false
+              void this.joinMeeting(false)
+              return
+            }
+            this.handleMeetingLeft()
+            if (state === 'failed' || state === 'rejected') this.joinError = 'jitsi.joinFailed'
+          }
+          const close = await this.videoProvider.connect(this.$refs.jitsiContainer, token, signal, onLeft)
+          signal.throwIfAborted()
+          this.closeVideo = close
         } else {
           await this.loadJitsiExternalAPI(signal)
           signal.throwIfAborted()
@@ -525,7 +543,11 @@ export default {
         }
       } finally {
         clearTimeout(timeout)
-        if (this.joinController === controller) this.joinController = null
+        window.removeEventListener('pagehide', cancelJoin)
+        if (this.joinController === controller) {
+          this.joinController = null
+          if (!this.hasJoined && this.backGuardArmed) this.handleMeetingLeft()
+        }
       }
     },
 
@@ -684,7 +706,7 @@ export default {
         this.ignoreNextPop = false
         return
       }
-      if (!this.backGuardArmed || !this.hasJoined) return
+      if (!this.backGuardArmed) return
       // 哨兵剛被返回鍵消耗掉：立刻補回去（連按兩下也逃不出去），再問使用者
       this.backGuardArmed = false
       this.armBackGuard()
@@ -698,6 +720,8 @@ export default {
     // 確認離開＝掛斷並回到加入畫面。Jitsi iframe 的離會事件可能未回傳，
     // 因此保留短暫的本頁備援清理；不自行 history.go(-2)，避免直接開會議頁時退不回去。
     confirmLeaveMeeting() {
+      this.joinController?.abort()
+      this.joinController = null
       this.showLeaveConfirm = false
       if (this.jitsiApi) {
         try {

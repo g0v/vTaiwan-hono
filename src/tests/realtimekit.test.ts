@@ -72,6 +72,7 @@ it('未登入或沒有入會權限時不呼叫 Cloudflare', async () => {
 it.each(['group_call_host', 'group_call_participant'])('由伺服器決定身分與 %s 預設權限', async preset => {
   login(preset === 'group_call_host' ? ['meeting.join', 'meeting.moderate'] : ['meeting.join'])
   const upstream = upstreamMeeting({ sessions: preset === 'group_call_host' ? [] : [liveSession] })
+  const requestedAt = Date.now()
   const response = await join()
   expect(response.headers.get('cache-control')).toBe('no-store')
   expect(await response.json()).toEqual({ token: 'participant' })
@@ -83,8 +84,9 @@ it.each(['group_call_host', 'group_call_participant'])('由伺服器決定身分
   if (typeof options.body !== 'string') throw new Error('Missing JSON participant body')
   const body = JSON.parse(options.body)
   expect(body).toMatchObject({ custom_participant_id: 'id', name: 'Terry', preset_name: preset })
-  expect(Date.parse(body.token.expires_on) - Date.now()).toBeGreaterThan(0)
-  expect(Date.parse(body.token.expires_on) - Date.now()).toBeLessThanOrEqual(5 * 60_000)
+  const expiresAt = Date.parse(body.token.expires_on)
+  expect(expiresAt).toBeGreaterThanOrEqual(requestedAt + 4 * 60 * 60_000)
+  expect(expiresAt).toBeLessThanOrEqual(Date.now() + 4 * 60 * 60_000)
   if (preset === 'group_call_host') expect(upstream).toHaveBeenCalledOnce()
 })
 

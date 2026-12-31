@@ -1,6 +1,8 @@
 // 讀取固定 RealtimeKit 房間的出席狀態、候會權限與最近散會時間。
 import type { AppEnv } from '../api/types'
 
+const meetingTokenTtlMs = 4 * 60 * 60_000
+
 function record(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
@@ -103,7 +105,7 @@ export function realtimeKitMeeting(env: AppEnv['Bindings']) {
         custom_participant_id: id,
         name,
         preset_name: moderator ? hostPreset : participantPreset,
-        token: { expires_on: new Date(Date.now() + 5 * 60_000).toISOString() },
+        token: { expires_on: new Date(Date.now() + meetingTokenTtlMs).toISOString() },
       })
       if (!record(data) || typeof data.token !== 'string' || !data.token) throw new RealtimeKitResponseError(200)
       return data.token

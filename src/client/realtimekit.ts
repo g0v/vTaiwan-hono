@@ -12,7 +12,7 @@ async function loadMeetingUI(nonce: string | undefined) {
   await customElements.whenDefined('rtk-meeting')
 }
 
-async function connectRealtimeKit(container: HTMLElement, token: string, signal: AbortSignal, onLeft: () => void) {
+async function connectRealtimeKit(container: HTMLElement, token: string, signal: AbortSignal, onLeft: (state?: string) => void) {
   const nonce = document.querySelector<HTMLMetaElement>('meta[property="csp-nonce"]')?.nonce
   const [{ default: RealtimeKit }, { registerAddons }, { default: HandRaise }] = await Promise.all([
     import('@cloudflare/realtimekit'),
@@ -58,7 +58,7 @@ async function connectRealtimeKit(container: HTMLElement, token: string, signal:
   function handlePageHide({ persisted }: PageTransitionEvent) {
     close()
     // 返回上一頁快取時，回到加入畫面，而不是留在已拆除的會議。
-    if (persisted) window.addEventListener('pageshow', onLeft, { once: true })
+    if (persisted) window.addEventListener('pageshow', () => onLeft(), { once: true })
   }
 
   function handleLeft({ state }: { state: string }) {
@@ -66,7 +66,7 @@ async function connectRealtimeKit(container: HTMLElement, token: string, signal:
     if (state === 'disconnected') return
     if (state === 'failed' || state === 'rejected') close()
     else detach()
-    onLeft()
+    onLeft(state)
   }
 
   try {
@@ -114,7 +114,7 @@ export const realtimeKitProvider = {
   watchEnd(startedAt: number, onEnded: () => void) {
     return watchRealtimeKitEnd(`${tokenEndpoint}/status`, startedAt, onEnded)
   },
-  async connect(container: HTMLElement, token: string, signal: AbortSignal, onLeft: () => void) {
+  async connect(container: HTMLElement, token: string, signal: AbortSignal, onLeft: (state?: string) => void) {
     signal.throwIfAborted()
     const aborted = new Promise<never>((_, reject) => signal.addEventListener('abort', () => reject(signal.reason), { once: true }))
     return Promise.race([connectRealtimeKit(container, token, signal, onLeft), aborted])
