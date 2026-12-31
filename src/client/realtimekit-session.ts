@@ -2,7 +2,7 @@
 export function watchRealtimeKitEnd(statusEndpoint: string, startedAt: number, onEnded: () => void) {
   const controller = new AbortController()
   let timer: ReturnType<typeof setTimeout> | undefined
-  let serverStartedAt: number | undefined
+  let serverStartedAt = Infinity
 
   async function check() {
     const elapsedAtRequest = performance.now() - startedAt
@@ -23,8 +23,8 @@ export function watchRealtimeKitEnd(statusEndpoint: string, startedAt: number, o
     }
     if (controller.signal.aborted) return
     if (typeof checkedAt === 'number' && Number.isFinite(checkedAt)) {
-      // 用 Worker 接收查詢的時間對齊單調計時；不要拿裝置時鐘跟散會時間比較。
-      serverStartedAt ??= checkedAt - elapsedAtRequest
+      // 上行延遲會讓推算的錄音起點偏晚，保留歷次最早的估算值。
+      serverStartedAt = Math.min(serverStartedAt, checkedAt - elapsedAtRequest)
       if (typeof lastEndedAt === 'number' && Number.isFinite(lastEndedAt) && lastEndedAt > serverStartedAt) {
         onEnded()
         return
