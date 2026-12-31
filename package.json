@@ -54,7 +54,7 @@
   "overrides": {
     "@parcel/watcher": "^2.6.0",
     "@ts-morph/common": {
-      "minimatch": "^11.0.11"
+      "minimatch": "^11.0.25"
     },
     "lemmascript": {
       "ts-morph": "27.0.2"
@@ -64,7 +64,7 @@
     "uuid": "^11.1.1",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
     "vitest": "5.1.2",
-    "ws": "^8.23.0"
+    "ws": "^8.23.4"
   },
   "devEngines": {
     "packageManager": {
