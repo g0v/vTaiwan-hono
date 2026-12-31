@@ -473,7 +473,7 @@ export default {
       this.$emit('show-login')
     },
 
-    async joinMeeting(allowRetry = true) {
+    async joinMeeting(recovery) {
       if (this.joinController || this.hasJoined) return
       this.joinError = ''
       if (!this.canUseMeetingFeatures) {
@@ -487,7 +487,7 @@ export default {
       this.joinController = controller
       const { signal } = controller
       const cancelJoin = () => controller.abort()
-      const timeout = setTimeout(cancelJoin, 15000)
+      const timeout = setTimeout(cancelJoin, recovery ? Math.min(15000, Math.max(0, recovery.deadline - Date.now())) : 15000)
       if (this.videoProvider) window.addEventListener('pagehide', cancelJoin)
       let errorKey = 'jitsi.tokenError'
       try {
@@ -495,7 +495,7 @@ export default {
         const res = await fetch(this.videoProvider?.tokenEndpoint ?? '/api/jitsi-token', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ room: this.room }),
+          body: JSON.stringify(recovery ? { recovery: { sessionId: recovery.sessionId, peerId: recovery.peerId } } : { room: this.room }),
           signal,
         })
         signal.throwIfAborted()
@@ -505,6 +505,7 @@ export default {
         }
         if (!res.ok) {
           if (this.videoProvider && res.status === 409) this.joinError = 'jitsi.hostRequired'
+          else if (recovery && res.status === 410) this.joinError = 'jitsi.joinFailed'
           else this.joinError = res.status === 403 ? 'jitsi.noPermission' : errorKey
           return
         }
@@ -512,21 +513,21 @@ export default {
         if (typeof token !== 'string' || !token) throw new Error('Missing meeting token')
         errorKey = 'jitsi.joinFailed'
         if (this.videoProvider) {
-          const onLeft = state => {
+          const onLeft = (state, attempt) => {
             if (signal.aborted) return
             controller.abort()
             if (this.joinController === controller) this.joinController = null
-            if (state === 'failed' && allowRetry && this.canUseMeetingFeatures) {
+            if (state === 'failed' && attempt && !recovery && this.canUseMeetingFeatures) {
               // 原連線已由 SDK 介面清理。保留返回鍵守衛，重新走一次完整入會授權。
               this.closeVideo = null
               this.hasJoined = false
-              void this.joinMeeting(false)
+              void this.joinMeeting(attempt)
               return
             }
             this.handleMeetingLeft()
             if (state === 'failed' || state === 'rejected') this.joinError = 'jitsi.joinFailed'
           }
-          const close = await this.videoProvider.connect(this.$refs.jitsiContainer, token, signal, onLeft)
+          const close = await this.videoProvider.connect(this.$refs.jitsiContainer, token, signal, onLeft, recovery)
           signal.throwIfAborted()
           this.closeVideo = close
         } else {

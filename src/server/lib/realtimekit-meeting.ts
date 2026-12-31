@@ -1,4 +1,5 @@
 // 讀取固定 RealtimeKit 房間的出席狀態、候會權限與最近散會時間。
+import { recoveryWindowMs, type MeetingRecovery } from '../../lib/realtimekit-recovery'
 import type { AppEnv } from '../api/types'
 
 const meetingTokenTtlMs = 4 * 60 * 60_000
@@ -63,26 +64,34 @@ export function realtimeKitMeeting(env: AppEnv['Bindings']) {
   }
 
   return {
-    async hasHost() {
+    async checkAdmission(userId: string, moderator: boolean, recovery?: MeetingRecovery) {
+      if (moderator && !recovery) return 'allowed'
       const session = await latestSession('LIVE')
-      if (!session) return false
+      if (!session || (recovery && session.id !== recovery.sessionId)) return recovery ? 'expired' : 'hostRequired'
+
+      let hasHost = false
+      let canRecover = !recovery
+      const expectedPreset = moderator ? hostPreset : participantPreset
       const pageSize = 50
       for (let page = 1; ; page++) {
         const query = new URLSearchParams({ page_no: String(page), per_page: String(pageSize), sort_by: 'joinedAt', sort_order: 'DESC', view: 'raw' })
         const data = await request(`/sessions/${encodeURIComponent(session.id)}/participants?${query}`)
         if (!record(data) || !Array.isArray(data.participants)) throw new RealtimeKitResponseError(200)
-        if (
-          data.participants.some(
-            (participant: unknown) =>
-              record(participant) &&
-              participant.preset_name === hostPreset &&
-              typeof participant.joined_at === 'string' &&
-              Number.isFinite(Date.parse(participant.joined_at)) &&
-              (participant.left_at === null || participant.left_at === undefined)
-          )
-        )
-          return true
-        if (data.participants.length < pageSize) return false
+        for (const participant of data.participants) {
+          if (!record(participant) || typeof participant.joined_at !== 'string') continue
+          const joinedAt = Date.parse(participant.joined_at)
+          const now = Date.now()
+          if (!Number.isFinite(joinedAt) || joinedAt > now) continue
+          const active = participant.left_at === null || participant.left_at === undefined
+          if (active && participant.preset_name === hostPreset) hasHost = true
+          // raw 的 id 對應該次連線的 peerId，不能以同帳號的另一筆出席紀錄替代。
+          if (recovery && participant.id === recovery.peerId && participant.custom_participant_id === userId && participant.preset_name === expectedPreset) {
+            const leftAt = typeof participant.left_at === 'string' ? Date.parse(participant.left_at) : NaN
+            canRecover = active || (leftAt >= joinedAt && leftAt <= now && now - leftAt < recoveryWindowMs)
+          }
+        }
+        if (canRecover && (moderator || hasHost)) return 'allowed'
+        if (data.participants.length < pageSize) return canRecover ? 'hostRequired' : 'expired'
       }
     },
     async participantPresetIsSafe() {

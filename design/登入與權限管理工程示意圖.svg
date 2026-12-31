@@ -369,7 +369,7 @@
   <text class="cj" x="1180" y="2020">super-admin ＋ fresh</text>
 
   <text class="cj mono" x="830" y="2040">/api/realtimekit-token（POST）</text>
-  <text class="cj" x="1180" y="2040">meeting.join；非 meeting.moderate 需管理員在場</text>
+  <text class="cj" x="1180" y="2040">meeting.join；一般成員需管理員在場；恢復限同場同帳號原連線、五分鐘內</text>
   <text class="cj mono" x="830" y="2056">/api/realtimekit-token/status（GET）</text>
   <text class="cj" x="1180" y="2056">meeting.join；只回傳查詢與最近一次散會時間</text>
 
